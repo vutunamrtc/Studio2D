@@ -26,14 +26,19 @@ export type CharacterStyle = z.infer<typeof CharacterStyleSchema>;
 export const EmotionSchema = z.enum([
   'neutral',
   'happy',
+  'calm',
   'sad',
   'surprised',
   'angry',
   'thinking',
+  'tired',
   'laugh',
   'sweat',
 ]);
 export type Emotion = z.infer<typeof EmotionSchema>;
+
+export const ShotSizeSchema = z.enum(['wide', 'medium', 'close-up']);
+export type ShotSize = z.infer<typeof ShotSizeSchema>;
 
 export const PoseSchema = z.enum([
   'idle',
@@ -57,22 +62,24 @@ export const CharacterSchema = z.object({
   voice: z.string().default('auto'),
   appearance: z
     .object({
-      headColor: z.string().regex(HEX_COLOR_REGEX).default('#FFFFFF'),
-      shirtColor: z.string().regex(HEX_COLOR_REGEX).default('#8FA3B8'),
+      headColor: z.string().regex(HEX_COLOR_REGEX).default('#F6C99E'),
+      shirtColor: z.string().regex(HEX_COLOR_REGEX).default('#1D4ED8'),
       pantsColor: z.string().regex(HEX_COLOR_REGEX).default('#1E293B'),
       outlineColor: z.string().regex(HEX_COLOR_REGEX).default('#111827'),
       hat: z.enum(['none', 'cap', 'beanie', 'non-la', 'crown']).default('none'),
       hatColor: z.string().regex(HEX_COLOR_REGEX).default('#DC2626'),
       glasses: z.boolean().default(false),
+      stickerOutline: z.boolean().default(true),
     })
     .default({
-      headColor: '#FFFFFF',
-      shirtColor: '#8FA3B8',
+      headColor: '#F6C99E',
+      shirtColor: '#1D4ED8',
       pantsColor: '#1E293B',
       outlineColor: '#111827',
       hat: 'none',
       hatColor: '#DC2626',
       glasses: false,
+      stickerOutline: true,
     }),
   /** Dùng khi style === 'png-sprite': map emotion/pose -> đường dẫn ảnh PNG tách nền */
   spriteMap: z.record(z.string(), z.string()).optional(),
@@ -125,8 +132,11 @@ export type ShotCharacterPlacement = z.infer<typeof ShotCharacterPlacementSchema
 export const ShotSchema = z.object({
   id: z.string().min(1),
   title: z.string().default(''),
-  background: BackgroundSourceSchema.default({ kind: 'svg-2d', presetId: 'city', parallaxDepth: 0.35 }),
+  background: BackgroundSourceSchema.default({ kind: 'svg-2d', presetId: 'room', parallaxDepth: 0.35 }),
   camera: CameraMoveSchema.default('zoom-in'),
+  shotSize: ShotSizeSchema.default('medium'),
+  foregroundDesk: z.boolean().default(false),
+  glowProp: z.enum(['none', 'amber', 'lamp']).default('none'),
   transition: TransitionSchema.default('cut'),
   characters: z.array(ShotCharacterPlacementSchema).default([]),
   lines: z.array(LineSchema).default([]),

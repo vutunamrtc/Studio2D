@@ -22,6 +22,9 @@ const HAT_CYCLE: Array<'none' | 'cap' | 'beanie' | 'non-la'> = ['cap', 'none', '
 const EMOTION_ALIASES: Record<string, Emotion> = {
   vui: 'happy',
   happy: 'happy',
+  binhtinh: 'calm',
+  nhammat: 'calm',
+  calm: 'calm',
   cuoi: 'laugh',
   laugh: 'laugh',
   buon: 'sad',
@@ -32,6 +35,9 @@ const EMOTION_ALIASES: Record<string, Emotion> = {
   angry: 'angry',
   suynghi: 'thinking',
   thinking: 'thinking',
+  chan: 'tired',
+  luom: 'tired',
+  tired: 'tired',
   moho: 'sweat',
   lo: 'sweat',
   sweat: 'sweat',
@@ -178,13 +184,14 @@ export function compileMarkdownScript(markdown: string): CompiledMarkdownResult 
       style: defaultCharStyle,
       voice: voiceOverrides[id] ?? voiceOverrides[displayName.trim()] ?? 'auto',
       appearance: {
-        headColor: '#FFFFFF',
+        headColor: '#F6C99E',
         shirtColor: SHIRT_PALETTE[idx % SHIRT_PALETTE.length]!,
         pantsColor: '#1E293B',
         outlineColor: '#111827',
         hat: HAT_CYCLE[idx % HAT_CYCLE.length]!,
         hatColor: '#DC2626',
         glasses: false,
+        stickerOutline: true,
       },
     };
     charMap.set(id, charObj);
@@ -193,26 +200,35 @@ export function compileMarkdownScript(markdown: string): CompiledMarkdownResult 
 
   const shots: Shot[] = sections.map((sec, idx) => {
     const shotId = `SH${String(idx + 1).padStart(3, '0')}`;
-    let bgPreset = 'city';
+    let bgPreset = 'room';
     let bgImage: string | undefined;
     let cameraRaw: string | undefined;
     let transitionRaw: string | undefined;
+    let shotSizeRaw: string | undefined;
+    let deskExplicit: boolean | undefined;
+    let glowProp: 'none' | 'amber' | 'lamp' = 'none';
     const dialogLines: Line[] = [];
     const shotSpeakers: string[] = [];
 
     for (const item of sec.lines) {
-      const metaMatch = /^(bối cảnh|boi canh|bg|ảnh nền|anh nen|image|camera|cam|chuyển cảnh|transition)\s*:\s*(.+)$/i.exec(
+      const metaMatch = /^(bối cảnh|boi canh|bg|ảnh nền|anh nen|image|camera|cam|cỡ cảnh|co canh|size|bàn|ban|desk|đèn|den|glow|chuyển cảnh|transition)\s*:\s*(.+)$/i.exec(
         item,
       );
       if (metaMatch) {
         const key = normalizeKey(metaMatch[1]!);
         const val = metaMatch[2]!.trim();
         if (key === 'boicanh' || key === 'bg') {
-          bgPreset = BG_ALIASES[normalizeKey(val)] ?? (toKebabId(val) || 'city');
+          bgPreset = BG_ALIASES[normalizeKey(val)] ?? (toKebabId(val) || 'room');
         } else if (key === 'anhnen' || key === 'image') {
           bgImage = val;
         } else if (key === 'camera' || key === 'cam') {
           cameraRaw = val;
+        } else if (key === 'cocanh' || key === 'size') {
+          shotSizeRaw = val.toLowerCase();
+        } else if (key === 'ban' || key === 'desk') {
+          deskExplicit = /^(co|có|yes|true|1)$/i.test(val);
+        } else if (key === 'den' || key === 'glow') {
+          glowProp = /lamp|den|binh/i.test(val) ? 'lamp' : /amber|cam|lua/i.test(val) ? 'amber' : 'none';
         } else if (key === 'chuyencanh' || key === 'transition') {
           transitionRaw = val;
         }
@@ -255,6 +271,17 @@ export function compileMarkdownScript(markdown: string): CompiledMarkdownResult 
       };
     });
 
+    const shotSize: 'wide' | 'medium' | 'close-up' =
+      shotSizeRaw === 'wide' || shotSizeRaw === 'close-up' || shotSizeRaw === 'medium'
+        ? shotSizeRaw
+        : idx % 3 === 0
+          ? 'wide'
+          : idx % 3 === 1
+            ? 'medium'
+            : 'close-up';
+    const foregroundDesk =
+      deskExplicit !== undefined ? deskExplicit : (bgPreset === 'room' || bgPreset === 'office') && shotSize !== 'wide';
+
     return {
       id: shotId,
       title: sec.heading,
@@ -262,6 +289,9 @@ export function compileMarkdownScript(markdown: string): CompiledMarkdownResult 
         ? { kind: 'image-parallax', presetId: bgPreset, imagePath: bgImage, parallaxDepth: 0.35 }
         : { kind: 'svg-2d', presetId: bgPreset, parallaxDepth: 0.35 },
       camera: parseCamera(cameraRaw, idx),
+      shotSize,
+      foregroundDesk,
+      glowProp,
       transition: parseTransition(transitionRaw),
       characters,
       lines: dialogLines,

@@ -16,10 +16,6 @@ function escapeHtml(raw: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/**
- * Sinh trang HTML/SVG 2D & 2.5D deterministic hoàn chỉnh (hỗ trợ 9:16 và 16:9).
- * Tỷ lệ nhân vật to rõ (chiếm ~42–48% chiều cao), cel-shaded nét mực đậm.
- */
 export function buildStageHtml(payload: StageRenderPayload, options: { initialMs?: number; fontBaseUrl?: string } = {}): string {
   const { timeline, script, characters } = payload;
   const fontBase = options.fontBaseUrl ?? '/assets/fonts';
@@ -38,7 +34,7 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
       width: ${timeline.width}px;
       height: ${timeline.height}px;
       overflow: hidden;
-      background: #0f172a;
+      background: #090d16;
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
     }
     #stage {
@@ -46,7 +42,7 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
       width: ${timeline.width}px;
       height: ${timeline.height}px;
       overflow: hidden;
-      background: #0f172a;
+      background: #090d16;
     }
     #world {
       position: absolute;
@@ -54,7 +50,7 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
       transform-origin: center center;
       will-change: transform;
     }
-    #bg-layer, #actors-layer {
+    #bg-layer, #actors-layer, #fg-layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -68,11 +64,18 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
       object-fit: cover;
       will-change: transform;
     }
+    #vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 52%, rgba(0, 0, 0, 0.56) 100%);
+      pointer-events: none;
+      z-index: 25;
+    }
     #caption-wrap {
       position: absolute;
       left: ${timeline.width > timeline.height ? '12%' : '8%'};
       right: ${timeline.width > timeline.height ? '12%' : '8%'};
-      bottom: ${timeline.width > timeline.height ? '7%' : '12%'};
+      bottom: ${timeline.width > timeline.height ? '8%' : '22%'};
       text-align: center;
       z-index: 30;
       pointer-events: none;
@@ -81,7 +84,7 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
       display: inline-block;
       color: #ffffff;
       font-weight: 800;
-      font-size: ${timeline.width > timeline.height ? 48 : 52}px;
+      font-size: ${timeline.width > timeline.height ? 48 : 50}px;
       line-height: 1.22;
       letter-spacing: -0.01em;
       text-shadow:
@@ -89,7 +92,7 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
          4px -4px 0 #0b0e14,
         -4px  4px 0 #0b0e14,
          4px  4px 0 #0b0e14,
-         0px  5px 12px rgba(0,0,0,0.8);
+         0px  5px 12px rgba(0,0,0,0.85);
     }
     #shot-hud {
       position: absolute;
@@ -112,7 +115,9 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
     <div id="world">
       <div id="bg-layer"></div>
       <div id="actors-layer"></div>
+      <div id="fg-layer"></div>
     </div>
+    <div id="vignette"></div>
     <div id="caption-wrap"><span id="caption-text"></span></div>
     <div id="shot-hud">SH001</div>
   </div>
@@ -134,10 +139,11 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
       const localMs = clamped - tShot.startMs;
       const progress = tShot.durationMs > 0 ? Math.min(1, localMs / tShot.durationMs) : 0;
 
-      let camScale = 1;
+      const sizeScale = shot.shotSize === 'close-up' ? 1.24 : shot.shotSize === 'medium' ? 1.10 : 1.0;
+      let camScale = sizeScale;
       let camX = 0;
-      if (shot.camera === 'zoom-in') camScale = 1 + progress * 0.08;
-      else if (shot.camera === 'zoom-out') camScale = 1.08 - progress * 0.08;
+      if (shot.camera === 'zoom-in') camScale = sizeScale + progress * 0.08;
+      else if (shot.camera === 'zoom-out') camScale = sizeScale + 0.08 - progress * 0.08;
       else if (shot.camera === 'pan-left') camX = 36 - progress * 72;
       else if (shot.camera === 'pan-right') camX = -36 + progress * 72;
       document.getElementById('world').style.transform = \`translate(\${camX.toFixed(1)}px, 0px) scale(\${camScale.toFixed(4)})\`;
@@ -146,14 +152,16 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
       if (shot.background && shot.background.kind === 'image-parallax' && shot.background.imagePath) {
         bgLayer.innerHTML = \`<img id="bg-image" src="\${shot.background.imagePath}" style="transform: translate(\${(camX * 0.4).toFixed(1)}px, 0) scale(1.04);" />\`;
       } else {
-        bgLayer.innerHTML = buildSvgBackground(shot.background ? shot.background.presetId : 'road', camX, W, H);
+        bgLayer.innerHTML = buildSvgBackground(shot.background ? shot.background.presetId : 'room', camX, W, H);
       }
 
       const activeLine = tShot.lines.find((l) => clamped >= l.startMs && clamped < l.endMs) || null;
       const actorsLayer = document.getElementById('actors-layer');
       const count = (shot.characters || []).length;
       const slotMap = { left: Math.round(W * 0.30), center: Math.round(W * 0.50), right: Math.round(W * 0.70) };
-      const groundY = Math.round(H * (IS_LANDSCAPE ? 0.80 : 0.76));
+      const groundY = shot.foregroundDesk
+        ? Math.round(H * (IS_LANDSCAPE ? 0.74 : 0.68))
+        : Math.round(H * (IS_LANDSCAPE ? 0.78 : 0.73));
 
       actorsLayer.innerHTML = (shot.characters || []).map((pl) => {
         const charObj = CHAR_MAP.get(pl.characterId);
@@ -170,8 +178,7 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
         }
         const emotion = isSpeaking && activeLine ? activeLine.emotion : pl.initialEmotion;
         const x = slotMap[pl.slot] || Math.round(W * 0.5);
-        // Phóng to nhân vật rõ ràng giống khung mẫu (1 nhân vật to hơn 2 nhân vật)
-        const baseScale = IS_LANDSCAPE ? 1.15 : (count <= 1 ? 1.85 : 1.48);
+        const baseScale = IS_LANDSCAPE ? 1.15 : (count <= 1 ? 1.78 : 1.44);
         const scale = (pl.scale || 1) * baseScale;
         const flip = pl.facing === 'left' ? -1 : 1;
 
@@ -182,6 +189,7 @@ export function buildStageHtml(payload: StageRenderPayload, options: { initialMs
         return \`<div style="position:absolute;left:\${x}px;top:\${groundY}px;transform:translate(-50%,-82%) scale(\${(scale * flip).toFixed(3)}, \${scale.toFixed(3)});">\${inner}</div>\`;
       }).join('');
 
+      document.getElementById('fg-layer').innerHTML = buildForegroundLayer(shot, camX, W, H);
       document.getElementById('caption-text').textContent = (DATA.script.captionsEnabled && activeLine) ? activeLine.text : '';
       document.getElementById('shot-hud').textContent = tShot.id;
     }
