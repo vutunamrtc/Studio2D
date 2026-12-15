@@ -4,7 +4,7 @@ export const KEBAB_ID_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
 
 export const KebabIdSchema = z.string().regex(KEBAB_ID_REGEX, 'ID phải là kebab-case');
-export const AspectRatioSchema = z.enum(['9:16', '16:9']);
+export const AspectRatioSchema = z.enum(['9:16', '16:9', '1:1']);
 export type AspectRatio = z.infer<typeof AspectRatioSchema>;
 
 export const ExportPresetSchema = z.enum(['final-1080p', 'draft-540p']);
@@ -17,8 +17,33 @@ export function getStageDimensions(
   if (aspectRatio === '16:9') {
     return preset === 'draft-540p' ? { width: 960, height: 540 } : { width: 1920, height: 1080 };
   }
+  if (aspectRatio === '1:1') {
+    return preset === 'draft-540p' ? { width: 540, height: 540 } : { width: 1080, height: 1080 };
+  }
   return preset === 'draft-540p' ? { width: 540, height: 960 } : { width: 1080, height: 1920 };
 }
+
+export const Vec3Schema = z.tuple([z.number(), z.number(), z.number()]);
+export type Vec3 = z.infer<typeof Vec3Schema>;
+
+export const LayoutModeSchema = z.enum([
+  'diorama-room',
+  'flyout-world',
+  'split-compare',
+  'infographic-stage',
+]);
+export type LayoutMode = z.infer<typeof LayoutModeSchema>;
+
+export const VisemeSchema = z.enum(['A', 'O', 'E', 'U', 'M', 'REST']);
+export type Viseme = z.infer<typeof VisemeSchema>;
+
+export const WordTimingSchema = z.object({
+  word: z.string(),
+  startMs: z.number().int().min(0),
+  endMs: z.number().int().min(0),
+  viseme: VisemeSchema.default('A'),
+});
+export type WordTiming = z.infer<typeof WordTimingSchema>;
 
 export const CharacterStyleSchema = z.enum(['bean-cartoon', 'stickman', 'chibi', 'png-sprite']);
 export type CharacterStyle = z.infer<typeof CharacterStyleSchema>;
@@ -92,9 +117,23 @@ export const CameraMoveSchema = z.enum([
   'pan-right',
   'zoom-in',
   'zoom-out',
+  'push-in',
+  'pull-out',
+  'flyout',
   'shake',
 ]);
 export type CameraMove = z.infer<typeof CameraMoveSchema>;
+
+export const CameraRigSchema = z.object({
+  preset: CameraMoveSchema.default('push-in'),
+  from: Vec3Schema.default([0, 2.15, 6.2]),
+  to: Vec3Schema.default([0, 2.05, 5.2]),
+  target: Vec3Schema.default([0, 1.35, 0]),
+  fov: z.number().min(20).max(75).default(35),
+  dof: z.boolean().default(false),
+  dofFocusDistance: z.number().min(0.5).max(30).default(5.5),
+});
+export type CameraRig = z.infer<typeof CameraRigSchema>;
 
 export const TransitionSchema = z.enum(['cut', 'fade', 'wipe-left', 'wipe-right', 'whip-pan']);
 export type Transition = z.infer<typeof TransitionSchema>;
@@ -129,16 +168,77 @@ export const ShotCharacterPlacementSchema = z.object({
 });
 export type ShotCharacterPlacement = z.infer<typeof ShotCharacterPlacementSchema>;
 
+export const Actor3DSchema = z.object({
+  id: z.string().min(1),
+  characterId: KebabIdSchema,
+  type: z.enum(['sticker-2d', 'png-sprite', 'rive-2d']).default('sticker-2d'),
+  position: Vec3Schema.default([0, 0, -0.55]),
+  scale: z.number().min(0.4).max(2.2).default(1),
+  facing: z.enum(['left', 'right']).default('right'),
+  emotion: EmotionSchema.default('neutral'),
+});
+export type Actor3D = z.infer<typeof Actor3DSchema>;
+
+export const PropModelSchema = z.enum([
+  'workbench',
+  'tesla-coil',
+  'glow-flask',
+  'desk-lamp',
+  'copper-spool',
+  'monitor',
+  'bookshelf',
+  'plant',
+  'battery-pack',
+  'chart-tower',
+  'glb',
+]);
+export type PropModel = z.infer<typeof PropModelSchema>;
+
+export const Prop3DSchema = z.object({
+  id: z.string().min(1),
+  model: PropModelSchema,
+  label: z.string().optional(),
+  glbUrl: z.string().optional(),
+  position: Vec3Schema.default([0, 0, 0]),
+  rotation: Vec3Schema.default([0, 0, 0]),
+  scale: z.number().min(0.2).max(4).default(1),
+  emissiveColor: z.string().regex(HEX_COLOR_REGEX).optional(),
+  emissiveIntensity: z.number().min(0).max(6).default(0),
+  spinSpeed: z.number().min(-10).max(10).default(0),
+  visible: z.boolean().default(true),
+});
+export type Prop3D = z.infer<typeof Prop3DSchema>;
+
+export const VfxTypeSchema = z.enum(['electric-spark', 'cable-pulse', 'particles']);
+export type VfxType = z.infer<typeof VfxTypeSchema>;
+
+export const VfxEventSchema = z.object({
+  id: z.string().min(1),
+  type: VfxTypeSchema,
+  from: Vec3Schema.default([-0.9, 1.45, 0.55]),
+  to: Vec3Schema.default([0.85, 1.55, 0.55]),
+  color: z.string().regex(HEX_COLOR_REGEX).default('#FFE066'),
+  startFrame: z.number().int().min(0).default(0),
+  endFrame: z.number().int().min(1).default(120),
+  intensity: z.number().min(0.2).max(5).default(2.4),
+});
+export type VfxEvent = z.infer<typeof VfxEventSchema>;
+
 export const ShotSchema = z.object({
   id: z.string().min(1),
   title: z.string().default(''),
+  layout: LayoutModeSchema.default('diorama-room'),
   background: BackgroundSourceSchema.default({ kind: 'svg-2d', presetId: 'room', parallaxDepth: 0.35 }),
-  camera: CameraMoveSchema.default('zoom-in'),
+  camera: CameraMoveSchema.default('push-in'),
+  cameraRig: CameraRigSchema.optional(),
   shotSize: ShotSizeSchema.default('medium'),
   foregroundDesk: z.boolean().default(false),
   glowProp: z.enum(['none', 'amber', 'lamp']).default('none'),
   transition: TransitionSchema.default('cut'),
   characters: z.array(ShotCharacterPlacementSchema).default([]),
+  actors: z.array(Actor3DSchema).default([]),
+  props: z.array(Prop3DSchema).default([]),
+  vfx: z.array(VfxEventSchema).default([]),
   lines: z.array(LineSchema).default([]),
   minDurationMs: z.number().int().min(800).max(30000).default(1800),
 });
@@ -150,7 +250,7 @@ export const ScriptSchema = z.object({
   music: z.string().default('lofi'),
   musicVolume: z.number().min(0).max(1).default(0.18),
   captionsEnabled: z.boolean().default(true),
-  theme: z.string().default('studio'),
+  theme: z.string().default('science-lab'),
   shots: z.array(ShotSchema).min(1),
 });
 export type Script = z.infer<typeof ScriptSchema>;
@@ -160,9 +260,11 @@ export const AudioLineMetaSchema = z.object({
   shotId: z.string(),
   lineIndex: z.number().int().min(0),
   wavPath: z.string(),
+  audioUrl: z.string().optional(),
   durationMs: z.number().int().min(100),
   envelope: z.array(z.number().min(0).max(1)).default([]),
   envelopeWindowMs: z.number().int().min(10).default(40),
+  words: z.array(WordTimingSchema).optional(),
 });
 export type AudioLineMeta = z.infer<typeof AudioLineMetaSchema>;
 
@@ -177,12 +279,20 @@ export const TimelineLineSchema = z.object({
   durationMs: z.number().int().min(1),
   envelope: z.array(z.number()),
   envelopeWindowMs: z.number().int(),
+  words: z.array(WordTimingSchema).default([]),
+  audioUrl: z.string().optional(),
 });
 export type TimelineLine = z.infer<typeof TimelineLineSchema>;
 
 export const TimelineShotSchema = z.object({
   id: z.string(),
   index: z.number().int().min(0),
+  title: z.string().default(''),
+  layout: LayoutModeSchema.default('diorama-room'),
+  cameraRig: CameraRigSchema.optional(),
+  actors: z.array(Actor3DSchema).default([]),
+  props: z.array(Prop3DSchema).default([]),
+  vfx: z.array(VfxEventSchema).default([]),
   startMs: z.number().int().min(0),
   endMs: z.number().int().min(0),
   durationMs: z.number().int().min(1),
@@ -196,11 +306,63 @@ export const TimelineSchema = z.object({
   fps: z.number().int().min(12).max(60).default(30),
   width: z.number().int().min(360).max(2160),
   height: z.number().int().min(360).max(3840),
+  aspectRatio: AspectRatioSchema.default('9:16'),
+  theme: z.string().default('science-lab'),
   totalDurationMs: z.number().int().min(1),
   totalFrames: z.number().int().min(1),
   shots: z.array(TimelineShotSchema),
 });
 export type Timeline = z.infer<typeof TimelineSchema>;
+
+export const ThemePackSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  description: z.string(),
+  colors: z.object({
+    primary: z.string().regex(HEX_COLOR_REGEX),
+    accent: z.string().regex(HEX_COLOR_REGEX),
+    background: z.string().regex(HEX_COLOR_REGEX),
+    fog: z.string().regex(HEX_COLOR_REGEX),
+    floor: z.string().regex(HEX_COLOR_REGEX),
+    wall: z.string().regex(HEX_COLOR_REGEX),
+    captionStroke: z.string().regex(HEX_COLOR_REGEX),
+    captionHighlight: z.string().regex(HEX_COLOR_REGEX),
+  }),
+  lighting: z.object({
+    ambient: z.number().min(0).max(2),
+    hemiSky: z.string().regex(HEX_COLOR_REGEX),
+    hemiGround: z.string().regex(HEX_COLOR_REGEX),
+    hemiIntensity: z.number().min(0).max(2),
+    keyColor: z.string().regex(HEX_COLOR_REGEX),
+    keyIntensity: z.number().min(0).max(4),
+    rimColor: z.string().regex(HEX_COLOR_REGEX),
+    rimIntensity: z.number().min(0).max(3),
+  }),
+  postprocessing: z.object({
+    bloomIntensity: z.number().min(0).max(3),
+    bloomThreshold: z.number().min(0).max(2),
+    dofFocusDistance: z.number().min(0.5).max(30),
+    vignette: z.number().min(0).max(1),
+  }),
+});
+export type ThemePack = z.infer<typeof ThemePackSchema>;
+
+export const CriticCheckSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  status: z.enum(['pass', 'warn', 'fail']),
+  detail: z.string(),
+});
+export type CriticCheck = z.infer<typeof CriticCheckSchema>;
+
+export const CriticReportSchema = z.object({
+  passed: z.boolean(),
+  score: z.number().min(0).max(100),
+  shotCount: z.number().int().min(0),
+  totalDurationSec: z.number().min(0),
+  checks: z.array(CriticCheckSchema),
+});
+export type CriticReport = z.infer<typeof CriticReportSchema>;
 
 export const ProjectSchema = z.object({
   id: KebabIdSchema,

@@ -1,0 +1,31 @@
+{
+  "id": "night-workshop",
+  "name": "Xưởng đêm (Night Workshop)",
+  "description": "Tương phản cao giữa ánh đèn bàn hổ phách và nền xanh đêm điện ảnh.",
+  "colors": {
+    "primary": "#FB923C",
+    "accent": "#38BDF8",
+    "background": "#090C14",
+    "fog": "#0D121F",
+    "floor": "#35261D",
+    "wall": "#151B28",
+    "captionStroke": "#05070C",
+    "captionHighlight": "#FBBF24"
+  },
+  "lighting": {
+    "ambient": 0.26,
+    "hemiSky": "#4A6FA5",
+    "hemiGround": "#2A1A12",
+    "hemiIntensity": 0.55,
+    "keyColor": "#FFD199",
+    "keyIntensity": 1.55,
+    "rimColor": "#38BDF8",
+    "rimIntensity": 1.1
+  },
+  "postprocessing": {
+    "bloomIntensity": 1.35,
+    "bloomThreshold": 0.88,
+    "dofFocusDistance": 4.8,
+    "vignette": 0.55
+  }
+}

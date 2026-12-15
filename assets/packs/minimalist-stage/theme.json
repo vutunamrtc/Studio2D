@@ -1,0 +1,31 @@
+{
+  "id": "minimalist-stage",
+  "name": "Sân khấu tối giản (Infographic)",
+  "description": "Cyclorama xám than mượt, viền sáng Rim Light tập trung tuyệt đối vào nhân vật & số liệu.",
+  "colors": {
+    "primary": "#F59E0B",
+    "accent": "#22D3EE",
+    "background": "#0C0F16",
+    "fog": "#0C0F16",
+    "floor": "#1C2230",
+    "wall": "#121722",
+    "captionStroke": "#07090E",
+    "captionHighlight": "#F59E0B"
+  },
+  "lighting": {
+    "ambient": 0.42,
+    "hemiSky": "#B8C7E0",
+    "hemiGround": "#1E2430",
+    "hemiIntensity": 0.8,
+    "keyColor": "#FFF1D6",
+    "keyIntensity": 1.65,
+    "rimColor": "#22D3EE",
+    "rimIntensity": 1.0
+  },
+  "postprocessing": {
+    "bloomIntensity": 0.9,
+    "bloomThreshold": 1.0,
+    "dofFocusDistance": 5.5,
+    "vignette": 0.38
+  }
+}

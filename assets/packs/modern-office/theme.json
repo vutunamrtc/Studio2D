@@ -1,0 +1,31 @@
+{
+  "id": "modern-office",
+  "name": "Văn phòng hiện đại (Modern Office)",
+  "description": "Ánh sáng ban ngày trung tính, gỗ sáng, màn hình và không gian làm việc gọn gàng.",
+  "colors": {
+    "primary": "#38BDF8",
+    "accent": "#F59E0B",
+    "background": "#161C28",
+    "fog": "#1A2230",
+    "floor": "#7C6248",
+    "wall": "#D8DEE9",
+    "captionStroke": "#0B0F17",
+    "captionHighlight": "#38BDF8"
+  },
+  "lighting": {
+    "ambient": 0.52,
+    "hemiSky": "#DCEBFF",
+    "hemiGround": "#59483B",
+    "hemiIntensity": 0.95,
+    "keyColor": "#FFF6E5",
+    "keyIntensity": 1.9,
+    "rimColor": "#93C5FD",
+    "rimIntensity": 0.65
+  },
+  "postprocessing": {
+    "bloomIntensity": 0.65,
+    "bloomThreshold": 1.1,
+    "dofFocusDistance": 5.8,
+    "vignette": 0.28
+  }
+}
