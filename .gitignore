@@ -1,0 +1,9 @@
+node_modules/
+dist/
+workspace/
+services/tts-vieneu/.venv/
+services/tts-vieneu/__pycache__/
+services/tts-vieneu/vieneu/__pycache__/
+services/tts-vieneu/vieneu_utils/__pycache__/
+.env
+*.log
