@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import type { Prop3D } from '../../../../packages/core/index.js';
+import type { EvaluatedTargetOverrides, Prop3D } from '../../../../packages/core/index.js';
 import { springValue } from './deterministicMath.js';
 
 export interface AnimatedPropHandle {
   id: string;
   group: THREE.Group;
-  updateAtFrame: (localFrame: number, fps: number) => void;
+  updateAtFrame: (localFrame: number, fps: number, overrides?: EvaluatedTargetOverrides) => void;
   dispose: () => void;
 }
 
@@ -510,6 +510,604 @@ export function buildProceduralProp(prop: Prop3D, maxAniso: number, isSoftwareGl
       bar.position.set(-0.16 + i * 0.16, 0.32, 0.23);
       root.add(bar);
     }
+  } else if (prop.model === 'amber-stone') {
+    const glowHex = prop.emissiveColor ?? '#FF8C00';
+    glowMaterial = new THREE.MeshStandardMaterial({
+      color: '#FFB703',
+      emissive: new THREE.Color(glowHex),
+      emissiveIntensity: Math.max(1.8, prop.emissiveIntensity),
+      roughness: 0.16,
+      metalness: 0.08,
+      toneMapped: false,
+    });
+    const shellMat = new THREE.MeshPhysicalMaterial({
+      color: '#F59E0B',
+      roughness: 0.14,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.78,
+      emissive: new THREE.Color('#D97706'),
+      emissiveIntensity: 0.55,
+    });
+    const core = new THREE.Mesh(new THREE.DodecahedronGeometry(0.19, 1), glowMaterial);
+    core.scale.set(1.15, 0.9, 0.85);
+    core.position.y = 0.2;
+    root.add(core);
+    const facet = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), shellMat);
+    facet.scale.set(1.22, 0.95, 0.92);
+    facet.position.y = 0.2;
+    facet.castShadow = true;
+    root.add(facet);
+    const rim = new THREE.Mesh(
+      new THREE.TorusGeometry(0.24, 0.015, 8, 24),
+      new THREE.MeshBasicMaterial({ color: '#FEF08A', transparent: true, opacity: 0.65 }),
+    );
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = 0.04;
+    root.add(rim);
+    dynamicLight = new THREE.PointLight(glowHex, 3.2, 5.5, 2);
+    dynamicLight.position.set(0, 0.28, 0.1);
+    root.add(dynamicLight);
+  } else if (prop.model === 'sulfur-globe') {
+    const woodMat = new THREE.MeshStandardMaterial({ color: '#6E472B', roughness: 0.64, metalness: 0.06 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: '#94A3B8', roughness: 0.3, metalness: 0.82 });
+    const glowHex = prop.emissiveColor ?? '#FACC15';
+    glowMaterial = new THREE.MeshStandardMaterial({
+      color: '#FDE047',
+      emissive: new THREE.Color(glowHex),
+      emissiveIntensity: Math.max(1.2, prop.emissiveIntensity),
+      roughness: 0.34,
+      metalness: 0.05,
+    });
+    const base = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 0.44), woodMat);
+    base.position.y = 0.04;
+    base.castShadow = true;
+    root.add(base);
+    for (const sx of [-0.36, 0.36]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.56, 0.12), woodMat);
+      post.position.set(sx, 0.36, 0);
+      post.castShadow = true;
+      root.add(post);
+    }
+    const rotor = new THREE.Group();
+    rotor.position.set(0, 0.54, 0);
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 20), glowMaterial);
+    globe.castShadow = true;
+    rotor.add(globe);
+    // Band strips so rotation is clearly visible
+    const band = new THREE.Mesh(
+      new THREE.TorusGeometry(0.282, 0.014, 8, 28),
+      new THREE.MeshStandardMaterial({ color: '#CA8A04', roughness: 0.5 }),
+    );
+    rotor.add(band);
+    const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.94, 12), steelMat);
+    axle.rotation.z = Math.PI / 2;
+    rotor.add(axle);
+    const crankArm = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.2, 0.03), steelMat);
+    crankArm.position.set(0.46, 0.08, 0);
+    rotor.add(crankArm);
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.14, 10), woodMat);
+    handle.rotation.z = Math.PI / 2;
+    handle.position.set(0.53, 0.17, 0);
+    rotor.add(handle);
+    root.add(rotor);
+    spinTarget = rotor;
+    dynamicLight = new THREE.PointLight(glowHex, 2.2, 4.8, 2);
+    dynamicLight.position.set(0, 0.62, 0.2);
+    root.add(dynamicLight);
+  } else if (prop.model === 'leyden-jar') {
+    const brassMat = new THREE.MeshStandardMaterial({ color: '#E0AC58', roughness: 0.22, metalness: 0.9 });
+    const foilMat = new THREE.MeshStandardMaterial({ color: '#B4B9C2', roughness: 0.28, metalness: 0.85 });
+    const corkMat = new THREE.MeshStandardMaterial({ color: '#8B5E3C', roughness: 0.85, metalness: 0.02 });
+    const glowHex = prop.emissiveColor ?? '#38BDF8';
+    glowMaterial = new THREE.MeshStandardMaterial({
+      color: '#BAE6FD',
+      emissive: new THREE.Color(glowHex),
+      emissiveIntensity: Math.max(2.2, prop.emissiveIntensity),
+      roughness: 0.1,
+      toneMapped: false,
+    });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: '#E0F2FE',
+      roughness: 0.08,
+      metalness: 0.05,
+      transmission: isSoftwareGl ? 0 : 0.82,
+      transparent: true,
+      opacity: isSoftwareGl ? 0.36 : 0.9,
+      ior: 1.5,
+      depthWrite: false,
+    });
+    const foil = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.34, 24), foilMat);
+    foil.position.y = 0.17;
+    foil.castShadow = true;
+    root.add(foil);
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.225, 0.225, 0.62, 24), glassMat);
+    glass.position.y = 0.32;
+    glass.renderOrder = 3;
+    root.add(glass);
+    const plasmaCore = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.44, 18), glowMaterial);
+    plasmaCore.position.y = 0.33;
+    root.add(plasmaCore);
+    const cork = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.15, 0.08, 18), corkMat);
+    cork.position.y = 0.65;
+    root.add(cork);
+    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.36, 12), brassMat);
+    rod.position.y = 0.78;
+    root.add(rod);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 16), brassMat);
+    knob.position.y = 0.96;
+    root.add(knob);
+    dynamicLight = new THREE.PointLight(glowHex, 3.2, 6.0, 2);
+    dynamicLight.position.set(0, 0.56, 0.12);
+    root.add(dynamicLight);
+  } else if (prop.model === 'voltaic-pile') {
+    const woodMat = new THREE.MeshStandardMaterial({ color: '#5A3A24', roughness: 0.68 });
+    const copperMat = new THREE.MeshStandardMaterial({ color: '#D97736', roughness: 0.28, metalness: 0.88 });
+    const zincMat = new THREE.MeshStandardMaterial({ color: '#94A3B8', roughness: 0.34, metalness: 0.84 });
+    const clothMat = new THREE.MeshStandardMaterial({ color: '#E2E8F0', roughness: 0.9 });
+    const glowHex = prop.emissiveColor ?? '#38BDF8';
+    glowMaterial = new THREE.MeshStandardMaterial({
+      color: '#E0F2FE',
+      emissive: new THREE.Color(glowHex),
+      emissiveIntensity: Math.max(1.8, prop.emissiveIntensity),
+      toneMapped: false,
+    });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.35, 0.08, 22), woodMat);
+    base.position.y = 0.04;
+    base.castShadow = true;
+    root.add(base);
+    // Stacked copper + cloth + zinc discs
+    for (let i = 0; i < 8; i += 1) {
+      const y = 0.1 + i * 0.085;
+      const cu = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.028, 20), copperMat);
+      cu.position.y = y;
+      cu.castShadow = true;
+      root.add(cu);
+      const cl = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.205, 0.02, 20), clothMat);
+      cl.position.y = y + 0.026;
+      root.add(cl);
+      const zn = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.028, 20), zincMat);
+      zn.position.y = y + 0.052;
+      zn.castShadow = true;
+      root.add(zn);
+    }
+    // 3 vertical brass support rods
+    for (let r = 0; r < 3; r += 1) {
+      const a = (r / 3) * Math.PI * 2;
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.84, 8), woodMat);
+      rod.position.set(Math.cos(a) * 0.26, 0.46, Math.sin(a) * 0.26);
+      root.add(rod);
+    }
+    const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.05, 22), woodMat);
+    topCap.position.y = 0.86;
+    root.add(topCap);
+    // Glowing current wire loop
+    const wireCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.22, 0.12, 0),
+      new THREE.Vector3(0.46, 0.28, 0.18),
+      new THREE.Vector3(0.42, 0.68, 0.16),
+      new THREE.Vector3(0.12, 0.88, 0),
+    ]);
+    const wire = new THREE.Mesh(new THREE.TubeGeometry(wireCurve, 24, 0.02, 8, false), glowMaterial);
+    root.add(wire);
+    dynamicLight = new THREE.PointLight(glowHex, 2.2, 4.4, 2);
+    dynamicLight.position.set(0.38, 0.52, 0.2);
+    root.add(dynamicLight);
+  } else if (prop.model === 'magnet-generator') {
+    const woodMat = new THREE.MeshStandardMaterial({ color: '#6E472B', roughness: 0.65 });
+    const redMat = new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.38, metalness: 0.45 });
+    const silverMat = new THREE.MeshStandardMaterial({ color: '#CBD5E1', roughness: 0.26, metalness: 0.86 });
+    const coilTex = createCopperCoilTexture(maxAniso);
+    const copperMat = new THREE.MeshStandardMaterial({ map: coilTex, roughness: 0.3, metalness: 0.85 });
+    const glowHex = prop.emissiveColor ?? '#FDE047';
+    glowMaterial = new THREE.MeshStandardMaterial({
+      color: '#FFFBEB',
+      emissive: new THREE.Color(glowHex),
+      emissiveIntensity: Math.max(1.4, prop.emissiveIntensity),
+      toneMapped: false,
+    });
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.09, 0.56), woodMat);
+    base.position.y = 0.045;
+    base.castShadow = true;
+    root.add(base);
+    // Horseshoe magnet (U-shape)
+    const magArch = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.075, 14, 24, Math.PI), redMat);
+    magArch.position.set(-0.18, 0.44, 0);
+    magArch.castShadow = true;
+    root.add(magArch);
+    for (const mx of [-0.42, 0.06]) {
+      const pole = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.36, 0.15), redMat);
+      pole.position.set(mx, 0.26, 0);
+      pole.castShadow = true;
+      root.add(pole);
+      const tip = new THREE.Mesh(new THREE.BoxGeometry(0.155, 0.08, 0.155), silverMat);
+      tip.position.set(mx, 0.12, 0);
+      root.add(tip);
+    }
+    // Spinning copper coil & hand-crank
+    const rotor = new THREE.Group();
+    rotor.position.set(0.26, 0.4, 0);
+    const coil = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.26, 20), copperMat);
+    coil.rotation.z = Math.PI / 2;
+    coil.castShadow = true;
+    rotor.add(coil);
+    const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 10, 24), silverMat);
+    wheel.rotation.y = Math.PI / 2;
+    wheel.position.x = 0.22;
+    rotor.add(wheel);
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.14, 10), woodMat);
+    handle.rotation.z = Math.PI / 2;
+    handle.position.set(0.3, 0.18, 0);
+    rotor.add(handle);
+    root.add(rotor);
+    spinTarget = rotor;
+    const sparkDot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 12), glowMaterial);
+    sparkDot.position.set(0.1, 0.42, 0.14);
+    root.add(sparkDot);
+    dynamicLight = new THREE.PointLight(glowHex, 1.8, 4.0, 2);
+    dynamicLight.position.set(0.1, 0.5, 0.25);
+    root.add(dynamicLight);
+  } else if (prop.model === 'steam-engine') {
+    const ironMat = new THREE.MeshStandardMaterial({ color: '#1F2937', roughness: 0.46, metalness: 0.78 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: '#D99B38', roughness: 0.22, metalness: 0.9 });
+    const redMat = new THREE.MeshStandardMaterial({ color: '#B91C1C', roughness: 0.44, metalness: 0.35 });
+    const glowHex = prop.emissiveColor ?? '#F97316';
+    glowMaterial = new THREE.MeshStandardMaterial({
+      color: '#FED7AA',
+      emissive: new THREE.Color(glowHex),
+      emissiveIntensity: Math.max(1.8, prop.emissiveIntensity),
+      toneMapped: false,
+    });
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.14, 0.78), ironMat);
+    base.position.y = 0.07;
+    base.castShadow = true;
+    root.add(base);
+    // Horizontal brass boiler
+    const boiler = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.92, 24), brassMat);
+    boiler.rotation.z = Math.PI / 2;
+    boiler.position.set(-0.18, 0.48, 0);
+    boiler.castShadow = true;
+    root.add(boiler);
+    // Firebox window glow
+    const firebox = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.2, 0.06), glowMaterial);
+    firebox.position.set(-0.48, 0.26, 0.24);
+    root.add(firebox);
+    // Tall smokestack chimney
+    const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.62, 16), ironMat);
+    chimney.position.set(-0.44, 0.94, 0);
+    chimney.castShadow = true;
+    root.add(chimney);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.022, 8, 18), brassMat);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.set(-0.44, 1.24, 0);
+    root.add(rim);
+    // Spinning flywheel on the right
+    const wheelGroup = new THREE.Group();
+    wheelGroup.position.set(0.45, 0.48, 0.18);
+    const wheelRim = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.045, 12, 28), redMat);
+    wheelRim.castShadow = true;
+    wheelGroup.add(wheelRim);
+    for (let s = 0; s < 6; s += 1) {
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.032, 0.03), brassMat);
+      spoke.rotation.z = (s / 6) * Math.PI;
+      wheelGroup.add(spoke);
+    }
+    root.add(wheelGroup);
+    spinTarget = wheelGroup;
+    dynamicLight = new THREE.PointLight(glowHex, 2.2, 4.6, 2);
+    dynamicLight.position.set(-0.48, 0.35, 0.55);
+    root.add(dynamicLight);
+  } else if (prop.model === 'power-pole') {
+    const woodMat = new THREE.MeshStandardMaterial({ color: '#5A3E2B', roughness: 0.8 });
+    const insulatorMat = new THREE.MeshStandardMaterial({ color: '#38BDF8', roughness: 0.2, metalness: 0.2 });
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 4.2, 12), woodMat);
+    pole.position.y = 2.1;
+    pole.castShadow = true;
+    root.add(pole);
+    for (const cy of [3.55, 3.92]) {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.1, 0.1), woodMat);
+      arm.position.set(0, cy, 0);
+      arm.castShadow = true;
+      root.add(arm);
+      for (const ix of [-0.72, -0.28, 0.28, 0.72]) {
+        const ins = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.12, 10), insulatorMat);
+        ins.position.set(ix, cy + 0.09, 0);
+        root.add(ins);
+      }
+    }
+  } else if (prop.model === 'transformer-box') {
+    const steelMat = new THREE.MeshStandardMaterial({ color: '#64748B', roughness: 0.42, metalness: 0.72 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.5, metalness: 0.6 });
+    const glowHex = prop.emissiveColor ?? '#F59E0B';
+    glowMaterial = new THREE.MeshStandardMaterial({
+      color: glowHex,
+      emissive: new THREE.Color(glowHex),
+      emissiveIntensity: Math.max(1.2, prop.emissiveIntensity),
+      toneMapped: false,
+    });
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.86, 20), steelMat);
+    drum.position.y = 0.43;
+    drum.castShadow = true;
+    root.add(drum);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.07, 20), darkMat);
+    lid.position.y = 0.88;
+    root.add(lid);
+    // Cooling fins
+    for (let i = 0; i < 6; i += 1) {
+      const a = (i / 6) * Math.PI * 2;
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.64, 0.12), darkMat);
+      fin.position.set(Math.cos(a) * 0.34, 0.43, Math.sin(a) * 0.34);
+      fin.rotation.y = -a;
+      root.add(fin);
+    }
+    // Ceramic bushings on top
+    for (const bx of [-0.14, 0.14]) {
+      const bush = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 0.24, 12), glowMaterial);
+      bush.position.set(bx, 1.02, 0);
+      root.add(bush);
+    }
+    dynamicLight = new THREE.PointLight(glowHex, 1.6, 4.2, 2);
+    dynamicLight.position.set(0, 1.05, 0.25);
+    root.add(dynamicLight);
+  } else if (prop.model === 'rug') {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 384;
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#991B1B';
+    ctx.fillRect(0, 0, 512, 384);
+    ctx.strokeStyle = '#F59E0B';
+    ctx.lineWidth = 18;
+    ctx.strokeRect(20, 20, 472, 344);
+    ctx.strokeStyle = '#FEF08A';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(42, 42, 428, 300);
+    // Center diamond ornament
+    ctx.fillStyle = '#B45309';
+    ctx.beginPath();
+    ctx.moveTo(256, 86);
+    ctx.lineTo(392, 192);
+    ctx.lineTo(256, 298);
+    ctx.lineTo(120, 192);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    const rugTex = new THREE.CanvasTexture(canvas);
+    rugTex.colorSpace = THREE.SRGBColorSpace;
+    rugTex.anisotropy = Math.min(8, maxAniso);
+    const rug = new THREE.Mesh(
+      new THREE.BoxGeometry(3.4, 0.024, 2.2),
+      new THREE.MeshStandardMaterial({ map: rugTex, roughness: 0.92 }),
+    );
+    rug.position.y = 0.012;
+    rug.receiveShadow = true;
+    root.add(rug);
+  } else if (prop.model === 'dresser') {
+    const woodTex = createWoodTexture('#8C5835', 'rgba(42, 22, 10, 0.26)', maxAniso);
+    const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.56, metalness: 0.06 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: '#E0AC58', roughness: 0.24, metalness: 0.9 });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.08, 0.85), woodMat);
+    body.position.y = 0.62;
+    body.castShadow = true;
+    body.receiveShadow = true;
+    root.add(body);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.08, 0.92), woodMat);
+    top.position.y = 1.2;
+    top.receiveShadow = true;
+    root.add(top);
+    for (const dy of [0.32, 0.62, 0.92]) {
+      const drawer = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.23, 0.05), woodMat);
+      drawer.position.set(0, dy, 0.44);
+      root.add(drawer);
+      for (const kx of [-0.46, 0.46]) {
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), brassMat);
+        knob.position.set(kx, dy, 0.49);
+        root.add(knob);
+      }
+    }
+    for (const lx of [-0.94, 0.94]) {
+      for (const lz of [-0.34, 0.34]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, 0.12), woodMat);
+        leg.position.set(lx, 0.07, lz);
+        root.add(leg);
+      }
+    }
+  } else if (prop.model === 'wall-clock') {
+    const brassMat = new THREE.MeshStandardMaterial({ color: '#B47B38', roughness: 0.32, metalness: 0.75 });
+    const faceCanvas = document.createElement('canvas');
+    faceCanvas.width = 256;
+    faceCanvas.height = 256;
+    const ctx = faceCanvas.getContext('2d')!;
+    ctx.fillStyle = '#FFFBEB';
+    ctx.beginPath();
+    ctx.arc(128, 128, 120, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#1E293B';
+    ctx.lineWidth = 8;
+    ctx.stroke();
+    for (let i = 0; i < 12; i += 1) {
+      const a = (i / 12) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(128 + Math.cos(a) * 92, 128 + Math.sin(a) * 92);
+      ctx.lineTo(128 + Math.cos(a) * 108, 128 + Math.sin(a) * 108);
+      ctx.stroke();
+    }
+    const faceTex = new THREE.CanvasTexture(faceCanvas);
+    faceTex.colorSpace = THREE.SRGBColorSpace;
+    const casing = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.08, 28), brassMat);
+    casing.rotation.x = Math.PI / 2;
+    casing.position.y = 0.36;
+    root.add(casing);
+    const face = new THREE.Mesh(
+      new THREE.CircleGeometry(0.32, 28),
+      new THREE.MeshBasicMaterial({ map: faceTex }),
+    );
+    face.position.set(0, 0.36, 0.045);
+    root.add(face);
+    const hands = new THREE.Group();
+    hands.position.set(0, 0.36, 0.06);
+    const minHand = new THREE.Mesh(
+      new THREE.BoxGeometry(0.025, 0.24, 0.01),
+      new THREE.MeshBasicMaterial({ color: '#0F172A' }),
+    );
+    minHand.position.y = 0.09;
+    hands.add(minHand);
+    root.add(hands);
+    spinTarget = hands;
+  } else if (prop.model === 'hanging-bulb') {
+    const cordMat = new THREE.MeshStandardMaterial({ color: '#1F2937', roughness: 0.7 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: '#D99B38', roughness: 0.28, metalness: 0.88 });
+    const glowHex = prop.emissiveColor ?? '#FDE047';
+    glowMaterial = new THREE.MeshStandardMaterial({
+      color: '#FFFBEB',
+      emissive: new THREE.Color(glowHex),
+      emissiveIntensity: Math.max(2.6, prop.emissiveIntensity),
+      roughness: 0.08,
+      toneMapped: false,
+    });
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.3, 8), cordMat);
+    cord.position.y = 0.9;
+    root.add(cord);
+    const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.045, 0.12, 14), brassMat);
+    socket.position.y = 0.24;
+    root.add(socket);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.125, 18, 18), glowMaterial);
+    bulb.position.y = 0.1;
+    root.add(bulb);
+    dynamicLight = new THREE.PointLight(glowHex, 3.8, 8.5, 1.8);
+    dynamicLight.position.set(0, 0.05, 0.1);
+    root.add(dynamicLight);
+  } else if (prop.model === 'pedestal') {
+    const marbleMat = new THREE.MeshStandardMaterial({ color: '#E2E8F0', roughness: 0.32, metalness: 0.1 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: '#D99B38', roughness: 0.26, metalness: 0.85 });
+    const base = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.12, 0.9), marbleMat);
+    base.position.y = 0.06;
+    base.castShadow = true;
+    root.add(base);
+    const col = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.86, 16), marbleMat);
+    col.position.y = 0.55;
+    col.castShadow = true;
+    root.add(col);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.1, 0.84), goldMat);
+    top.position.y = 1.03;
+    top.receiveShadow = true;
+    root.add(top);
+  } else if (prop.model === 'picket-fence') {
+    const whiteMat = new THREE.MeshStandardMaterial({ color: '#E5E7EB', roughness: 0.7 });
+    for (const ry of [0.24, 0.62]) {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.06, 0.05), whiteMat);
+      rail.position.set(0, ry, -0.02);
+      root.add(rail);
+    }
+    for (let i = -5; i <= 5; i += 1) {
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.82, 0.04), whiteMat);
+      slat.position.set(i * 0.28, 0.41, 0);
+      slat.castShadow = true;
+      root.add(slat);
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.098, 0.14, 4), whiteMat);
+      tip.rotation.y = Math.PI / 4;
+      tip.position.set(i * 0.28, 0.89, 0);
+      root.add(tip);
+    }
+  } else if (prop.model === 'armchair') {
+    const fabricMat = new THREE.MeshStandardMaterial({ color: '#991B1B', roughness: 0.84 });
+    const woodMat = new THREE.MeshStandardMaterial({ color: '#4B2E1E', roughness: 0.65 });
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.34, 0.92), fabricMat);
+    seat.position.y = 0.32;
+    seat.castShadow = true;
+    root.add(seat);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.78, 0.24), fabricMat);
+    back.position.set(0, 0.74, -0.34);
+    back.castShadow = true;
+    root.add(back);
+    for (const ax of [-0.48, 0.48]) {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.42, 0.88), fabricMat);
+      arm.position.set(ax, 0.52, 0);
+      root.add(arm);
+    }
+    for (const lx of [-0.42, 0.42]) {
+      for (const lz of [-0.36, 0.36]) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.03, 0.16, 8), woodMat);
+        leg.position.set(lx, 0.08, lz);
+        root.add(leg);
+      }
+    }
+  } else if (prop.model === 'fridge') {
+    const shellMat = new THREE.MeshStandardMaterial({ color: '#E2E8F0', roughness: 0.26, metalness: 0.22 });
+    const chromeMat = new THREE.MeshStandardMaterial({ color: '#94A3B8', roughness: 0.18, metalness: 0.9 });
+    const glowHex = prop.emissiveColor ?? '#FEF9C3';
+    glowMaterial = new THREE.MeshStandardMaterial({
+      color: '#FFFFFF',
+      emissive: new THREE.Color(glowHex),
+      emissiveIntensity: Math.max(2.0, prop.emissiveIntensity),
+      toneMapped: false,
+    });
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.12, 2.05, 0.92), shellMat);
+    body.position.y = 1.025;
+    body.castShadow = true;
+    root.add(body);
+    const interior = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 1.3), glowMaterial);
+    interior.position.set(0, 0.82, 0.466);
+    root.add(interior);
+    // Open refrigerator door swung to the right
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.38, 0.1), shellMat);
+    door.position.set(0.95, 0.84, 0.78);
+    door.rotation.y = -0.82;
+    door.castShadow = true;
+    root.add(door);
+    const handle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.42, 0.06), chromeMat);
+    handle.position.set(-0.42, 1.72, 0.5);
+    root.add(handle);
+    dynamicLight = new THREE.PointLight(glowHex, 3.0, 5.5, 2);
+    dynamicLight.position.set(0, 1.0, 0.8);
+    root.add(dynamicLight);
+  } else if (prop.model === 'royal-bed') {
+    const frameMat = new THREE.MeshStandardMaterial({ color: '#5A321F', roughness: 0.58 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: '#D99B38', roughness: 0.25, metalness: 0.85 });
+    const quiltMat = new THREE.MeshStandardMaterial({ color: '#9D174D', roughness: 0.86 });
+    const pillowMat = new THREE.MeshStandardMaterial({ color: '#FFFBEB', roughness: 0.82 });
+    const mattress = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.42, 1.65), quiltMat);
+    mattress.position.y = 0.42;
+    mattress.castShadow = true;
+    mattress.receiveShadow = true;
+    root.add(mattress);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(2.42, 0.24, 1.74), frameMat);
+    base.position.y = 0.18;
+    root.add(base);
+    const headboard = new THREE.Mesh(new THREE.BoxGeometry(2.46, 1.35, 0.14), frameMat);
+    headboard.position.set(0, 0.86, -0.84);
+    headboard.castShadow = true;
+    root.add(headboard);
+    const goldTrim = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.1, 0.16), goldMat);
+    goldTrim.position.set(0, 1.54, -0.84);
+    root.add(goldTrim);
+    for (const px of [-0.54, 0.54]) {
+      const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.18, 0.42), pillowMat);
+      pillow.position.set(px, 0.72, -0.5);
+      root.add(pillow);
+    }
+  } else if (prop.model === 'table-lamp') {
+    const brassMat = new THREE.MeshStandardMaterial({ color: '#D99B38', roughness: 0.25, metalness: 0.88 });
+    const glowHex = prop.emissiveColor ?? '#FDE047';
+    glowMaterial = new THREE.MeshStandardMaterial({
+      color: '#FFFBEB',
+      emissive: new THREE.Color(glowHex),
+      emissiveIntensity: Math.max(2.0, prop.emissiveIntensity),
+      roughness: 0.4,
+      toneMapped: false,
+    });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.07, 18), brassMat);
+    base.position.y = 0.035;
+    root.add(base);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.042, 0.42, 12), brassMat);
+    stem.position.y = 0.26;
+    root.add(stem);
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.28, 0.34, 20), glowMaterial);
+    shade.position.y = 0.56;
+    root.add(shade);
+    dynamicLight = new THREE.PointLight(glowHex, 3.0, 6.4, 2);
+    dynamicLight.position.set(0, 0.55, 0.18);
+    root.add(dynamicLight);
   } else {
     // chart-tower (cho infographic-stage)
     const plinthMat = new THREE.MeshStandardMaterial({ color: '#1E2534', roughness: 0.42, metalness: 0.55 });
@@ -546,15 +1144,37 @@ export function buildProceduralProp(prop: Prop3D, maxAniso: number, isSoftwareGl
   return {
     id: prop.id,
     group: root,
-    updateAtFrame(localFrame: number, fps: number) {
-      if (spinTarget && prop.spinSpeed !== 0) {
-        spinTarget.rotation.x = (localFrame / fps) * prop.spinSpeed * Math.PI;
+    updateAtFrame(localFrame: number, fps: number, overrides?: EvaluatedTargetOverrides) {
+      if (overrides?.position) {
+        root.position.set(overrides.position[0], overrides.position[1], overrides.position[2]);
+      } else {
+        root.position.set(prop.position[0], prop.position[1], prop.position[2]);
       }
-      if (glowMaterial && prop.emissiveIntensity > 0) {
-        const pulse = 1 + Math.sin((localFrame / fps) * 6.0) * 0.16;
-        glowMaterial.emissiveIntensity = prop.emissiveIntensity * pulse;
-        if (dynamicLight) {
-          dynamicLight.intensity = 2.1 * pulse;
+      if (overrides?.rotation) {
+        root.rotation.set(overrides.rotation[0], overrides.rotation[1], overrides.rotation[2]);
+      } else {
+        root.rotation.set(prop.rotation[0], prop.rotation[1], prop.rotation[2]);
+      }
+      root.scale.setScalar(overrides?.scale ?? prop.scale);
+
+      if (spinTarget && prop.spinSpeed !== 0) {
+        if (prop.model === 'steam-engine' || prop.model === 'wall-clock') {
+          spinTarget.rotation.z = -(localFrame / fps) * prop.spinSpeed * Math.PI;
+        } else {
+          spinTarget.rotation.x = (localFrame / fps) * prop.spinSpeed * Math.PI;
+        }
+      }
+      const effectiveEmissive = overrides?.emissiveIntensity ?? prop.emissiveIntensity;
+      if (glowMaterial) {
+        if (effectiveEmissive > 0) {
+          const pulse = 1 + Math.sin((localFrame / fps) * 6.0) * 0.16;
+          glowMaterial.emissiveIntensity = effectiveEmissive * pulse;
+          if (dynamicLight) {
+            dynamicLight.intensity = Math.max(0.4, effectiveEmissive * 1.15) * pulse;
+          }
+        } else {
+          glowMaterial.emissiveIntensity = 0;
+          if (dynamicLight) dynamicLight.intensity = 0;
         }
       }
       for (const bar of chartBars) {

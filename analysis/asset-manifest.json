@@ -1,0 +1,269 @@
+{
+  "characters": [
+    {
+      "id": "char-inventor",
+      "kind": "character",
+      "label": "The Inventor (2D Cutout Sticker)",
+      "source": "procedural://character/bean-cartoon",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "char-cat",
+      "kind": "character",
+      "label": "Workshop Grey Cat (2D Cutout Sticker)",
+      "source": "procedural://character/cat-cartoon",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "char-royal-guard",
+      "kind": "character",
+      "label": "British Royal Guard (Bearskin Cutout)",
+      "source": "procedural://character/royal-guard",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "char-president",
+      "kind": "character",
+      "label": "Startled President Cutout",
+      "source": "procedural://character/bean-cartoon",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "char-first-lady",
+      "kind": "character",
+      "label": "First Lady Cutout",
+      "source": "procedural://character/bean-cartoon",
+      "required": true,
+      "provenance": "observed"
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "bg-workshop-room",
+      "kind": "background",
+      "label": "Warm Oak Workshop Diorama",
+      "source": "procedural://layout/diorama-room",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "bg-palace-hall",
+      "kind": "background",
+      "label": "1746 Royal Palace Hall",
+      "source": "procedural://layout/palace-hall",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "bg-flyout-village",
+      "kind": "background",
+      "label": "Cutaway Room & Night Village Flyout",
+      "source": "procedural://layout/flyout-world",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "bg-power-street",
+      "kind": "background",
+      "label": "Moonlit Street & Power Grid",
+      "source": "procedural://layout/power-street",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "bg-royal-bedroom",
+      "kind": "background",
+      "label": "Royal Magenta Bedroom",
+      "source": "procedural://layout/royal-bedroom",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "bg-dresser-closeup",
+      "kind": "background",
+      "label": "Moonlit Dresser Finale Showcase",
+      "source": "procedural://layout/dresser-closeup",
+      "required": true,
+      "provenance": "observed"
+    }
+  ],
+  "props": [
+    {
+      "id": "prop-rug",
+      "kind": "prop",
+      "label": "Red & Gold Geometric Floor Rug",
+      "source": "procedural://prop/rug",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-dresser",
+      "kind": "prop",
+      "label": "Oak Wooden Dresser",
+      "source": "procedural://prop/dresser",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-workbench",
+      "kind": "prop",
+      "label": "Workshop Wooden Workbench",
+      "source": "procedural://prop/workbench",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-amber-stone",
+      "kind": "prop",
+      "label": "Glowing Amber Stone",
+      "source": "procedural://prop/amber-stone",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-sulfur-globe",
+      "kind": "prop",
+      "label": "Spinning Sulfur Ball Machine",
+      "source": "procedural://prop/sulfur-globe",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-leyden-jar",
+      "kind": "prop",
+      "label": "Glowing Cyan Leyden Jar",
+      "source": "procedural://prop/leyden-jar",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-pedestal",
+      "kind": "prop",
+      "label": "Royal Brass Pedestal",
+      "source": "procedural://prop/pedestal",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-voltaic-pile",
+      "kind": "prop",
+      "label": "Copper-Zinc Voltaic Pile Battery",
+      "source": "procedural://prop/voltaic-pile",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-copper-spool",
+      "kind": "prop",
+      "label": "Copper Wire Coil",
+      "source": "procedural://prop/copper-spool",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-magnet-generator",
+      "kind": "prop",
+      "label": "Hand-Crank Magnet Coil Generator",
+      "source": "procedural://prop/magnet-generator",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-steam-engine",
+      "kind": "prop",
+      "label": "Brass Flywheel Steam Engine",
+      "source": "procedural://prop/steam-engine",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-power-pole",
+      "kind": "prop",
+      "label": "Wooden Utility Power Pole",
+      "source": "procedural://prop/power-pole",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-transformer-box",
+      "kind": "prop",
+      "label": "Pole-Mounted AC Transformer",
+      "source": "procedural://prop/transformer-box",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-picket-fence",
+      "kind": "prop",
+      "label": "White Wooden Picket Fence",
+      "source": "procedural://prop/picket-fence",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-royal-bed",
+      "kind": "prop",
+      "label": "Quilted Royal Bed",
+      "source": "procedural://prop/royal-bed",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-table-lamp",
+      "kind": "prop",
+      "label": "Warm Glowing Table Lamp",
+      "source": "procedural://prop/table-lamp",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-fridge",
+      "kind": "prop",
+      "label": "Open Retro Refrigerator",
+      "source": "procedural://prop/fridge",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-wall-clock",
+      "kind": "prop",
+      "label": "Round Wall Clock",
+      "source": "procedural://prop/wall-clock",
+      "required": true,
+      "provenance": "observed"
+    },
+    {
+      "id": "prop-hanging-bulb",
+      "kind": "prop",
+      "label": "Wall-Wired Tungsten Bulb",
+      "source": "procedural://prop/hanging-bulb",
+      "required": true,
+      "provenance": "observed"
+    }
+  ],
+  "images": [],
+  "audio": [
+    {
+      "id": "aud-ref-master",
+      "kind": "audio",
+      "label": "Extracted Reference Audio Track",
+      "source": "/analysis/reference-audio.wav",
+      "required": false,
+      "provenance": "observed"
+    }
+  ],
+  "fonts": [
+    {
+      "id": "font-primary",
+      "kind": "font",
+      "label": "Be Vietnam Pro ExtraBold",
+      "source": "procedural://font/be-vietnam-pro",
+      "required": true,
+      "provenance": "inferred"
+    }
+  ]
+}

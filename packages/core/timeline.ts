@@ -151,8 +151,12 @@ export function buildTimeline(
     shot.lines.forEach((line, lineIndex) => {
       const key = makeLineKey(shot.id, lineIndex);
       const audio = audioMap[key];
-      const durMs = audio?.durationMs ?? estimateLineDurationMs(line.text, speed);
-      const startMs = cursorMs;
+      const hasExplicitRange =
+        line.explicitStartMs !== undefined && line.explicitEndMs !== undefined && line.explicitEndMs > line.explicitStartMs;
+      const startMs = hasExplicitRange ? shotStartMs + line.explicitStartMs! : cursorMs;
+      const durMs = hasExplicitRange
+        ? Math.max(100, line.explicitEndMs! - line.explicitStartMs!)
+        : (audio?.durationMs ?? estimateLineDurationMs(line.text, speed));
       const endMs = startMs + durMs;
       const words = buildWordTimings(line.text, startMs, endMs, audio?.words);
 
@@ -171,12 +175,16 @@ export function buildTimeline(
         audioUrl: audio?.audioUrl,
       });
 
-      cursorMs = endMs + (line.pauseAfterMs ?? 250);
+      cursorMs = Math.max(cursorMs, endMs + (hasExplicitRange ? 0 : (line.pauseAfterMs ?? 250)));
     });
 
-    const minEnd = shotStartMs + shot.minDurationMs;
-    if (cursorMs < minEnd) {
-      cursorMs = minEnd;
+    if (shot.explicitDurationMs !== undefined) {
+      cursorMs = shotStartMs + shot.explicitDurationMs;
+    } else {
+      const minEnd = shotStartMs + shot.minDurationMs;
+      if (cursorMs < minEnd) {
+        cursorMs = minEnd;
+      }
     }
 
     const shotEndMs = cursorMs;
@@ -195,10 +203,14 @@ export function buildTimeline(
       index,
       title: shot.title,
       layout: shot.layout ?? 'diorama-room',
+      transition: shot.transition ?? 'cut',
+      transitionDurationMs: shot.transitionDurationMs ?? 300,
+      lightingOverride: shot.lightingOverride,
       cameraRig: resolveDefaultCameraRig(shot, aspectRatio),
       actors: shot.actors ?? [],
       props: shot.props ?? [],
       vfx: resolvedVfx,
+      animations: shot.animations ?? [],
       startMs: shotStartMs,
       endMs: shotEndMs,
       durationMs: Math.max(1, shotEndMs - shotStartMs),
@@ -215,6 +227,7 @@ export function buildTimeline(
     height: dims.height,
     aspectRatio,
     theme: script.theme || 'science-lab',
+    subtitleStyle: script.subtitleStyle,
     totalDurationMs,
     totalFrames: Math.max(1, msToFrame(totalDurationMs, fps)),
     shots,

@@ -125,6 +125,37 @@ export const THEME_PACKS: Record<string, ThemePack> = {
       vignette: 0.38,
     },
   },
+  'warm-diorama': {
+    id: 'warm-diorama',
+    name: 'Xưởng gỗ Diorama (Warm Explainer)',
+    description: 'Phòng gỗ sồi ấm, giấy dán tường kẻ sọc cổ điển, đèn hổ phách rực rỡ và phố đêm trăng sáng.',
+    colors: {
+      primary: '#FFB703',
+      accent: '#38BDF8',
+      background: '#0A1026',
+      fog: '#0C1430',
+      floor: '#7C4B24',
+      wall: '#3E4C5E',
+      captionStroke: '#000000',
+      captionHighlight: '#FFFFFF',
+    },
+    lighting: {
+      ambient: 0.42,
+      hemiSky: '#90B4E8',
+      hemiGround: '#5A3418',
+      hemiIntensity: 0.78,
+      keyColor: '#FFDCA8',
+      keyIntensity: 1.95,
+      rimColor: '#60A5FA',
+      rimIntensity: 0.82,
+    },
+    postprocessing: {
+      bloomIntensity: 1.25,
+      bloomThreshold: 0.88,
+      dofFocusDistance: 5.2,
+      vignette: 0.42,
+    },
+  },
 };
 
 export const THEME_PACK_LIST: ThemePack[] = Object.values(THEME_PACKS);
@@ -136,5 +167,8 @@ export function getThemePack(themeId?: string): ThemePack {
   if (normalized === 'office') return THEME_PACKS['modern-office']!;
   if (normalized === 'night') return THEME_PACKS['night-workshop']!;
   if (normalized === 'infographic') return THEME_PACKS['minimalist-stage']!;
+  if (normalized === 'diorama' || normalized === 'explainer' || normalized === 'vintage-workshop') {
+    return THEME_PACKS['warm-diorama']!;
+  }
   return THEME_PACKS[normalized] ?? THEME_PACKS['science-lab']!;
 }

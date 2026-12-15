@@ -38,8 +38,12 @@ import {
 } from '../../../remotion-studio/src/compositions/Studio25DComposition.js';
 import { StudioAudioDuckingPlayer } from './audioDucking.js';
 import { SAMPLE_SCRIPTS } from './sampleScripts.js';
+import { ReverseEngineerPanel } from './components/ReverseEngineerPanel.js';
+import { BlueprintForwardPanel } from './components/BlueprintForwardPanel.js';
+import { ComparisonQaPanel } from './components/ComparisonQaPanel.js';
 
-type ActiveTab = 'stage' | 'script' | 'contact-sheet' | 'timeline';
+type ActiveTab = 'stage' | 'reverse' | 'blueprint' | 'qa' | 'legacy';
+type LegacySubTab = 'script' | 'contact-sheet' | 'timeline';
 type EngineMode = '2.5d' | '2d';
 
 interface CompiledBundle {
@@ -51,9 +55,15 @@ interface CompiledBundle {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('stage');
+  const [legacySubTab, setLegacySubTab] = useState<LegacySubTab>('script');
   const [markdown, setMarkdown] = useState<string>(SAMPLE_SCRIPTS[0]!.markdown);
+  const [blueprintMarkdown, setBlueprintMarkdown] = useState<string>('');
+  const [activeReferencePath, setActiveReferencePath] = useState<string>(
+    'public/assets/aistudio/How_You_Invented_Electricity_4cd85ad4.mp4',
+  );
+  const [lastRenderedMp4Path, setLastRenderedMp4Path] = useState<string>('analysis/reconstructed-video.mp4');
   const [aspectRatio, setAspectRatio] = useState<AspectRatio>('9:16');
-  const [themeId, setThemeId] = useState<string>('science-lab');
+  const [themeId, setThemeId] = useState<string>('warm-diorama');
   const [engineMode, setEngineMode] = useState<EngineMode>('2.5d');
   const [showSafeZone, setShowSafeZone] = useState<boolean>(false);
   const [dockCollapsed, setDockCollapsed] = useState<boolean>(false);
@@ -64,7 +74,7 @@ export default function App() {
   const [legacyHtml, setLegacyHtml] = useState<string>('');
   const [currentFrame, setCurrentFrame] = useState<number>(0);
   const [playing, setPlaying] = useState<boolean>(false);
-  const [statusMessage, setStatusMessage] = useState<string>('Đang tải kịch bản mẫu Studio 2.5D...');
+  const [statusMessage, setStatusMessage] = useState<string>('Đang nạp Video Blueprint Studio 2.5D...');
   const [isCompiling, setIsCompiling] = useState<boolean>(false);
   const [isSynthesizing, setIsSynthesizing] = useState<boolean>(false);
   const [webglHealthy, setWebglHealthy] = useState<boolean>(true);
@@ -169,10 +179,51 @@ export default function App() {
     [],
   );
 
-  // Initial compile on mount
+  // Initial load: load the 11-scene Electricity Video Blueprint first (fallback to sample script)
   useEffect(() => {
-    void compileScript(SAMPLE_SCRIPTS[0]!.markdown);
+    fetch('/api/blueprint/default')
+      .then((r) => r.json())
+      .then((d: { markdown?: string }) => {
+        if (d.markdown) {
+          setBlueprintMarkdown(d.markdown);
+          return compileScript(d.markdown);
+        }
+        return compileScript(SAMPLE_SCRIPTS[0]!.markdown);
+      })
+      .catch(() => {
+        void compileScript(SAMPLE_SCRIPTS[0]!.markdown);
+      });
   }, [compileScript]);
+
+  const captureWebglFrames = useCallback(
+    async (
+      targetTimeline: Timeline,
+      onProgress: (pct: number) => void,
+    ): Promise<{ frameDataUrls: string[]; fps: number; width: number; height: number } | null> => {
+      const comp = compRef.current;
+      if (!comp) return null;
+      setPlaying(false);
+      const exportFps = 10;
+      const totalSec = Math.max(1, targetTimeline.totalDurationMs / 1000);
+      const count = Math.max(10, Math.min(720, Math.round(totalSec * exportFps)));
+      const w = targetTimeline.aspectRatio === '9:16' ? 540 : targetTimeline.aspectRatio === '1:1' ? 540 : 960;
+      const h = targetTimeline.aspectRatio === '9:16' ? 960 : targetTimeline.aspectRatio === '1:1' ? 540 : 540;
+      const urls: string[] = [];
+
+      for (let i = 0; i < count; i += 1) {
+        const ratio = i / Math.max(1, count - 1);
+        const frameIdx = Math.min(targetTimeline.totalFrames - 1, Math.round(ratio * (targetTimeline.totalFrames - 1)));
+        const dataUrl = await comp.captureCompositeFrameAt(frameIdx, w, h);
+        if (dataUrl) urls.push(dataUrl);
+        if (i % 10 === 0 || i === count - 1) {
+          onProgress(Math.round(((i + 1) / count) * 100));
+          await new Promise((r) => setTimeout(r, 0));
+        }
+      }
+      return { frameDataUrls: urls, fps: exportFps, width: w, height: h };
+    },
+    [],
+  );
 
   // Fetch Legacy 2D HTML only when user switches to 2D Legacy mode
   useEffect(() => {
@@ -363,13 +414,14 @@ export default function App() {
           Studio 2.5D
         </a>
 
-        {/* Zone 2: 4 Single-line Text Nav Tabs */}
+        {/* Zone 2: 5 Single-line Text Nav Tabs */}
         <nav className="flex items-center gap-6 text-sm font-medium">
           {[
             { id: 'stage' as const, label: 'Sân khấu' },
-            { id: 'script' as const, label: 'Kịch bản .md' },
-            { id: 'contact-sheet' as const, label: 'Contact Sheet' },
-            { id: 'timeline' as const, label: 'Timeline JSON' },
+            { id: 'reverse' as const, label: 'Reverse Video' },
+            { id: 'blueprint' as const, label: 'Blueprint .md' },
+            { id: 'qa' as const, label: 'So sánh QA' },
+            { id: 'legacy' as const, label: 'Kịch bản & Gate' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -388,14 +440,25 @@ export default function App() {
 
         {/* Zone 3: Single Primary Action */}
         <div className="flex items-center shrink-0">
-          <button
-            type="button"
-            disabled={isCompiling}
-            onClick={() => void compileScript(markdown, aspectRatio, themeId)}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-500 text-slate-950 hover:bg-amber-400 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {isCompiling ? 'Đang biên dịch...' : 'Biên dịch kịch bản'}
-          </button>
+          {activeTab === 'legacy' ? (
+            <button
+              type="button"
+              disabled={isCompiling}
+              onClick={() => void compileScript(markdown, aspectRatio, themeId)}
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-500 text-slate-950 hover:bg-amber-400 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {isCompiling ? 'Đang biên dịch...' : 'Biên dịch kịch bản'}
+            </button>
+          ) : (
+            <a
+              href={`/api/download/video?path=${encodeURIComponent(lastRenderedMp4Path)}`}
+              download="reconstructed-video.mp4"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-500 text-slate-950 hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Tải video MP4</span>
+            </a>
+          )}
         </div>
       </header>
 
@@ -655,6 +718,15 @@ export default function App() {
                       <Download className="w-3.5 h-3.5" />
                       <span>Tải .SRT</span>
                     </button>
+
+                    <a
+                      href={`/api/download/video?path=${encodeURIComponent(lastRenderedMp4Path)}`}
+                      download="reconstructed-video.mp4"
+                      className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500/25 font-medium flex items-center gap-1.5 whitespace-nowrap"
+                    >
+                      <Film className="w-3.5 h-3.5" />
+                      <span>Tải MP4</span>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -662,8 +734,72 @@ export default function App() {
           </div>
         </div>
 
+        {/* Workflow A: Video Reverse Engineering View */}
+        {activeTab === 'reverse' && (
+          <ReverseEngineerPanel
+            onSendBlueprintToForward={(bpMd, refPath) => {
+              setBlueprintMarkdown(bpMd);
+              setActiveReferencePath(refPath);
+              setActiveTab('blueprint');
+            }}
+          />
+        )}
+
+        {/* Workflow B: Blueprint .md Forward Rendering & MP4 Export View */}
+        {activeTab === 'blueprint' && (
+          <BlueprintForwardPanel
+            blueprintMarkdown={blueprintMarkdown}
+            onBlueprintMarkdownChange={setBlueprintMarkdown}
+            referenceAudioPath={activeReferencePath}
+            onLoadProjectToStage={(compiled) => {
+              setBundle(compiled);
+              setAspectRatio(compiled.script.aspectRatio);
+              setThemeId(compiled.script.theme);
+              setCurrentFrame(0);
+              setPlaying(false);
+              setActiveTab('stage');
+            }}
+            onExportedMp4={(mp4Path) => {
+              setLastRenderedMp4Path(mp4Path);
+            }}
+            captureWebglFrames={captureWebglFrames}
+          />
+        )}
+
+        {/* Phase 8: Visual Comparison & Reconstruction QA View */}
+        {activeTab === 'qa' && (
+          <ComparisonQaPanel
+            defaultReferencePath={activeReferencePath}
+            defaultGeneratedPath={lastRenderedMp4Path}
+          />
+        )}
+
+        {/* Legacy Studio Sub-tabs bar */}
+        {activeTab === 'legacy' && (
+          <div className="px-6 py-2.5 border-b border-white/[0.08] bg-[#0B0E15] flex items-center gap-6 text-xs font-medium shrink-0">
+            {[
+              { id: 'script' as const, label: 'Kịch bản Markdown' },
+              { id: 'contact-sheet' as const, label: 'Contact Sheet & Critic Gate' },
+              { id: 'timeline' as const, label: 'Timeline JSON & CLI' },
+            ].map((st) => (
+              <button
+                key={st.id}
+                type="button"
+                onClick={() => setLegacySubTab(st.id)}
+                className={`py-1 border-b-2 cursor-pointer transition-colors ${
+                  legacySubTab === st.id
+                    ? 'text-amber-400 border-amber-400'
+                    : 'text-slate-400 border-transparent hover:text-slate-200'
+                }`}
+              >
+                {st.label}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Script .md Editor View */}
-        {activeTab === 'script' && (
+        {activeTab === 'legacy' && legacySubTab === 'script' && (
           <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
             <div className="lg:col-span-7 flex flex-col border-r border-white/[0.08] p-6 gap-4 overflow-y-auto">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -800,7 +936,7 @@ export default function App() {
         )}
 
         {/* Contact Sheet & Critic Gate View */}
-        {activeTab === 'contact-sheet' && (
+        {activeTab === 'legacy' && legacySubTab === 'contact-sheet' && (
           <div className="flex-1 min-h-0 overflow-y-auto p-6 max-w-6xl w-full mx-auto flex flex-col gap-8">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
               <div>
@@ -914,7 +1050,7 @@ export default function App() {
         )}
 
         {/* Timeline JSON Contract & CLI View */}
-        {activeTab === 'timeline' && bundle && (
+        {activeTab === 'legacy' && legacySubTab === 'timeline' && bundle && (
           <div className="flex-1 min-h-0 overflow-y-auto p-6 max-w-6xl w-full mx-auto flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
               <div>

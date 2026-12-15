@@ -8,10 +8,13 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { VignetteShader } from 'three/addons/shaders/VignetteShader.js';
 import {
+  evaluateTargetAnimations,
   getThemePack,
   getVisemeAtMs,
   type Character,
+  type Emotion,
   type LayoutMode,
+  type Pose,
   type Script,
   type Timeline,
   type TimelineShot,
@@ -242,19 +245,26 @@ export const Stage3D = React.forwardRef<Stage3DHandle, Stage3DProps>(function St
       clearShotAssets();
 
       const theme = getThemePack(themeId);
-      scene.background = new THREE.Color(theme.colors.background);
-      scene.fog = new THREE.FogExp2(theme.colors.fog, tShot.layout === 'flyout-world' ? 0.026 : 0.036);
+      const lo = tShot.lightingOverride;
+      const dim = lo?.dimFactor ?? 1;
+      const isNightLayout = tShot.layout === 'flyout-world' || tShot.layout === 'power-street';
 
-      ambientLight.intensity = theme.lighting.ambient;
+      scene.background = new THREE.Color(isNightLayout ? '#080C18' : theme.colors.background);
+      scene.fog = new THREE.FogExp2(
+        isNightLayout ? '#0B1224' : theme.colors.fog,
+        isNightLayout ? 0.022 : 0.032,
+      );
+
+      ambientLight.intensity = (lo?.ambientIntensity ?? theme.lighting.ambient) * dim;
       hemiLight.color.set(theme.lighting.hemiSky);
       hemiLight.groundColor.set(theme.lighting.hemiGround);
-      hemiLight.intensity = theme.lighting.hemiIntensity;
-      keyLight.color.set(theme.lighting.keyColor);
-      keyLight.intensity = theme.lighting.keyIntensity;
+      hemiLight.intensity = theme.lighting.hemiIntensity * dim;
+      keyLight.color.set(lo?.keyColor ?? theme.lighting.keyColor);
+      keyLight.intensity = (lo?.keyIntensity ?? theme.lighting.keyIntensity) * dim;
       rimLight.color.set(theme.lighting.rimColor);
-      rimLight.intensity = theme.lighting.rimIntensity;
+      rimLight.intensity = theme.lighting.rimIntensity * Math.max(0.45, dim);
 
-      bloomPass.strength = theme.postprocessing.bloomIntensity * 0.55;
+      bloomPass.strength = theme.postprocessing.bloomIntensity * 0.58;
       bloomPass.threshold = theme.postprocessing.bloomThreshold;
       vignettePass.uniforms['darkness']!.value = theme.postprocessing.vignette;
 
@@ -277,7 +287,7 @@ export const Stage3D = React.forwardRef<Stage3DHandle, Stage3DProps>(function St
       tShot.actors.forEach((actor) => {
         const charObj = charById.get(actor.characterId);
         if (!charObj) return;
-        const rig = new StickerActorRig(charObj, maxAniso, theme.lighting.keyColor);
+        const rig = new StickerActorRig(charObj, maxAniso, lo?.keyColor ?? theme.lighting.keyColor);
         eng.shotRoot.add(rig.group);
         eng.actorMap.set(actor.id, rig);
       });
@@ -296,13 +306,15 @@ export const Stage3D = React.forwardRef<Stage3DHandle, Stage3DProps>(function St
         tl.shots[tl.shots.length - 1]!;
 
       const activeThemeId = ov || sc.theme || tl.theme || 'science-lab';
-      const shotKey = `${tShot.id}:${activeThemeId}:${tShot.layout}:${tShot.props.length}:${tShot.vfx.length}:${chars.map((c) => c.id + c.style).join(',')}`;
+      const loKey = tShot.lightingOverride ? JSON.stringify(tShot.lightingOverride) : '';
+      const shotKey = `${tShot.id}:${activeThemeId}:${tShot.layout}:${tShot.props.length}:${tShot.vfx.length}:${tShot.animations.length}:${loKey}:${chars.map((c) => c.id + c.style).join(',')}`;
       if (eng.activeShotKey !== shotKey) {
         rebuildShotScene(tShot, activeThemeId, chars);
         eng.activeShotKey = shotKey;
       }
 
       const localFrame = Math.max(0, clampedFrame - tShot.startFrame);
+      const localSec = localFrame / Math.max(1, tl.fps);
       const durationFrames = Math.max(1, tShot.endFrame - tShot.startFrame);
 
       // 1. Update Camera Rig deterministically
@@ -318,30 +330,45 @@ export const Stage3D = React.forwardRef<Stage3DHandle, Stage3DProps>(function St
         });
       }
 
-      // 2. Update Layout, Props, VFX deterministically
+      // 2. Update Layout, Props (with data-driven keyframes), VFX deterministically
       eng.layoutHandle?.updateAtFrame(localFrame, tl.fps);
-      eng.propHandles.forEach((p) => p.updateAtFrame(localFrame, tl.fps));
+      eng.propHandles.forEach((p) => {
+        const propOverrides =
+          tShot.animations.length > 0
+            ? evaluateTargetAnimations(tShot.animations, 'prop', p.id, localSec)
+            : undefined;
+        p.updateAtFrame(localFrame, tl.fps, propOverrides);
+      });
       eng.vfxHandle?.updateAtFrame(localFrame, tl.fps);
 
-      // 3. Update Sticker Actors with Vietnamese Visemes & Squash/Stretch
+      // 3. Update Sticker Actors with Vietnamese/English Visemes, Poses, & Keyframe Animations
       const activeLine = tShot.lines.find((l) => ms >= l.startMs && ms < l.endMs) ?? null;
       tShot.actors.forEach((actor) => {
         const rig = eng.actorMap.get(actor.id);
         if (!rig) return;
+        const actorOverrides =
+          tShot.animations.length > 0
+            ? evaluateTargetAnimations(tShot.animations, 'actor', actor.id, localSec)
+            : {};
         const isSpeaking = Boolean(activeLine && activeLine.speaker === actor.characterId);
         let viseme: Viseme = 'REST';
         if (isSpeaking && activeLine) {
           viseme = getVisemeAtMs(activeLine.words, ms);
         }
-        const emotion = isSpeaking && activeLine ? activeLine.emotion : actor.emotion;
+        const emotion = (actorOverrides.emotion ??
+          (isSpeaking && activeLine ? activeLine.emotion : actor.emotion)) as Emotion;
+        const pose = (actorOverrides.pose ?? actor.pose ?? 'idle') as Pose;
         const lineStartFrame = activeLine ? Math.round((activeLine.startMs * tl.fps) / 1000) : tShot.startFrame;
         const emotionAgeFrames = Math.max(0, clampedFrame - lineStartFrame);
 
         rig.updateAtFrame({
-          position: actor.position,
-          baseScale: actor.scale,
+          position: actorOverrides.position ?? actor.position,
+          rotation: actorOverrides.rotation,
+          baseScale: actorOverrides.scale ?? actor.scale,
           facing: actor.facing,
           emotion,
+          pose,
+          opacity: actorOverrides.opacity ?? 1,
           viseme,
           isSpeaking,
           localFrame,

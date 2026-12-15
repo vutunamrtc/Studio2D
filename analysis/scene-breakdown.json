@@ -1,0 +1,2472 @@
+{
+  "metadata": {
+    "filePath": "/app/applet/public/assets/aistudio/How_You_Invented_Electricity_4cd85ad4.mp4",
+    "fileName": "How_You_Invented_Electricity_4cd85ad4.mp4",
+    "fileSizeBytes": 7347098,
+    "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+    "durationSec": 69.533,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "totalFrames": 2086,
+    "videoCodec": "av1",
+    "bitrateBps": 844603,
+    "aspectRatio": "9:16",
+    "rawAspectRatio": "9:16",
+    "audio": {
+      "present": true,
+      "codec": "aac",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSec": 69.59,
+      "bitrateBps": 128063
+    }
+  },
+  "scenes": [
+    {
+      "id": "SC01",
+      "title": "Amber & Cat Static Spark in Dark Room",
+      "startSec": 0,
+      "endSec": 6.5,
+      "durationSec": 6.5,
+      "observed": {
+        "averageBrightness": 0.116,
+        "warmth": 0.093,
+        "averageMotion": 0.051,
+        "peakMotion": 0.134,
+        "dominantColors": [
+          "#1A0D09",
+          "#521D0E",
+          "#5F5A60",
+          "#31384C"
+        ],
+        "frameCount": 2,
+        "representativeFrameUrl": "/analysis/frames/frame_002_3500ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "push-in",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "rug",
+          "dresser",
+          "amber-stone"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura",
+          "steam-puff"
+        ],
+        "characters": [
+          "inventor",
+          "spark-cat"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-1",
+          "kind": "voice-over",
+          "startSec": 0.25,
+          "endSec": 1.5
+        },
+        {
+          "id": "aud-vo-2",
+          "kind": "voice-over",
+          "startSec": 1.75,
+          "endSec": 2.5
+        },
+        {
+          "id": "aud-vo-3",
+          "kind": "voice-over",
+          "startSec": 3.5,
+          "endSec": 4.25
+        },
+        {
+          "id": "aud-vo-4",
+          "kind": "voice-over",
+          "startSec": 5.25,
+          "endSec": 6
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 0.1,
+          "endSec": 2.3,
+          "text": "IF YOU RUB AMBER ON THE CAT IN THE DARK,"
+        },
+        {
+          "startSec": 2.35,
+          "endSec": 4.4,
+          "text": "IT SPARKS. YOU HAVE A NIGHT LIGHT."
+        },
+        {
+          "startSec": 4.5,
+          "endSec": 6.45,
+          "text": "BUT THE SPARK DIES IN A SECOND."
+        }
+      ]
+    },
+    {
+      "id": "SC02",
+      "title": "Spinning Sulfur Globe Static Machine",
+      "startSec": 6.5,
+      "endSec": 12,
+      "durationSec": 5.5,
+      "observed": {
+        "averageBrightness": 0.307,
+        "warmth": 0.095,
+        "averageMotion": 0.062,
+        "peakMotion": 0.219,
+        "dominantColors": [
+          "#5B5F62",
+          "#1C0904",
+          "#E4AE74",
+          "#6D4B2B"
+        ],
+        "frameCount": 2,
+        "representativeFrameUrl": "/analysis/frames/frame_004_9500ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "shake",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "sulfur-globe",
+          "hanging-bulb"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura",
+          "particles"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-5",
+          "kind": "voice-over",
+          "startSec": 7,
+          "endSec": 9
+        },
+        {
+          "id": "aud-vo-6",
+          "kind": "voice-over",
+          "startSec": 9.75,
+          "endSec": 10.5
+        },
+        {
+          "id": "aud-vo-7",
+          "kind": "voice-over",
+          "startSec": 11.5,
+          "endSec": 12.25
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 6.55,
+          "endSec": 9.2,
+          "text": "SO YOU SPIN A BALL OF SULPHUR AGAINST YOUR PALM."
+        },
+        {
+          "startSec": 9.3,
+          "endSec": 11.95,
+          "text": "BIGGER SPARKS. EXCEPT THEY LEAK AWAY."
+        }
+      ]
+    },
+    {
+      "id": "SC03",
+      "title": "Catching Sparks in the Leyden Jar",
+      "startSec": 12,
+      "endSec": 14.5,
+      "durationSec": 2.5,
+      "observed": {
+        "averageBrightness": 0.198,
+        "warmth": 0.052,
+        "averageMotion": 0.097,
+        "peakMotion": 0.179,
+        "dominantColors": [
+          "#221918",
+          "#4A2807",
+          "#666065",
+          "#DBA770"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_005_12500ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "push-in",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "leyden-jar",
+          "sulfur-globe",
+          "wall-clock"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura"
+        ],
+        "characters": [
+          "inventor",
+          "spark-cat"
+        ],
+        "transition": "crossfade",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-7",
+          "kind": "voice-over",
+          "startSec": 11.5,
+          "endSec": 12.25
+        },
+        {
+          "id": "aud-vo-8",
+          "kind": "voice-over",
+          "startSec": 12.5,
+          "endSec": 13
+        },
+        {
+          "id": "aud-vo-9",
+          "kind": "voice-over",
+          "startSec": 13.25,
+          "endSec": 16
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 12.05,
+          "endSec": 14.45,
+          "text": "SO YOU CATCH THEM IN A JAR OF WATER."
+        }
+      ]
+    },
+    {
+      "id": "SC04",
+      "title": "1746 Palace Experiment — 180 Royal Guards",
+      "startSec": 14.5,
+      "endSec": 20,
+      "durationSec": 5.5,
+      "observed": {
+        "averageBrightness": 0.356,
+        "warmth": 0.607,
+        "averageMotion": 0.096,
+        "peakMotion": 0.246,
+        "dominantColors": [
+          "#D51906",
+          "#A2230F",
+          "#A05E15",
+          "#612A16"
+        ],
+        "frameCount": 3,
+        "representativeFrameUrl": "/analysis/frames/frame_007_15600ms.jpg"
+      },
+      "inferred": {
+        "layout": "palace-hall",
+        "camera": "crane-out",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "pedestal",
+          "leyden-jar"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura",
+          "shock-flash"
+        ],
+        "characters": [
+          "royal-guard",
+          "royal-guard",
+          "royal-guard",
+          "royal-guard",
+          "spark-cat"
+        ],
+        "transition": "crossfade",
+        "confidence": 0.93
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-9",
+          "kind": "voice-over",
+          "startSec": 13.25,
+          "endSec": 16
+        },
+        {
+          "id": "aud-vo-10",
+          "kind": "voice-over",
+          "startSec": 16.25,
+          "endSec": 20
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 14.55,
+          "endSec": 19.9,
+          "text": "IN 1746, ONE JAR MADE A HUNDRED AND EIGHTY ROYAL GUARDS JUMP AT ONCE."
+        }
+      ]
+    },
+    {
+      "id": "SC05",
+      "title": "Leyden Jar Empties in One Snap",
+      "startSec": 20,
+      "endSec": 22.5,
+      "durationSec": 2.5,
+      "observed": {
+        "averageBrightness": 0.28,
+        "warmth": 0.115,
+        "averageMotion": 0.113,
+        "peakMotion": 0.235,
+        "dominantColors": [
+          "#1D0A05",
+          "#586368",
+          "#523219",
+          "#677887"
+        ],
+        "frameCount": 2,
+        "representativeFrameUrl": "/analysis/frames/frame_010_21500ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "shake",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "leyden-jar",
+          "wall-clock"
+        ],
+        "vfx": [
+          "shock-flash",
+          "electric-spark",
+          "steam-puff"
+        ],
+        "characters": [
+          "inventor",
+          "spark-cat"
+        ],
+        "transition": "crossfade",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-11",
+          "kind": "voice-over",
+          "startSec": 20.25,
+          "endSec": 21.25
+        },
+        {
+          "id": "aud-vo-12",
+          "kind": "voice-over",
+          "startSec": 21.5,
+          "endSec": 22.5
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 20.05,
+          "endSec": 22.45,
+          "text": "BUT A JAR EMPTIES IN ONE SNAP."
+        }
+      ]
+    },
+    {
+      "id": "SC06",
+      "title": "Voltaic Pile — Copper & Zinc Battery",
+      "startSec": 22.5,
+      "endSec": 33,
+      "durationSec": 10.5,
+      "observed": {
+        "averageBrightness": 0.229,
+        "warmth": 0.184,
+        "averageMotion": 0.057,
+        "peakMotion": 0.201,
+        "dominantColors": [
+          "#935404",
+          "#5F2302",
+          "#300D06",
+          "#7A4702"
+        ],
+        "frameCount": 3,
+        "representativeFrameUrl": "/analysis/frames/frame_012_31380ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "zoom-to-prop",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "voltaic-pile",
+          "leyden-jar",
+          "copper-spool"
+        ],
+        "vfx": [
+          "wire-glow",
+          "electric-spark",
+          "glow-aura"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-13",
+          "kind": "voice-over",
+          "startSec": 22.75,
+          "endSec": 23.25
+        },
+        {
+          "id": "aud-vo-14",
+          "kind": "voice-over",
+          "startSec": 23.5,
+          "endSec": 24.25
+        },
+        {
+          "id": "aud-vo-15",
+          "kind": "voice-over",
+          "startSec": 25.75,
+          "endSec": 26.25
+        },
+        {
+          "id": "aud-vo-16",
+          "kind": "voice-over",
+          "startSec": 27.5,
+          "endSec": 28.5
+        },
+        {
+          "id": "aud-vo-17",
+          "kind": "voice-over",
+          "startSec": 28.75,
+          "endSec": 30.25
+        },
+        {
+          "id": "aud-vo-18",
+          "kind": "voice-over",
+          "startSec": 30.75,
+          "endSec": 31.75
+        },
+        {
+          "id": "aud-vo-19",
+          "kind": "voice-over",
+          "startSec": 32.25,
+          "endSec": 33.25
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 22.55,
+          "endSec": 26.5,
+          "text": "SO YOU STACK COPPER AND ZINC DISCS WITH SALTY PAPER IN BETWEEN."
+        },
+        {
+          "startSec": 26.6,
+          "endSec": 30.3,
+          "text": "THIS IS A BATTERY. ITS TRICKLE MAKES A WIRE GLOW."
+        },
+        {
+          "startSec": 30.4,
+          "endSec": 32.95,
+          "text": "EXCEPT THE ZINC GETS EATEN, AND THE GLOW DIES."
+        }
+      ]
+    },
+    {
+      "id": "SC07",
+      "title": "Hand-Crank Magnet & Coil Generator",
+      "startSec": 33,
+      "endSec": 42.5,
+      "durationSec": 9.5,
+      "observed": {
+        "averageBrightness": 0.246,
+        "warmth": 0.203,
+        "averageMotion": 0.064,
+        "peakMotion": 0.265,
+        "dominantColors": [
+          "#0F0C0D",
+          "#645C5E",
+          "#94755E",
+          "#07264D"
+        ],
+        "frameCount": 3,
+        "representativeFrameUrl": "/analysis/frames/frame_015_36950ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "push-in",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "magnet-generator",
+          "hanging-bulb",
+          "wall-clock"
+        ],
+        "vfx": [
+          "cable-pulse",
+          "glow-aura"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.95
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-19",
+          "kind": "voice-over",
+          "startSec": 32.25,
+          "endSec": 33.25
+        },
+        {
+          "id": "aud-vo-20",
+          "kind": "voice-over",
+          "startSec": 34.25,
+          "endSec": 36.5
+        },
+        {
+          "id": "aud-vo-21",
+          "kind": "voice-over",
+          "startSec": 37.25,
+          "endSec": 38.5
+        },
+        {
+          "id": "aud-vo-22",
+          "kind": "voice-over",
+          "startSec": 38.75,
+          "endSec": 40
+        },
+        {
+          "id": "aud-vo-23",
+          "kind": "voice-over",
+          "startSec": 40.25,
+          "endSec": 41.5
+        },
+        {
+          "id": "aud-vo-24",
+          "kind": "voice-over",
+          "startSec": 41.75,
+          "endSec": 42.25
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 33.05,
+          "endSec": 38.2,
+          "text": "SO YOU SPIN A MAGNET INSIDE A COIL OF WIRE. LIGHT, FOR AS LONG AS YOU TURN."
+        },
+        {
+          "startSec": 38.3,
+          "endSec": 42.45,
+          "text": "THIS IS A GENERATOR. BUT YOUR ARM GIVES OUT BEFORE THE NIGHT DOES."
+        }
+      ]
+    },
+    {
+      "id": "SC08",
+      "title": "Steam Engine Drive & Town Cutaway Flyout",
+      "startSec": 42.5,
+      "endSec": 48.5,
+      "durationSec": 6,
+      "observed": {
+        "averageBrightness": 0.234,
+        "warmth": 0.161,
+        "averageMotion": 0.115,
+        "peakMotion": 0.278,
+        "dominantColors": [
+          "#2E0C01",
+          "#F4DA9D",
+          "#E2AF50",
+          "#9D651B"
+        ],
+        "frameCount": 3,
+        "representativeFrameUrl": "/analysis/frames/frame_018_45000ms.jpg"
+      },
+      "inferred": {
+        "layout": "flyout-world",
+        "camera": "flyout",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "magnet-generator",
+          "steam-engine",
+          "hanging-bulb"
+        ],
+        "vfx": [
+          "steam-puff",
+          "cable-pulse"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.95
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-25",
+          "kind": "voice-over",
+          "startSec": 43.5,
+          "endSec": 44.5
+        },
+        {
+          "id": "aud-vo-26",
+          "kind": "voice-over",
+          "startSec": 45,
+          "endSec": 47.25
+        },
+        {
+          "id": "aud-vo-27",
+          "kind": "voice-over",
+          "startSec": 47.5,
+          "endSec": 48
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 42.55,
+          "endSec": 48.45,
+          "text": "SO A STEAM ENGINE TURNS IT FOR YOU. EXCEPT YOUR WIRES ONLY REACH A MILE. AFTER THAT, DARKNESS."
+        }
+      ]
+    },
+    {
+      "id": "SC09",
+      "title": "Alternating Current Power Lines & Humming Transformer",
+      "startSec": 48.5,
+      "endSec": 59.5,
+      "durationSec": 11,
+      "observed": {
+        "averageBrightness": 0.145,
+        "warmth": -0.034,
+        "averageMotion": 0.062,
+        "peakMotion": 0.181,
+        "dominantColors": [
+          "#050622",
+          "#041245",
+          "#5C545D",
+          "#5B2F32"
+        ],
+        "frameCount": 6,
+        "representativeFrameUrl": "/analysis/frames/frame_023_53020ms.jpg"
+      },
+      "inferred": {
+        "layout": "power-street",
+        "camera": "pan-right",
+        "lightingMood": "cool-moonlit-night",
+        "props": [
+          "power-pole",
+          "transformer-box",
+          "picket-fence"
+        ],
+        "vfx": [
+          "ac-wave",
+          "hum-rings"
+        ],
+        "characters": [
+          "spark-cat"
+        ],
+        "transition": "crossfade",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-28",
+          "kind": "voice-over",
+          "startSec": 49,
+          "endSec": 49.5
+        },
+        {
+          "id": "aud-vo-29",
+          "kind": "voice-over",
+          "startSec": 50.25,
+          "endSec": 51.25
+        },
+        {
+          "id": "aud-vo-30",
+          "kind": "voice-over",
+          "startSec": 51.5,
+          "endSec": 53.75
+        },
+        {
+          "id": "aud-vo-31",
+          "kind": "voice-over",
+          "startSec": 54,
+          "endSec": 55.5
+        },
+        {
+          "id": "aud-vo-32",
+          "kind": "voice-over",
+          "startSec": 55.75,
+          "endSec": 56.5
+        },
+        {
+          "id": "aud-vo-33",
+          "kind": "voice-over",
+          "startSec": 57,
+          "endSec": 57.75
+        },
+        {
+          "id": "aud-vo-34",
+          "kind": "voice-over",
+          "startSec": 58,
+          "endSec": 59.25
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 48.6,
+          "endSec": 53.8,
+          "text": "SO YOU MAKE THE CURRENT SWING BACK AND FORTH. A BOX ON THE POLE SENDS IT FOR MILES."
+        },
+        {
+          "startSec": 53.9,
+          "endSec": 59.4,
+          "text": "THAT HUM FROM THE POLE BOX ISN'T A FAULT. IT'S THE CURRENT TURNING, A HUNDRED TIMES A SECOND."
+        }
+      ]
+    },
+    {
+      "id": "SC10",
+      "title": "Everyday Electric Homes — Lamp, Fridge & Royal Bedroom",
+      "startSec": 59.5,
+      "endSec": 63.5,
+      "durationSec": 4,
+      "observed": {
+        "averageBrightness": 0.294,
+        "warmth": 0.181,
+        "averageMotion": 0.177,
+        "peakMotion": 0.369,
+        "dominantColors": [
+          "#652904",
+          "#615523",
+          "#A05D12",
+          "#EF9A12"
+        ],
+        "frameCount": 2,
+        "representativeFrameUrl": "/analysis/frames/frame_027_62210ms.jpg"
+      },
+      "inferred": {
+        "layout": "royal-bedroom",
+        "camera": "push-in",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "royal-bed",
+          "table-lamp",
+          "fridge"
+        ],
+        "vfx": [
+          "glow-aura"
+        ],
+        "characters": [
+          "president",
+          "first-lady"
+        ],
+        "transition": "cut",
+        "confidence": 0.92
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-35",
+          "kind": "voice-over",
+          "startSec": 59.5,
+          "endSec": 60.75
+        },
+        {
+          "id": "aud-vo-36",
+          "kind": "voice-over",
+          "startSec": 61,
+          "endSec": 61.5
+        },
+        {
+          "id": "aud-vo-37",
+          "kind": "voice-over",
+          "startSec": 61.75,
+          "endSec": 62.25
+        },
+        {
+          "id": "aud-vo-38",
+          "kind": "voice-over",
+          "startSec": 62.5,
+          "endSec": 63.5
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 59.6,
+          "endSec": 63.45,
+          "text": "NOW IT RUNS A LAMP, A FRIDGE, AND A PRESIDENT SCARED OF LIGHT SWITCHES."
+        }
+      ]
+    },
+    {
+      "id": "SC11",
+      "title": "Elektron — Greek for Amber (Illuminated Finale)",
+      "startSec": 63.5,
+      "endSec": 69.53,
+      "durationSec": 6.03,
+      "observed": {
+        "averageBrightness": 0.267,
+        "warmth": 0.23,
+        "averageMotion": 0.095,
+        "peakMotion": 0.18,
+        "dominantColors": [
+          "#140C07",
+          "#552209",
+          "#6E4F1E",
+          "#95631D"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_028_65780ms.jpg"
+      },
+      "inferred": {
+        "layout": "dresser-closeup",
+        "camera": "push-in",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "dresser",
+          "magnet-generator",
+          "leyden-jar",
+          "amber-stone",
+          "table-lamp"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura"
+        ],
+        "characters": [
+          "spark-cat"
+        ],
+        "transition": "crossfade",
+        "confidence": 0.95
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-39",
+          "kind": "voice-over",
+          "startSec": 64,
+          "endSec": 64.75
+        },
+        {
+          "id": "aud-vo-40",
+          "kind": "voice-over",
+          "startSec": 65,
+          "endSec": 66.75
+        },
+        {
+          "id": "aud-vo-41",
+          "kind": "voice-over",
+          "startSec": 67,
+          "endSec": 67.5
+        },
+        {
+          "id": "aud-vo-42",
+          "kind": "voice-over",
+          "startSec": 67.75,
+          "endSec": 69
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 63.6,
+          "endSec": 69.43,
+          "text": "CONGRATULATIONS, YOU HAVE INVENTED ELECTRICITY. ELEKTRON. GREEK FOR AMBER."
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "hasAudio": true,
+    "extractedWavPath": "/app/applet/analysis/reference-audio.wav",
+    "extractedWavUrl": "/analysis/reference-audio.wav",
+    "meanVolumeDb": -17.9,
+    "maxVolumeDb": -1.9,
+    "silenceIntervals": [],
+    "energyTimeline": [
+      {
+        "timeSec": 0,
+        "rms": 0.0167
+      },
+      {
+        "timeSec": 0.25,
+        "rms": 0.0983
+      },
+      {
+        "timeSec": 0.5,
+        "rms": 0.1695
+      },
+      {
+        "timeSec": 0.75,
+        "rms": 0.1281
+      },
+      {
+        "timeSec": 1,
+        "rms": 0.1844
+      },
+      {
+        "timeSec": 1.25,
+        "rms": 0.1631
+      },
+      {
+        "timeSec": 1.5,
+        "rms": 0.0732
+      },
+      {
+        "timeSec": 1.75,
+        "rms": 0.1161
+      },
+      {
+        "timeSec": 2,
+        "rms": 0.1041
+      },
+      {
+        "timeSec": 2.25,
+        "rms": 0.1265
+      },
+      {
+        "timeSec": 2.5,
+        "rms": 0.0769
+      },
+      {
+        "timeSec": 2.75,
+        "rms": 0.047
+      },
+      {
+        "timeSec": 3,
+        "rms": 0.1611
+      },
+      {
+        "timeSec": 3.25,
+        "rms": 0.0453
+      },
+      {
+        "timeSec": 3.5,
+        "rms": 0.1022
+      },
+      {
+        "timeSec": 3.75,
+        "rms": 0.1433
+      },
+      {
+        "timeSec": 4,
+        "rms": 0.1583
+      },
+      {
+        "timeSec": 4.25,
+        "rms": 0.0944
+      },
+      {
+        "timeSec": 4.5,
+        "rms": 0.0272
+      },
+      {
+        "timeSec": 4.75,
+        "rms": 0.1108
+      },
+      {
+        "timeSec": 5,
+        "rms": 0.0845
+      },
+      {
+        "timeSec": 5.25,
+        "rms": 0.1495
+      },
+      {
+        "timeSec": 5.5,
+        "rms": 0.1405
+      },
+      {
+        "timeSec": 5.75,
+        "rms": 0.1422
+      },
+      {
+        "timeSec": 6,
+        "rms": 0.0899
+      },
+      {
+        "timeSec": 6.25,
+        "rms": 0.1058
+      },
+      {
+        "timeSec": 6.5,
+        "rms": 0.0526
+      },
+      {
+        "timeSec": 6.75,
+        "rms": 0.0853
+      },
+      {
+        "timeSec": 7,
+        "rms": 0.1766
+      },
+      {
+        "timeSec": 7.25,
+        "rms": 0.1226
+      },
+      {
+        "timeSec": 7.5,
+        "rms": 0.1334
+      },
+      {
+        "timeSec": 7.75,
+        "rms": 0.1694
+      },
+      {
+        "timeSec": 8,
+        "rms": 0.1011
+      },
+      {
+        "timeSec": 8.25,
+        "rms": 0.1372
+      },
+      {
+        "timeSec": 8.5,
+        "rms": 0.115
+      },
+      {
+        "timeSec": 8.75,
+        "rms": 0.1336
+      },
+      {
+        "timeSec": 9,
+        "rms": 0.0949
+      },
+      {
+        "timeSec": 9.25,
+        "rms": 0.1312
+      },
+      {
+        "timeSec": 9.5,
+        "rms": 0.0499
+      },
+      {
+        "timeSec": 9.75,
+        "rms": 0.1189
+      },
+      {
+        "timeSec": 10,
+        "rms": 0.1454
+      },
+      {
+        "timeSec": 10.25,
+        "rms": 0.1131
+      },
+      {
+        "timeSec": 10.5,
+        "rms": 0.0223
+      },
+      {
+        "timeSec": 10.75,
+        "rms": 0.0745
+      },
+      {
+        "timeSec": 11,
+        "rms": 0.113
+      },
+      {
+        "timeSec": 11.25,
+        "rms": 0.0765
+      },
+      {
+        "timeSec": 11.5,
+        "rms": 0.145
+      },
+      {
+        "timeSec": 11.75,
+        "rms": 0.1541
+      },
+      {
+        "timeSec": 12,
+        "rms": 0.1459
+      },
+      {
+        "timeSec": 12.25,
+        "rms": 0.0298
+      },
+      {
+        "timeSec": 12.5,
+        "rms": 0.1682
+      },
+      {
+        "timeSec": 12.75,
+        "rms": 0.1112
+      },
+      {
+        "timeSec": 13,
+        "rms": 0.0851
+      },
+      {
+        "timeSec": 13.25,
+        "rms": 0.1181
+      },
+      {
+        "timeSec": 13.5,
+        "rms": 0.1487
+      },
+      {
+        "timeSec": 13.75,
+        "rms": 0.1553
+      },
+      {
+        "timeSec": 14,
+        "rms": 0.1538
+      },
+      {
+        "timeSec": 14.25,
+        "rms": 0.1093
+      },
+      {
+        "timeSec": 14.5,
+        "rms": 0.1382
+      },
+      {
+        "timeSec": 14.75,
+        "rms": 0.1051
+      },
+      {
+        "timeSec": 15,
+        "rms": 0.1023
+      },
+      {
+        "timeSec": 15.25,
+        "rms": 0.1366
+      },
+      {
+        "timeSec": 15.5,
+        "rms": 0.1067
+      },
+      {
+        "timeSec": 15.75,
+        "rms": 0.1037
+      },
+      {
+        "timeSec": 16,
+        "rms": 0.0135
+      },
+      {
+        "timeSec": 16.25,
+        "rms": 0.1609
+      },
+      {
+        "timeSec": 16.5,
+        "rms": 0.1342
+      },
+      {
+        "timeSec": 16.75,
+        "rms": 0.149
+      },
+      {
+        "timeSec": 17,
+        "rms": 0.1434
+      },
+      {
+        "timeSec": 17.25,
+        "rms": 0.0999
+      },
+      {
+        "timeSec": 17.5,
+        "rms": 0.1514
+      },
+      {
+        "timeSec": 17.75,
+        "rms": 0.1108
+      },
+      {
+        "timeSec": 18,
+        "rms": 0.1312
+      },
+      {
+        "timeSec": 18.25,
+        "rms": 0.1767
+      },
+      {
+        "timeSec": 18.5,
+        "rms": 0.1414
+      },
+      {
+        "timeSec": 18.75,
+        "rms": 0.1334
+      },
+      {
+        "timeSec": 19,
+        "rms": 0.1092
+      },
+      {
+        "timeSec": 19.25,
+        "rms": 0.1553
+      },
+      {
+        "timeSec": 19.5,
+        "rms": 0.1327
+      },
+      {
+        "timeSec": 19.75,
+        "rms": 0.1209
+      },
+      {
+        "timeSec": 20,
+        "rms": 0.0139
+      },
+      {
+        "timeSec": 20.25,
+        "rms": 0.1368
+      },
+      {
+        "timeSec": 20.5,
+        "rms": 0.1231
+      },
+      {
+        "timeSec": 20.75,
+        "rms": 0.2013
+      },
+      {
+        "timeSec": 21,
+        "rms": 0.1335
+      },
+      {
+        "timeSec": 21.25,
+        "rms": 0.0938
+      },
+      {
+        "timeSec": 21.5,
+        "rms": 0.1127
+      },
+      {
+        "timeSec": 21.75,
+        "rms": 0.1467
+      },
+      {
+        "timeSec": 22,
+        "rms": 0.1153
+      },
+      {
+        "timeSec": 22.25,
+        "rms": 0.1317
+      },
+      {
+        "timeSec": 22.5,
+        "rms": 0.0413
+      },
+      {
+        "timeSec": 22.75,
+        "rms": 0.1385
+      },
+      {
+        "timeSec": 23,
+        "rms": 0.1068
+      },
+      {
+        "timeSec": 23.25,
+        "rms": 0.0505
+      },
+      {
+        "timeSec": 23.5,
+        "rms": 0.1264
+      },
+      {
+        "timeSec": 23.75,
+        "rms": 0.1771
+      },
+      {
+        "timeSec": 24,
+        "rms": 0.1223
+      },
+      {
+        "timeSec": 24.25,
+        "rms": 0.0875
+      },
+      {
+        "timeSec": 24.5,
+        "rms": 0.1252
+      },
+      {
+        "timeSec": 24.75,
+        "rms": 0.0137
+      },
+      {
+        "timeSec": 25,
+        "rms": 0.0826
+      },
+      {
+        "timeSec": 25.25,
+        "rms": 0.1221
+      },
+      {
+        "timeSec": 25.5,
+        "rms": 0.0763
+      },
+      {
+        "timeSec": 25.75,
+        "rms": 0.1176
+      },
+      {
+        "timeSec": 26,
+        "rms": 0.1206
+      },
+      {
+        "timeSec": 26.25,
+        "rms": 0.0938
+      },
+      {
+        "timeSec": 26.5,
+        "rms": 0.09
+      },
+      {
+        "timeSec": 26.75,
+        "rms": 0.0575
+      },
+      {
+        "timeSec": 27,
+        "rms": 0.1817
+      },
+      {
+        "timeSec": 27.25,
+        "rms": 0.0757
+      },
+      {
+        "timeSec": 27.5,
+        "rms": 0.1436
+      },
+      {
+        "timeSec": 27.75,
+        "rms": 0.1894
+      },
+      {
+        "timeSec": 28,
+        "rms": 0.1056
+      },
+      {
+        "timeSec": 28.25,
+        "rms": 0.1171
+      },
+      {
+        "timeSec": 28.5,
+        "rms": 0.0435
+      },
+      {
+        "timeSec": 28.75,
+        "rms": 0.1374
+      },
+      {
+        "timeSec": 29,
+        "rms": 0.1329
+      },
+      {
+        "timeSec": 29.25,
+        "rms": 0.119
+      },
+      {
+        "timeSec": 29.5,
+        "rms": 0.135
+      },
+      {
+        "timeSec": 29.75,
+        "rms": 0.1534
+      },
+      {
+        "timeSec": 30,
+        "rms": 0.1491
+      },
+      {
+        "timeSec": 30.25,
+        "rms": 0.0831
+      },
+      {
+        "timeSec": 30.5,
+        "rms": 0.0782
+      },
+      {
+        "timeSec": 30.75,
+        "rms": 0.1067
+      },
+      {
+        "timeSec": 31,
+        "rms": 0.1201
+      },
+      {
+        "timeSec": 31.25,
+        "rms": 0.1122
+      },
+      {
+        "timeSec": 31.5,
+        "rms": 0.1152
+      },
+      {
+        "timeSec": 31.75,
+        "rms": 0.0699
+      },
+      {
+        "timeSec": 32,
+        "rms": 0.0678
+      },
+      {
+        "timeSec": 32.25,
+        "rms": 0.1029
+      },
+      {
+        "timeSec": 32.5,
+        "rms": 0.104
+      },
+      {
+        "timeSec": 32.75,
+        "rms": 0.1752
+      },
+      {
+        "timeSec": 33,
+        "rms": 0.1295
+      },
+      {
+        "timeSec": 33.25,
+        "rms": 0.0692
+      },
+      {
+        "timeSec": 33.5,
+        "rms": 0.0148
+      },
+      {
+        "timeSec": 33.75,
+        "rms": 0.1244
+      },
+      {
+        "timeSec": 34,
+        "rms": 0.093
+      },
+      {
+        "timeSec": 34.25,
+        "rms": 0.1702
+      },
+      {
+        "timeSec": 34.5,
+        "rms": 0.1705
+      },
+      {
+        "timeSec": 34.75,
+        "rms": 0.0994
+      },
+      {
+        "timeSec": 35,
+        "rms": 0.1067
+      },
+      {
+        "timeSec": 35.25,
+        "rms": 0.1184
+      },
+      {
+        "timeSec": 35.5,
+        "rms": 0.1028
+      },
+      {
+        "timeSec": 35.75,
+        "rms": 0.134
+      },
+      {
+        "timeSec": 36,
+        "rms": 0.1291
+      },
+      {
+        "timeSec": 36.25,
+        "rms": 0.1098
+      },
+      {
+        "timeSec": 36.5,
+        "rms": 0.0807
+      },
+      {
+        "timeSec": 36.75,
+        "rms": 0.1647
+      },
+      {
+        "timeSec": 37,
+        "rms": 0.0238
+      },
+      {
+        "timeSec": 37.25,
+        "rms": 0.1576
+      },
+      {
+        "timeSec": 37.5,
+        "rms": 0.1056
+      },
+      {
+        "timeSec": 37.75,
+        "rms": 0.1793
+      },
+      {
+        "timeSec": 38,
+        "rms": 0.1013
+      },
+      {
+        "timeSec": 38.25,
+        "rms": 0.1285
+      },
+      {
+        "timeSec": 38.5,
+        "rms": 0.0585
+      },
+      {
+        "timeSec": 38.75,
+        "rms": 0.1075
+      },
+      {
+        "timeSec": 39,
+        "rms": 0.1287
+      },
+      {
+        "timeSec": 39.25,
+        "rms": 0.1293
+      },
+      {
+        "timeSec": 39.5,
+        "rms": 0.1405
+      },
+      {
+        "timeSec": 39.75,
+        "rms": 0.1581
+      },
+      {
+        "timeSec": 40,
+        "rms": 0.0662
+      },
+      {
+        "timeSec": 40.25,
+        "rms": 0.1304
+      },
+      {
+        "timeSec": 40.5,
+        "rms": 0.1538
+      },
+      {
+        "timeSec": 40.75,
+        "rms": 0.1805
+      },
+      {
+        "timeSec": 41,
+        "rms": 0.1586
+      },
+      {
+        "timeSec": 41.25,
+        "rms": 0.1125
+      },
+      {
+        "timeSec": 41.5,
+        "rms": 0.084
+      },
+      {
+        "timeSec": 41.75,
+        "rms": 0.1443
+      },
+      {
+        "timeSec": 42,
+        "rms": 0.1438
+      },
+      {
+        "timeSec": 42.25,
+        "rms": 0.0817
+      },
+      {
+        "timeSec": 42.5,
+        "rms": 0.028
+      },
+      {
+        "timeSec": 42.75,
+        "rms": 0.0128
+      },
+      {
+        "timeSec": 43,
+        "rms": 0.1867
+      },
+      {
+        "timeSec": 43.25,
+        "rms": 0.0938
+      },
+      {
+        "timeSec": 43.5,
+        "rms": 0.1202
+      },
+      {
+        "timeSec": 43.75,
+        "rms": 0.1288
+      },
+      {
+        "timeSec": 44,
+        "rms": 0.1221
+      },
+      {
+        "timeSec": 44.25,
+        "rms": 0.1468
+      },
+      {
+        "timeSec": 44.5,
+        "rms": 0.0947
+      },
+      {
+        "timeSec": 44.75,
+        "rms": 0.0643
+      },
+      {
+        "timeSec": 45,
+        "rms": 0.0978
+      },
+      {
+        "timeSec": 45.25,
+        "rms": 0.1132
+      },
+      {
+        "timeSec": 45.5,
+        "rms": 0.172
+      },
+      {
+        "timeSec": 45.75,
+        "rms": 0.1763
+      },
+      {
+        "timeSec": 46,
+        "rms": 0.1126
+      },
+      {
+        "timeSec": 46.25,
+        "rms": 0.1549
+      },
+      {
+        "timeSec": 46.5,
+        "rms": 0.1329
+      },
+      {
+        "timeSec": 46.75,
+        "rms": 0.1307
+      },
+      {
+        "timeSec": 47,
+        "rms": 0.1333
+      },
+      {
+        "timeSec": 47.25,
+        "rms": 0.0402
+      },
+      {
+        "timeSec": 47.5,
+        "rms": 0.1024
+      },
+      {
+        "timeSec": 47.75,
+        "rms": 0.1354
+      },
+      {
+        "timeSec": 48,
+        "rms": 0.0374
+      },
+      {
+        "timeSec": 48.25,
+        "rms": 0.119
+      },
+      {
+        "timeSec": 48.5,
+        "rms": 0.046
+      },
+      {
+        "timeSec": 48.75,
+        "rms": 0.0127
+      },
+      {
+        "timeSec": 49,
+        "rms": 0.1239
+      },
+      {
+        "timeSec": 49.25,
+        "rms": 0.1802
+      },
+      {
+        "timeSec": 49.5,
+        "rms": 0.0648
+      },
+      {
+        "timeSec": 49.75,
+        "rms": 0.1623
+      },
+      {
+        "timeSec": 50,
+        "rms": 0.0404
+      },
+      {
+        "timeSec": 50.25,
+        "rms": 0.1555
+      },
+      {
+        "timeSec": 50.5,
+        "rms": 0.1426
+      },
+      {
+        "timeSec": 50.75,
+        "rms": 0.1176
+      },
+      {
+        "timeSec": 51,
+        "rms": 0.1294
+      },
+      {
+        "timeSec": 51.25,
+        "rms": 0.0383
+      },
+      {
+        "timeSec": 51.5,
+        "rms": 0.1237
+      },
+      {
+        "timeSec": 51.75,
+        "rms": 0.1335
+      },
+      {
+        "timeSec": 52,
+        "rms": 0.1445
+      },
+      {
+        "timeSec": 52.25,
+        "rms": 0.1952
+      },
+      {
+        "timeSec": 52.5,
+        "rms": 0.1268
+      },
+      {
+        "timeSec": 52.75,
+        "rms": 0.1372
+      },
+      {
+        "timeSec": 53,
+        "rms": 0.1206
+      },
+      {
+        "timeSec": 53.25,
+        "rms": 0.1601
+      },
+      {
+        "timeSec": 53.5,
+        "rms": 0.1604
+      },
+      {
+        "timeSec": 53.75,
+        "rms": 0.0401
+      },
+      {
+        "timeSec": 54,
+        "rms": 0.1236
+      },
+      {
+        "timeSec": 54.25,
+        "rms": 0.102
+      },
+      {
+        "timeSec": 54.5,
+        "rms": 0.1484
+      },
+      {
+        "timeSec": 54.75,
+        "rms": 0.1412
+      },
+      {
+        "timeSec": 55,
+        "rms": 0.1335
+      },
+      {
+        "timeSec": 55.25,
+        "rms": 0.1599
+      },
+      {
+        "timeSec": 55.5,
+        "rms": 0.0675
+      },
+      {
+        "timeSec": 55.75,
+        "rms": 0.1311
+      },
+      {
+        "timeSec": 56,
+        "rms": 0.1093
+      },
+      {
+        "timeSec": 56.25,
+        "rms": 0.1337
+      },
+      {
+        "timeSec": 56.5,
+        "rms": 0.0829
+      },
+      {
+        "timeSec": 56.75,
+        "rms": 0.0856
+      },
+      {
+        "timeSec": 57,
+        "rms": 0.1307
+      },
+      {
+        "timeSec": 57.25,
+        "rms": 0.1089
+      },
+      {
+        "timeSec": 57.5,
+        "rms": 0.1143
+      },
+      {
+        "timeSec": 57.75,
+        "rms": 0.0581
+      },
+      {
+        "timeSec": 58,
+        "rms": 0.1011
+      },
+      {
+        "timeSec": 58.25,
+        "rms": 0.1491
+      },
+      {
+        "timeSec": 58.5,
+        "rms": 0.1093
+      },
+      {
+        "timeSec": 58.75,
+        "rms": 0.1119
+      },
+      {
+        "timeSec": 59,
+        "rms": 0.1056
+      },
+      {
+        "timeSec": 59.25,
+        "rms": 0.0653
+      },
+      {
+        "timeSec": 59.5,
+        "rms": 0.1088
+      },
+      {
+        "timeSec": 59.75,
+        "rms": 0.2063
+      },
+      {
+        "timeSec": 60,
+        "rms": 0.1488
+      },
+      {
+        "timeSec": 60.25,
+        "rms": 0.1068
+      },
+      {
+        "timeSec": 60.5,
+        "rms": 0.1222
+      },
+      {
+        "timeSec": 60.75,
+        "rms": 0.0959
+      },
+      {
+        "timeSec": 61,
+        "rms": 0.1235
+      },
+      {
+        "timeSec": 61.25,
+        "rms": 0.1265
+      },
+      {
+        "timeSec": 61.5,
+        "rms": 0.0498
+      },
+      {
+        "timeSec": 61.75,
+        "rms": 0.1289
+      },
+      {
+        "timeSec": 62,
+        "rms": 0.1583
+      },
+      {
+        "timeSec": 62.25,
+        "rms": 0.0845
+      },
+      {
+        "timeSec": 62.5,
+        "rms": 0.1276
+      },
+      {
+        "timeSec": 62.75,
+        "rms": 0.1322
+      },
+      {
+        "timeSec": 63,
+        "rms": 0.1328
+      },
+      {
+        "timeSec": 63.25,
+        "rms": 0.1044
+      },
+      {
+        "timeSec": 63.5,
+        "rms": 0.0512
+      },
+      {
+        "timeSec": 63.75,
+        "rms": 0.0806
+      },
+      {
+        "timeSec": 64,
+        "rms": 0.1687
+      },
+      {
+        "timeSec": 64.25,
+        "rms": 0.1778
+      },
+      {
+        "timeSec": 64.5,
+        "rms": 0.1045
+      },
+      {
+        "timeSec": 64.75,
+        "rms": 0.0369
+      },
+      {
+        "timeSec": 65,
+        "rms": 0.1219
+      },
+      {
+        "timeSec": 65.25,
+        "rms": 0.1659
+      },
+      {
+        "timeSec": 65.5,
+        "rms": 0.1433
+      },
+      {
+        "timeSec": 65.75,
+        "rms": 0.1466
+      },
+      {
+        "timeSec": 66,
+        "rms": 0.1778
+      },
+      {
+        "timeSec": 66.25,
+        "rms": 0.105
+      },
+      {
+        "timeSec": 66.5,
+        "rms": 0.1038
+      },
+      {
+        "timeSec": 66.75,
+        "rms": 0.0482
+      },
+      {
+        "timeSec": 67,
+        "rms": 0.197
+      },
+      {
+        "timeSec": 67.25,
+        "rms": 0.1075
+      },
+      {
+        "timeSec": 67.5,
+        "rms": 0.0648
+      },
+      {
+        "timeSec": 67.75,
+        "rms": 0.1021
+      },
+      {
+        "timeSec": 68,
+        "rms": 0.1248
+      },
+      {
+        "timeSec": 68.25,
+        "rms": 0.117
+      },
+      {
+        "timeSec": 68.5,
+        "rms": 0.1543
+      },
+      {
+        "timeSec": 68.75,
+        "rms": 0.1431
+      },
+      {
+        "timeSec": 69,
+        "rms": 0.0383
+      },
+      {
+        "timeSec": 69.25,
+        "rms": 0.0196
+      },
+      {
+        "timeSec": 69.5,
+        "rms": 0.0154
+      }
+    ],
+    "segments": [
+      {
+        "id": "aud-bgm-main",
+        "kind": "music",
+        "startSec": 0,
+        "endSec": 69.53,
+        "meanRms": 0.052,
+        "peakRms": 0.114,
+        "confidence": 0.82
+      },
+      {
+        "id": "aud-vo-1",
+        "kind": "voice-over",
+        "startSec": 0.25,
+        "endSec": 1.5,
+        "meanRms": 0.149,
+        "peakRms": 0.184,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-2",
+        "kind": "voice-over",
+        "startSec": 1.75,
+        "endSec": 2.5,
+        "meanRms": 0.116,
+        "peakRms": 0.127,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-3",
+        "kind": "voice-over",
+        "startSec": 3.5,
+        "endSec": 4.25,
+        "meanRms": 0.135,
+        "peakRms": 0.158,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-4",
+        "kind": "voice-over",
+        "startSec": 5.25,
+        "endSec": 6,
+        "meanRms": 0.144,
+        "peakRms": 0.149,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-5",
+        "kind": "voice-over",
+        "startSec": 7,
+        "endSec": 9,
+        "meanRms": 0.136,
+        "peakRms": 0.177,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-6",
+        "kind": "voice-over",
+        "startSec": 9.75,
+        "endSec": 10.5,
+        "meanRms": 0.126,
+        "peakRms": 0.145,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-7",
+        "kind": "voice-over",
+        "startSec": 11.5,
+        "endSec": 12.25,
+        "meanRms": 0.148,
+        "peakRms": 0.154,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-8",
+        "kind": "voice-over",
+        "startSec": 12.5,
+        "endSec": 13,
+        "meanRms": 0.14,
+        "peakRms": 0.168,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-9",
+        "kind": "voice-over",
+        "startSec": 13.25,
+        "endSec": 16,
+        "meanRms": 0.125,
+        "peakRms": 0.155,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-10",
+        "kind": "voice-over",
+        "startSec": 16.25,
+        "endSec": 20,
+        "meanRms": 0.137,
+        "peakRms": 0.177,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-11",
+        "kind": "voice-over",
+        "startSec": 20.25,
+        "endSec": 21.25,
+        "meanRms": 0.149,
+        "peakRms": 0.201,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-12",
+        "kind": "voice-over",
+        "startSec": 21.5,
+        "endSec": 22.5,
+        "meanRms": 0.127,
+        "peakRms": 0.147,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-13",
+        "kind": "voice-over",
+        "startSec": 22.75,
+        "endSec": 23.25,
+        "meanRms": 0.123,
+        "peakRms": 0.139,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-14",
+        "kind": "voice-over",
+        "startSec": 23.5,
+        "endSec": 24.25,
+        "meanRms": 0.142,
+        "peakRms": 0.177,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-15",
+        "kind": "voice-over",
+        "startSec": 25.75,
+        "endSec": 26.25,
+        "meanRms": 0.119,
+        "peakRms": 0.121,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-16",
+        "kind": "voice-over",
+        "startSec": 27.5,
+        "endSec": 28.5,
+        "meanRms": 0.139,
+        "peakRms": 0.189,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-17",
+        "kind": "voice-over",
+        "startSec": 28.75,
+        "endSec": 30.25,
+        "meanRms": 0.138,
+        "peakRms": 0.153,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-18",
+        "kind": "voice-over",
+        "startSec": 30.75,
+        "endSec": 31.75,
+        "meanRms": 0.114,
+        "peakRms": 0.12,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-19",
+        "kind": "voice-over",
+        "startSec": 32.25,
+        "endSec": 33.25,
+        "meanRms": 0.128,
+        "peakRms": 0.175,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-20",
+        "kind": "voice-over",
+        "startSec": 34.25,
+        "endSec": 36.5,
+        "meanRms": 0.127,
+        "peakRms": 0.171,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-21",
+        "kind": "voice-over",
+        "startSec": 37.25,
+        "endSec": 38.5,
+        "meanRms": 0.134,
+        "peakRms": 0.179,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-22",
+        "kind": "voice-over",
+        "startSec": 38.75,
+        "endSec": 40,
+        "meanRms": 0.133,
+        "peakRms": 0.158,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-23",
+        "kind": "voice-over",
+        "startSec": 40.25,
+        "endSec": 41.5,
+        "meanRms": 0.147,
+        "peakRms": 0.18,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-24",
+        "kind": "voice-over",
+        "startSec": 41.75,
+        "endSec": 42.25,
+        "meanRms": 0.144,
+        "peakRms": 0.144,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-25",
+        "kind": "voice-over",
+        "startSec": 43.5,
+        "endSec": 44.5,
+        "meanRms": 0.129,
+        "peakRms": 0.147,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-26",
+        "kind": "voice-over",
+        "startSec": 45,
+        "endSec": 47.25,
+        "meanRms": 0.136,
+        "peakRms": 0.176,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-27",
+        "kind": "voice-over",
+        "startSec": 47.5,
+        "endSec": 48,
+        "meanRms": 0.119,
+        "peakRms": 0.135,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-28",
+        "kind": "voice-over",
+        "startSec": 49,
+        "endSec": 49.5,
+        "meanRms": 0.152,
+        "peakRms": 0.18,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-29",
+        "kind": "voice-over",
+        "startSec": 50.25,
+        "endSec": 51.25,
+        "meanRms": 0.136,
+        "peakRms": 0.155,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-30",
+        "kind": "voice-over",
+        "startSec": 51.5,
+        "endSec": 53.75,
+        "meanRms": 0.145,
+        "peakRms": 0.195,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-31",
+        "kind": "voice-over",
+        "startSec": 54,
+        "endSec": 55.5,
+        "meanRms": 0.135,
+        "peakRms": 0.16,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-32",
+        "kind": "voice-over",
+        "startSec": 55.75,
+        "endSec": 56.5,
+        "meanRms": 0.125,
+        "peakRms": 0.134,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-33",
+        "kind": "voice-over",
+        "startSec": 57,
+        "endSec": 57.75,
+        "meanRms": 0.118,
+        "peakRms": 0.131,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-34",
+        "kind": "voice-over",
+        "startSec": 58,
+        "endSec": 59.25,
+        "meanRms": 0.115,
+        "peakRms": 0.149,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-35",
+        "kind": "voice-over",
+        "startSec": 59.5,
+        "endSec": 60.75,
+        "meanRms": 0.139,
+        "peakRms": 0.206,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-36",
+        "kind": "voice-over",
+        "startSec": 61,
+        "endSec": 61.5,
+        "meanRms": 0.125,
+        "peakRms": 0.127,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-37",
+        "kind": "voice-over",
+        "startSec": 61.75,
+        "endSec": 62.25,
+        "meanRms": 0.144,
+        "peakRms": 0.158,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-38",
+        "kind": "voice-over",
+        "startSec": 62.5,
+        "endSec": 63.5,
+        "meanRms": 0.124,
+        "peakRms": 0.133,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-39",
+        "kind": "voice-over",
+        "startSec": 64,
+        "endSec": 64.75,
+        "meanRms": 0.15,
+        "peakRms": 0.178,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-40",
+        "kind": "voice-over",
+        "startSec": 65,
+        "endSec": 66.75,
+        "meanRms": 0.138,
+        "peakRms": 0.178,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-41",
+        "kind": "voice-over",
+        "startSec": 67,
+        "endSec": 67.5,
+        "meanRms": 0.152,
+        "peakRms": 0.197,
+        "confidence": 0.78
+      },
+      {
+        "id": "aud-vo-42",
+        "kind": "voice-over",
+        "startSec": 67.75,
+        "endSec": 69,
+        "meanRms": 0.128,
+        "peakRms": 0.154,
+        "confidence": 0.78
+      }
+    ],
+    "hasVoiceOver": true,
+    "hasBackgroundMusic": true,
+    "hasSfx": true
+  }
+}

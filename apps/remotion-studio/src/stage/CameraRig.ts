@@ -2,19 +2,14 @@ import * as THREE from 'three';
 import type { AspectRatio, CameraRig } from '../../../../packages/core/index.js';
 import { clamp, easeInOutCubic, lerp, seededRandom, springValue } from './deterministicMath.js';
 
-// Pre-allocated helpers to prevent GC allocations inside render loop
 const _from = new THREE.Vector3();
 const _to = new THREE.Vector3();
 const _mid = new THREE.Vector3();
 const _mid2 = new THREE.Vector3();
 const _pos = new THREE.Vector3();
 const _target = new THREE.Vector3();
+const _targetTo = new THREE.Vector3();
 
-/**
- * <CameraRig /> deterministic controller (Sprint 2 Task 2.2):
- * Tính vị trí, góc nhìn và rung lắc camera thuần theo số frame hiện tại.
- * Hỗ trợ: push-in, pull-out, pan-left, pan-right, flyout (CatmullRomCurve3), shake (seededRandom).
- */
 export function applyCameraRigAtFrame(params: {
   camera: THREE.PerspectiveCamera;
   rig: CameraRig;
@@ -31,46 +26,58 @@ export function applyCameraRigAtFrame(params: {
   _to.set(rig.to[0], rig.to[1], rig.to[2]);
   _target.set(rig.target[0], rig.target[1], rig.target[2]);
 
-  // Safe Zone framing: tự động nâng góc nhìn nhẹ trên khung dọc 9:16 để chừa 22% phía dưới cho phụ đề
-  const safeYOffset = aspectRatio === '9:16' ? -0.18 : 0;
+  const safeYOffset = aspectRatio === '9:16' ? -0.14 : 0;
   _target.y += safeYOffset;
 
-  if (rig.preset === 'flyout') {
+  if (rig.targetTo) {
+    _targetTo.set(rig.targetTo[0], rig.targetTo[1] + safeYOffset, rig.targetTo[2]);
+    _target.lerp(_targetTo, easeInOutCubic(progress));
+  }
+
+  if (rig.preset === 'flyout' || rig.preset === 'crane-out') {
     const t = easeInOutCubic(progress);
     _mid.set(
-      lerp(_from.x, _to.x, 0.35) + 0.9,
-      lerp(_from.y, _to.y, 0.42) + 0.85,
-      lerp(_from.z, _to.z, 0.4) + 0.6,
+      lerp(_from.x, _to.x, 0.35) + (rig.preset === 'flyout' ? 0.5 : 0.25),
+      lerp(_from.y, _to.y, 0.42) + (rig.preset === 'flyout' ? 0.9 : 0.4),
+      lerp(_from.z, _to.z, 0.4) + 0.5,
     );
     _mid2.set(
-      lerp(_from.x, _to.x, 0.72) + 0.5,
-      lerp(_from.y, _to.y, 0.78) + 0.5,
+      lerp(_from.x, _to.x, 0.72) + 0.25,
+      lerp(_from.y, _to.y, 0.78) + 0.4,
       lerp(_from.z, _to.z, 0.75),
     );
     const curve = new THREE.CatmullRomCurve3([_from.clone(), _mid.clone(), _mid2.clone(), _to.clone()]);
     curve.getPoint(t, _pos);
-    // Khi bay lên cao, dịch target dần về trung tâm khu phố
-    _target.y = lerp(_target.y, 0.65, t);
-  } else if (rig.preset === 'push-in' || rig.preset === 'zoom-in' || rig.preset === 'pull-out' || rig.preset === 'zoom-out') {
+    if (!rig.targetTo && rig.preset === 'flyout') {
+      _target.y = lerp(_target.y, 0.55, t);
+    }
+  } else if (
+    rig.preset === 'push-in' ||
+    rig.preset === 'zoom-in' ||
+    rig.preset === 'pull-out' ||
+    rig.preset === 'zoom-out' ||
+    rig.preset === 'zoom-to-prop' ||
+    rig.preset === 'dolly-up'
+  ) {
     const eased = easeInOutCubic(progress);
     const entrySpring = springValue({ frame: localFrame, fps, stiffness: 90, damping: 18 });
-    const blend = clamp(eased * 0.82 + entrySpring * 0.18, 0, 1);
+    const blend = clamp(eased * 0.86 + entrySpring * 0.14, 0, 1);
     _pos.lerpVectors(_from, _to, blend);
-  } else if (rig.preset === 'pan-left' || rig.preset === 'pan-right') {
+  } else if (rig.preset === 'pan-left' || rig.preset === 'pan-right' || rig.preset === 'track-target') {
     const eased = easeInOutCubic(progress);
     _pos.lerpVectors(_from, _to, eased);
-    // Nhẹ nhàng lia target theo cùng hướng để giữ chiều sâu parallax
-    _target.x += (_pos.x - _from.x) * 0.22;
+    if (!rig.targetTo) {
+      _target.x += (_pos.x - _from.x) * 0.25;
+    }
   } else {
     const eased = easeInOutCubic(progress);
     _pos.lerpVectors(_from, _to, eased);
   }
 
-  // Rung camera deterministic bằng seededRandom khi preset === 'shake'
   if (rig.preset === 'shake') {
     const stepFrame = Math.floor(localFrame);
-    const decay = Math.exp(-progress * 1.4);
-    const amp = 0.11 * decay;
+    const decay = Math.exp(-progress * 1.1);
+    const amp = 0.095 * decay;
     const rx = (seededRandom(`${shotSeed}-shake-x-${stepFrame}`) - 0.5) * 2 * amp;
     const ry = (seededRandom(`${shotSeed}-shake-y-${stepFrame}`) - 0.5) * 2 * amp;
     const rz = (seededRandom(`${shotSeed}-shake-z-${stepFrame}`) - 0.5) * 2 * amp * 0.5;
@@ -81,8 +88,7 @@ export function applyCameraRigAtFrame(params: {
     _target.y += ry * 0.35;
   }
 
-  // Hơi thở vi mô cực nhẹ (micro breathing) giữ cho cảnh 2.5D sống động như quay tay
-  const breathe = Math.sin((localFrame / fps) * 1.6) * 0.025;
+  const breathe = Math.sin((localFrame / fps) * 1.6) * 0.02;
   _pos.y += breathe;
 
   camera.fov = rig.fov;

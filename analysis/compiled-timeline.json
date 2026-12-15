@@ -1,0 +1,3844 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "aspectRatio": "9:16",
+  "theme": "warm-diorama",
+  "subtitleStyle": {
+    "uppercase": true,
+    "font": "Be Vietnam Pro",
+    "color": "#FFFFFF",
+    "highlightColor": "#FFFFFF",
+    "outlineColor": "#000000",
+    "outlineWidth": 4,
+    "position": "bottom",
+    "animation": "pop"
+  },
+  "totalDurationMs": 69530,
+  "totalFrames": 2086,
+  "shots": [
+    {
+      "id": "SC01",
+      "index": 0,
+      "title": "Amber & Cat Static Spark in Dark Room",
+      "layout": "diorama-room",
+      "transition": "cut",
+      "transitionDurationMs": 150,
+      "lightingOverride": {
+        "ambientIntensity": 0.28,
+        "keyIntensity": 1.2,
+        "dimFactor": 0.62
+      },
+      "cameraRig": {
+        "preset": "push-in",
+        "from": [
+          0,
+          2.7,
+          5.9
+        ],
+        "to": [
+          0.1,
+          2.25,
+          4.9
+        ],
+        "target": [
+          0,
+          0.85,
+          0.35
+        ],
+        "fov": 38,
+        "dof": false,
+        "dofFocusDistance": 5.2
+      },
+      "actors": [
+        {
+          "id": "sc01-inventor",
+          "characterId": "inventor",
+          "type": "sticker-2d",
+          "position": [
+            -0.35,
+            0,
+            0.15
+          ],
+          "scale": 1.05,
+          "facing": "right",
+          "emotion": "calm",
+          "pose": "kneel",
+          "opacity": 1,
+          "layer": 2
+        },
+        {
+          "id": "sc01-cat",
+          "characterId": "spark-cat",
+          "type": "sticker-2d",
+          "position": [
+            0.55,
+            0.04,
+            0.55
+          ],
+          "scale": 0.62,
+          "facing": "left",
+          "emotion": "calm",
+          "pose": "sit",
+          "opacity": 1,
+          "layer": 2
+        }
+      ],
+      "props": [
+        {
+          "id": "sc01-rug",
+          "model": "rug",
+          "position": [
+            0,
+            0.015,
+            0.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 0
+        },
+        {
+          "id": "sc01-dresser",
+          "model": "dresser",
+          "position": [
+            -1.1,
+            0,
+            -1.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.05,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 0
+        },
+        {
+          "id": "sc01-amber",
+          "model": "amber-stone",
+          "position": [
+            0.32,
+            0.25,
+            0.72
+          ],
+          "rotation": [
+            0.2,
+            0.4,
+            0
+          ],
+          "scale": 1.1,
+          "emissiveColor": "#FFA62B",
+          "emissiveIntensity": 2.6,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc01-spark",
+          "type": "electric-spark",
+          "from": [
+            0.25,
+            0.4,
+            0.75
+          ],
+          "to": [
+            0.68,
+            0.82,
+            0.58
+          ],
+          "color": "#FFE066",
+          "startFrame": 63,
+          "endFrame": 162,
+          "intensity": 3.6
+        },
+        {
+          "id": "sc01-aura",
+          "type": "glow-aura",
+          "from": [
+            0.32,
+            0.32,
+            0.72
+          ],
+          "to": [
+            0.32,
+            0.32,
+            0.72
+          ],
+          "color": "#FF9F1C",
+          "startFrame": 54,
+          "endFrame": 156,
+          "intensity": 2.8
+        },
+        {
+          "id": "sc01-smoke",
+          "type": "steam-puff",
+          "from": [
+            0.55,
+            0.75,
+            0.55
+          ],
+          "to": [
+            0.55,
+            1.5,
+            0.55
+          ],
+          "color": "#CBD5E1",
+          "startFrame": 72,
+          "endFrame": 186,
+          "intensity": 1.4
+        }
+      ],
+      "animations": [
+        {
+          "id": "anim-sc01-cat-shock",
+          "targetType": "actor",
+          "targetId": "sc01-cat",
+          "property": "emotion",
+          "startSec": 2.1,
+          "endSec": 5.6,
+          "from": "calm",
+          "to": "electrocuted",
+          "easing": "step",
+          "loop": false
+        },
+        {
+          "id": "anim-sc01-inv-happy",
+          "targetType": "actor",
+          "targetId": "sc01-inventor",
+          "property": "emotion",
+          "startSec": 2.6,
+          "endSec": 5.4,
+          "from": "calm",
+          "to": "happy",
+          "easing": "step",
+          "loop": false
+        },
+        {
+          "id": "anim-sc01-amber-rub",
+          "targetType": "prop",
+          "targetId": "sc01-amber",
+          "property": "position",
+          "startSec": 0.2,
+          "endSec": 2.2,
+          "from": [
+            0.22,
+            0.25,
+            0.72
+          ],
+          "to": [
+            0.46,
+            0.34,
+            0.66
+          ],
+          "easing": "ease-in-out",
+          "loop": true
+        }
+      ],
+      "startMs": 0,
+      "endMs": 6500,
+      "durationMs": 6500,
+      "startFrame": 0,
+      "endFrame": 195,
+      "lines": [
+        {
+          "key": "SC01-0",
+          "speaker": "inventor",
+          "text": "IF YOU RUB AMBER ON THE CAT IN THE DARK,",
+          "emotion": "calm",
+          "pose": "kneel",
+          "startMs": 100,
+          "endMs": 2300,
+          "durationMs": 2200,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "IF",
+              "startMs": 100,
+              "endMs": 238,
+              "viseme": "E"
+            },
+            {
+              "word": "YOU",
+              "startMs": 238,
+              "endMs": 446,
+              "viseme": "O"
+            },
+            {
+              "word": "RUB",
+              "startMs": 446,
+              "endMs": 654,
+              "viseme": "U"
+            },
+            {
+              "word": "AMBER",
+              "startMs": 654,
+              "endMs": 1000,
+              "viseme": "A"
+            },
+            {
+              "word": "ON",
+              "startMs": 1000,
+              "endMs": 1138,
+              "viseme": "O"
+            },
+            {
+              "word": "THE",
+              "startMs": 1138,
+              "endMs": 1346,
+              "viseme": "E"
+            },
+            {
+              "word": "CAT",
+              "startMs": 1346,
+              "endMs": 1554,
+              "viseme": "A"
+            },
+            {
+              "word": "IN",
+              "startMs": 1554,
+              "endMs": 1692,
+              "viseme": "E"
+            },
+            {
+              "word": "THE",
+              "startMs": 1692,
+              "endMs": 1900,
+              "viseme": "E"
+            },
+            {
+              "word": "DARK,",
+              "startMs": 1900,
+              "endMs": 2300,
+              "viseme": "A"
+            }
+          ]
+        },
+        {
+          "key": "SC01-1",
+          "speaker": "inventor",
+          "text": "IT SPARKS. YOU HAVE A NIGHT LIGHT.",
+          "emotion": "calm",
+          "pose": "kneel",
+          "startMs": 2350,
+          "endMs": 4400,
+          "durationMs": 2050,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "IT",
+              "startMs": 2350,
+              "endMs": 2477,
+              "viseme": "E"
+            },
+            {
+              "word": "SPARKS.",
+              "startMs": 2477,
+              "endMs": 3025,
+              "viseme": "A"
+            },
+            {
+              "word": "YOU",
+              "startMs": 3025,
+              "endMs": 3216,
+              "viseme": "O"
+            },
+            {
+              "word": "HAVE",
+              "startMs": 3216,
+              "endMs": 3471,
+              "viseme": "A"
+            },
+            {
+              "word": "A",
+              "startMs": 3471,
+              "endMs": 3598,
+              "viseme": "A"
+            },
+            {
+              "word": "NIGHT",
+              "startMs": 3598,
+              "endMs": 3916,
+              "viseme": "E"
+            },
+            {
+              "word": "LIGHT.",
+              "startMs": 3916,
+              "endMs": 4400,
+              "viseme": "E"
+            }
+          ]
+        },
+        {
+          "key": "SC01-2",
+          "speaker": "inventor",
+          "text": "BUT THE SPARK DIES IN A SECOND.",
+          "emotion": "calm",
+          "pose": "kneel",
+          "startMs": 4500,
+          "endMs": 6450,
+          "durationMs": 1950,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "BUT",
+              "startMs": 4500,
+              "endMs": 4712,
+              "viseme": "U"
+            },
+            {
+              "word": "THE",
+              "startMs": 4712,
+              "endMs": 4924,
+              "viseme": "E"
+            },
+            {
+              "word": "SPARK",
+              "startMs": 4924,
+              "endMs": 5277,
+              "viseme": "A"
+            },
+            {
+              "word": "DIES",
+              "startMs": 5277,
+              "endMs": 5560,
+              "viseme": "E"
+            },
+            {
+              "word": "IN",
+              "startMs": 5560,
+              "endMs": 5701,
+              "viseme": "E"
+            },
+            {
+              "word": "A",
+              "startMs": 5701,
+              "endMs": 5842,
+              "viseme": "A"
+            },
+            {
+              "word": "SECOND.",
+              "startMs": 5842,
+              "endMs": 6450,
+              "viseme": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC02",
+      "index": 1,
+      "title": "Spinning Sulfur Globe Static Machine",
+      "layout": "diorama-room",
+      "transition": "cut",
+      "transitionDurationMs": 150,
+      "lightingOverride": {
+        "ambientIntensity": 0.42,
+        "keyIntensity": 1.85,
+        "dimFactor": 0.95
+      },
+      "cameraRig": {
+        "preset": "shake",
+        "from": [
+          0.05,
+          1.85,
+          4.7
+        ],
+        "to": [
+          -0.08,
+          1.78,
+          4.15
+        ],
+        "target": [
+          -0.15,
+          1.15,
+          0.35
+        ],
+        "fov": 36,
+        "dof": false,
+        "dofFocusDistance": 4.5
+      },
+      "actors": [
+        {
+          "id": "sc02-inventor",
+          "characterId": "inventor",
+          "type": "sticker-2d",
+          "position": [
+            -0.05,
+            0,
+            -0.35
+          ],
+          "scale": 1.08,
+          "facing": "right",
+          "emotion": "determined",
+          "pose": "crank",
+          "opacity": 1,
+          "layer": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "sc02-desk",
+          "model": "workbench",
+          "position": [
+            0,
+            0,
+            0.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.02,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc02-sulfur",
+          "model": "sulfur-globe",
+          "position": [
+            -0.45,
+            0.86,
+            0.68
+          ],
+          "rotation": [
+            0,
+            0.08,
+            0
+          ],
+          "scale": 1.15,
+          "emissiveColor": "#FFE066",
+          "emissiveIntensity": 2.8,
+          "spinSpeed": 4.2,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc02-bulb",
+          "model": "hanging-bulb",
+          "position": [
+            0.95,
+            2.35,
+            -1.85
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "emissiveColor": "#FFE8A3",
+          "emissiveIntensity": 0.4,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 0
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc02-spark",
+          "type": "electric-spark",
+          "from": [
+            -0.75,
+            1.38,
+            0.72
+          ],
+          "to": [
+            -0.18,
+            1.48,
+            0.65
+          ],
+          "color": "#FFF3B0",
+          "startFrame": 36,
+          "endFrame": 126,
+          "intensity": 4
+        },
+        {
+          "id": "sc02-aura",
+          "type": "glow-aura",
+          "from": [
+            -0.52,
+            1.32,
+            0.7
+          ],
+          "to": [
+            -0.52,
+            1.32,
+            0.7
+          ],
+          "color": "#FFE066",
+          "startFrame": 30,
+          "endFrame": 126,
+          "intensity": 3.4
+        },
+        {
+          "id": "sc02-particles",
+          "type": "particles",
+          "from": [
+            -0.55,
+            1.3,
+            0.7
+          ],
+          "to": [
+            -0.35,
+            1.5,
+            0.7
+          ],
+          "color": "#FEF08A",
+          "startFrame": 36,
+          "endFrame": 120,
+          "intensity": 2.6
+        }
+      ],
+      "animations": [
+        {
+          "id": "anim-sc02-inv-shock",
+          "targetType": "actor",
+          "targetId": "sc02-inventor",
+          "property": "emotion",
+          "startSec": 2,
+          "endSec": 4.5,
+          "from": "determined",
+          "to": "electrocuted",
+          "easing": "step",
+          "loop": false
+        }
+      ],
+      "startMs": 6500,
+      "endMs": 12000,
+      "durationMs": 5500,
+      "startFrame": 195,
+      "endFrame": 360,
+      "lines": [
+        {
+          "key": "SC02-0",
+          "speaker": "inventor",
+          "text": "SO YOU SPIN A BALL OF SULPHUR AGAINST YOUR PALM.",
+          "emotion": "determined",
+          "pose": "crank",
+          "startMs": 6550,
+          "endMs": 9200,
+          "durationMs": 2650,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "SO",
+              "startMs": 6550,
+              "endMs": 6677,
+              "viseme": "O"
+            },
+            {
+              "word": "YOU",
+              "startMs": 6677,
+              "endMs": 6868,
+              "viseme": "O"
+            },
+            {
+              "word": "SPIN",
+              "startMs": 6868,
+              "endMs": 7123,
+              "viseme": "E"
+            },
+            {
+              "word": "A",
+              "startMs": 7123,
+              "endMs": 7250,
+              "viseme": "A"
+            },
+            {
+              "word": "BALL",
+              "startMs": 7250,
+              "endMs": 7505,
+              "viseme": "A"
+            },
+            {
+              "word": "OF",
+              "startMs": 7505,
+              "endMs": 7632,
+              "viseme": "O"
+            },
+            {
+              "word": "SULPHUR",
+              "startMs": 7632,
+              "endMs": 8078,
+              "viseme": "U"
+            },
+            {
+              "word": "AGAINST",
+              "startMs": 8078,
+              "endMs": 8524,
+              "viseme": "A"
+            },
+            {
+              "word": "YOUR",
+              "startMs": 8524,
+              "endMs": 8779,
+              "viseme": "O"
+            },
+            {
+              "word": "PALM.",
+              "startMs": 8779,
+              "endMs": 9200,
+              "viseme": "A"
+            }
+          ]
+        },
+        {
+          "key": "SC02-1",
+          "speaker": "inventor",
+          "text": "BIGGER SPARKS. EXCEPT THEY LEAK AWAY.",
+          "emotion": "determined",
+          "pose": "crank",
+          "startMs": 9300,
+          "endMs": 11950,
+          "durationMs": 2650,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "BIGGER",
+              "startMs": 9300,
+              "endMs": 9752,
+              "viseme": "E"
+            },
+            {
+              "word": "SPARKS.",
+              "startMs": 9752,
+              "endMs": 10399,
+              "viseme": "A"
+            },
+            {
+              "word": "EXCEPT",
+              "startMs": 10399,
+              "endMs": 10851,
+              "viseme": "E"
+            },
+            {
+              "word": "THEY",
+              "startMs": 10851,
+              "endMs": 11152,
+              "viseme": "E"
+            },
+            {
+              "word": "LEAK",
+              "startMs": 11152,
+              "endMs": 11453,
+              "viseme": "A"
+            },
+            {
+              "word": "AWAY.",
+              "startMs": 11453,
+              "endMs": 11950,
+              "viseme": "A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC03",
+      "index": 2,
+      "title": "Catching Sparks in the Leyden Jar",
+      "layout": "diorama-room",
+      "transition": "crossfade",
+      "transitionDurationMs": 250,
+      "lightingOverride": {
+        "ambientIntensity": 0.38,
+        "keyIntensity": 1.65,
+        "dimFactor": 0.88
+      },
+      "cameraRig": {
+        "preset": "push-in",
+        "from": [
+          0.05,
+          1.9,
+          4.9
+        ],
+        "to": [
+          0,
+          1.82,
+          4.35
+        ],
+        "target": [
+          0,
+          1.15,
+          0.35
+        ],
+        "fov": 36,
+        "dof": false,
+        "dofFocusDistance": 4.6
+      },
+      "actors": [
+        {
+          "id": "sc03-inventor",
+          "characterId": "inventor",
+          "type": "sticker-2d",
+          "position": [
+            0.22,
+            0,
+            -0.35
+          ],
+          "scale": 1.05,
+          "facing": "left",
+          "emotion": "determined",
+          "pose": "talk",
+          "opacity": 1,
+          "layer": 1
+        },
+        {
+          "id": "sc03-cat",
+          "characterId": "spark-cat",
+          "type": "sticker-2d",
+          "position": [
+            -0.62,
+            0.86,
+            0.62
+          ],
+          "scale": 0.64,
+          "facing": "right",
+          "emotion": "calm",
+          "pose": "sit",
+          "opacity": 1,
+          "layer": 2
+        }
+      ],
+      "props": [
+        {
+          "id": "sc03-desk",
+          "model": "workbench",
+          "position": [
+            0,
+            0,
+            0.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.02,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc03-jar",
+          "model": "leyden-jar",
+          "position": [
+            -0.05,
+            0.86,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.15,
+          "emissiveColor": "#38BDF8",
+          "emissiveIntensity": 3.4,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc03-sulfur",
+          "model": "sulfur-globe",
+          "position": [
+            0.75,
+            0.86,
+            0.58
+          ],
+          "rotation": [
+            0,
+            -0.25,
+            0
+          ],
+          "scale": 0.9,
+          "emissiveColor": "#FFE066",
+          "emissiveIntensity": 1.2,
+          "spinSpeed": 2,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc03-clock",
+          "model": "wall-clock",
+          "position": [
+            0.85,
+            2.75,
+            -2.42
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.9,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 0
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc03-spark",
+          "type": "electric-spark",
+          "from": [
+            0.45,
+            1.32,
+            0.62
+          ],
+          "to": [
+            -0.05,
+            1.48,
+            0.65
+          ],
+          "color": "#7DD3FC",
+          "startFrame": 18,
+          "endFrame": 75,
+          "intensity": 3.8
+        },
+        {
+          "id": "sc03-aura",
+          "type": "glow-aura",
+          "from": [
+            -0.05,
+            1.18,
+            0.65
+          ],
+          "to": [
+            -0.05,
+            1.18,
+            0.65
+          ],
+          "color": "#38BDF8",
+          "startFrame": 24,
+          "endFrame": 75,
+          "intensity": 3.5
+        }
+      ],
+      "animations": [
+        {
+          "id": "anim-sc03-inv-wow",
+          "targetType": "actor",
+          "targetId": "sc03-inventor",
+          "property": "emotion",
+          "startSec": 1.1,
+          "endSec": 2.5,
+          "from": "determined",
+          "to": "surprised",
+          "easing": "step",
+          "loop": false
+        }
+      ],
+      "startMs": 12000,
+      "endMs": 14500,
+      "durationMs": 2500,
+      "startFrame": 360,
+      "endFrame": 435,
+      "lines": [
+        {
+          "key": "SC03-0",
+          "speaker": "inventor",
+          "text": "SO YOU CATCH THEM IN A JAR OF WATER.",
+          "emotion": "determined",
+          "pose": "talk",
+          "startMs": 12050,
+          "endMs": 14450,
+          "durationMs": 2400,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "SO",
+              "startMs": 12050,
+              "endMs": 12207,
+              "viseme": "O"
+            },
+            {
+              "word": "YOU",
+              "startMs": 12207,
+              "endMs": 12442,
+              "viseme": "O"
+            },
+            {
+              "word": "CATCH",
+              "startMs": 12442,
+              "endMs": 12834,
+              "viseme": "A"
+            },
+            {
+              "word": "THEM",
+              "startMs": 12834,
+              "endMs": 13148,
+              "viseme": "E"
+            },
+            {
+              "word": "IN",
+              "startMs": 13148,
+              "endMs": 13305,
+              "viseme": "E"
+            },
+            {
+              "word": "A",
+              "startMs": 13305,
+              "endMs": 13462,
+              "viseme": "A"
+            },
+            {
+              "word": "JAR",
+              "startMs": 13462,
+              "endMs": 13697,
+              "viseme": "A"
+            },
+            {
+              "word": "OF",
+              "startMs": 13697,
+              "endMs": 13854,
+              "viseme": "O"
+            },
+            {
+              "word": "WATER.",
+              "startMs": 13854,
+              "endMs": 14450,
+              "viseme": "A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC04",
+      "index": 3,
+      "title": "1746 Palace Experiment — 180 Royal Guards",
+      "layout": "palace-hall",
+      "transition": "crossfade",
+      "transitionDurationMs": 350,
+      "lightingOverride": {
+        "ambientIntensity": 0.55,
+        "keyIntensity": 2.1,
+        "keyColor": "#FFE4A3",
+        "dimFactor": 1.05
+      },
+      "cameraRig": {
+        "preset": "crane-out",
+        "from": [
+          0.35,
+          2.15,
+          4.6
+        ],
+        "to": [
+          2.85,
+          3.35,
+          7.6
+        ],
+        "target": [
+          -0.1,
+          1.1,
+          0.2
+        ],
+        "targetTo": [
+          0.6,
+          1,
+          -0.4
+        ],
+        "fov": 40,
+        "dof": false,
+        "dofFocusDistance": 6.2
+      },
+      "actors": [
+        {
+          "id": "sc04-guard-1",
+          "characterId": "royal-guard",
+          "type": "sticker-2d",
+          "position": [
+            -0.45,
+            0,
+            -0.3
+          ],
+          "scale": 0.95,
+          "facing": "left",
+          "emotion": "neutral",
+          "pose": "guard-stand",
+          "opacity": 1,
+          "layer": 2
+        },
+        {
+          "id": "sc04-guard-2",
+          "characterId": "royal-guard",
+          "type": "sticker-2d",
+          "position": [
+            0.45,
+            0,
+            -0.15
+          ],
+          "scale": 0.95,
+          "facing": "left",
+          "emotion": "angry",
+          "pose": "guard-stand",
+          "opacity": 1,
+          "layer": 2
+        },
+        {
+          "id": "sc04-guard-3",
+          "characterId": "royal-guard",
+          "type": "sticker-2d",
+          "position": [
+            1.35,
+            0,
+            0.05
+          ],
+          "scale": 0.95,
+          "facing": "left",
+          "emotion": "angry",
+          "pose": "guard-stand",
+          "opacity": 1,
+          "layer": 2
+        },
+        {
+          "id": "sc04-guard-4",
+          "characterId": "royal-guard",
+          "type": "sticker-2d",
+          "position": [
+            2.25,
+            0,
+            0.25
+          ],
+          "scale": 0.95,
+          "facing": "left",
+          "emotion": "angry",
+          "pose": "guard-stand",
+          "opacity": 1,
+          "layer": 2
+        },
+        {
+          "id": "sc04-cat",
+          "characterId": "spark-cat",
+          "type": "sticker-2d",
+          "position": [
+            2.9,
+            0.04,
+            0.52
+          ],
+          "scale": 0.52,
+          "facing": "left",
+          "emotion": "surprised",
+          "pose": "sit",
+          "opacity": 1,
+          "layer": 2
+        }
+      ],
+      "props": [
+        {
+          "id": "sc04-pedestal",
+          "model": "pedestal",
+          "position": [
+            -1.25,
+            0,
+            -0.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc04-jar",
+          "model": "leyden-jar",
+          "position": [
+            -1.25,
+            0.78,
+            -0.2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "emissiveColor": "#38BDF8",
+          "emissiveIntensity": 4.2,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc04-chain-spark",
+          "type": "electric-spark",
+          "from": [
+            -1.25,
+            1.35,
+            -0.2
+          ],
+          "to": [
+            2.6,
+            1.25,
+            0.35
+          ],
+          "color": "#7DD3FC",
+          "startFrame": 36,
+          "endFrame": 156,
+          "intensity": 4.2
+        },
+        {
+          "id": "sc04-jar-aura",
+          "type": "glow-aura",
+          "from": [
+            -1.25,
+            1.15,
+            -0.2
+          ],
+          "to": [
+            -1.25,
+            1.15,
+            -0.2
+          ],
+          "color": "#38BDF8",
+          "startFrame": 0,
+          "endFrame": 165,
+          "intensity": 3.6
+        },
+        {
+          "id": "sc04-flash",
+          "type": "shock-flash",
+          "from": [
+            0.6,
+            1.2,
+            0.1
+          ],
+          "to": [
+            0.6,
+            1.2,
+            0.1
+          ],
+          "color": "#E0F2FE",
+          "startFrame": 108,
+          "endFrame": 138,
+          "intensity": 3.2
+        }
+      ],
+      "animations": [
+        {
+          "id": "anim-sc04-guard1-jump",
+          "targetType": "actor",
+          "targetId": "sc04-guard-1",
+          "property": "position",
+          "startSec": 3.4,
+          "endSec": 4.4,
+          "from": [
+            -0.45,
+            0,
+            -0.3
+          ],
+          "to": [
+            -0.45,
+            0.42,
+            -0.3
+          ],
+          "easing": "spring",
+          "loop": false
+        },
+        {
+          "id": "anim-sc04-guard2-jump",
+          "targetType": "actor",
+          "targetId": "sc04-guard-2",
+          "property": "position",
+          "startSec": 3.55,
+          "endSec": 4.55,
+          "from": [
+            0.45,
+            0,
+            -0.15
+          ],
+          "to": [
+            0.45,
+            0.42,
+            -0.15
+          ],
+          "easing": "spring",
+          "loop": false
+        },
+        {
+          "id": "anim-sc04-guard3-jump",
+          "targetType": "actor",
+          "targetId": "sc04-guard-3",
+          "property": "position",
+          "startSec": 3.7,
+          "endSec": 4.7,
+          "from": [
+            1.35,
+            0,
+            0.05
+          ],
+          "to": [
+            1.35,
+            0.42,
+            0.05
+          ],
+          "easing": "spring",
+          "loop": false
+        },
+        {
+          "id": "anim-sc04-guard4-jump",
+          "targetType": "actor",
+          "targetId": "sc04-guard-4",
+          "property": "position",
+          "startSec": 3.85,
+          "endSec": 4.85,
+          "from": [
+            2.25,
+            0,
+            0.25
+          ],
+          "to": [
+            2.25,
+            0.42,
+            0.25
+          ],
+          "easing": "spring",
+          "loop": false
+        },
+        {
+          "id": "anim-sc04-guard-shock-emo",
+          "targetType": "actor",
+          "targetId": "sc04-guard-1",
+          "property": "emotion",
+          "startSec": 1.3,
+          "endSec": 5.5,
+          "from": "neutral",
+          "to": "shocked",
+          "easing": "step",
+          "loop": false
+        }
+      ],
+      "startMs": 14500,
+      "endMs": 20000,
+      "durationMs": 5500,
+      "startFrame": 435,
+      "endFrame": 600,
+      "lines": [
+        {
+          "key": "SC04-0",
+          "speaker": "royal-guard",
+          "text": "IN 1746, ONE JAR MADE A HUNDRED AND EIGHTY ROYAL GUARDS JUMP AT ONCE.",
+          "emotion": "neutral",
+          "pose": "guard-stand",
+          "startMs": 14550,
+          "endMs": 19900,
+          "durationMs": 5350,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "IN",
+              "startMs": 14550,
+              "endMs": 14730,
+              "viseme": "E"
+            },
+            {
+              "word": "1746,",
+              "startMs": 14730,
+              "endMs": 15252,
+              "viseme": "A"
+            },
+            {
+              "word": "ONE",
+              "startMs": 15252,
+              "endMs": 15522,
+              "viseme": "O"
+            },
+            {
+              "word": "JAR",
+              "startMs": 15522,
+              "endMs": 15792,
+              "viseme": "A"
+            },
+            {
+              "word": "MADE",
+              "startMs": 15792,
+              "endMs": 16152,
+              "viseme": "A"
+            },
+            {
+              "word": "A",
+              "startMs": 16152,
+              "endMs": 16332,
+              "viseme": "A"
+            },
+            {
+              "word": "HUNDRED",
+              "startMs": 16332,
+              "endMs": 16962,
+              "viseme": "U"
+            },
+            {
+              "word": "AND",
+              "startMs": 16962,
+              "endMs": 17232,
+              "viseme": "A"
+            },
+            {
+              "word": "EIGHTY",
+              "startMs": 17232,
+              "endMs": 17772,
+              "viseme": "E"
+            },
+            {
+              "word": "ROYAL",
+              "startMs": 17772,
+              "endMs": 18222,
+              "viseme": "A"
+            },
+            {
+              "word": "GUARDS",
+              "startMs": 18222,
+              "endMs": 18762,
+              "viseme": "A"
+            },
+            {
+              "word": "JUMP",
+              "startMs": 18762,
+              "endMs": 19122,
+              "viseme": "U"
+            },
+            {
+              "word": "AT",
+              "startMs": 19122,
+              "endMs": 19302,
+              "viseme": "A"
+            },
+            {
+              "word": "ONCE.",
+              "startMs": 19302,
+              "endMs": 19900,
+              "viseme": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC05",
+      "index": 4,
+      "title": "Leyden Jar Empties in One Snap",
+      "layout": "diorama-room",
+      "transition": "crossfade",
+      "transitionDurationMs": 300,
+      "lightingOverride": {
+        "ambientIntensity": 0.36,
+        "keyIntensity": 1.5,
+        "dimFactor": 0.85
+      },
+      "cameraRig": {
+        "preset": "shake",
+        "from": [
+          0,
+          1.9,
+          4.8
+        ],
+        "to": [
+          0,
+          1.82,
+          4.45
+        ],
+        "target": [
+          0,
+          1.12,
+          0.35
+        ],
+        "fov": 36,
+        "dof": false,
+        "dofFocusDistance": 4.6
+      },
+      "actors": [
+        {
+          "id": "sc05-inventor",
+          "characterId": "inventor",
+          "type": "sticker-2d",
+          "position": [
+            0.22,
+            0,
+            -0.35
+          ],
+          "scale": 1.05,
+          "facing": "left",
+          "emotion": "calm",
+          "pose": "talk",
+          "opacity": 1,
+          "layer": 1
+        },
+        {
+          "id": "sc05-cat",
+          "characterId": "spark-cat",
+          "type": "sticker-2d",
+          "position": [
+            -0.58,
+            0.86,
+            0.62
+          ],
+          "scale": 0.65,
+          "facing": "right",
+          "emotion": "surprised",
+          "pose": "sit",
+          "opacity": 1,
+          "layer": 2
+        }
+      ],
+      "props": [
+        {
+          "id": "sc05-desk",
+          "model": "workbench",
+          "position": [
+            0,
+            0,
+            0.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.02,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc05-jar",
+          "model": "leyden-jar",
+          "position": [
+            -0.08,
+            0.86,
+            0.64
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.15,
+          "emissiveColor": "#67E8F9",
+          "emissiveIntensity": 3.8,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc05-clock",
+          "model": "wall-clock",
+          "position": [
+            0.85,
+            2.75,
+            -2.42
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.9,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 0
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc05-flash",
+          "type": "shock-flash",
+          "from": [
+            -0.15,
+            1.35,
+            0.65
+          ],
+          "to": [
+            -0.15,
+            1.35,
+            0.65
+          ],
+          "color": "#E0F2FE",
+          "startFrame": 33,
+          "endFrame": 54,
+          "intensity": 4.5
+        },
+        {
+          "id": "sc05-spark",
+          "type": "electric-spark",
+          "from": [
+            -0.1,
+            1.4,
+            0.65
+          ],
+          "to": [
+            -0.6,
+            1.35,
+            0.62
+          ],
+          "color": "#93C5FD",
+          "startFrame": 30,
+          "endFrame": 69,
+          "intensity": 4
+        },
+        {
+          "id": "sc05-smoke",
+          "type": "steam-puff",
+          "from": [
+            -0.58,
+            1.35,
+            0.62
+          ],
+          "to": [
+            -0.58,
+            2,
+            0.62
+          ],
+          "color": "#CBD5E1",
+          "startFrame": 39,
+          "endFrame": 75,
+          "intensity": 1.6
+        }
+      ],
+      "animations": [
+        {
+          "id": "anim-sc05-inv-electro",
+          "targetType": "actor",
+          "targetId": "sc05-inventor",
+          "property": "emotion",
+          "startSec": 1.1,
+          "endSec": 2.5,
+          "from": "calm",
+          "to": "electrocuted",
+          "easing": "step",
+          "loop": false
+        },
+        {
+          "id": "anim-sc05-cat-electro",
+          "targetType": "actor",
+          "targetId": "sc05-cat",
+          "property": "emotion",
+          "startSec": 1.1,
+          "endSec": 2.5,
+          "from": "surprised",
+          "to": "electrocuted",
+          "easing": "step",
+          "loop": false
+        }
+      ],
+      "startMs": 20000,
+      "endMs": 22500,
+      "durationMs": 2500,
+      "startFrame": 600,
+      "endFrame": 675,
+      "lines": [
+        {
+          "key": "SC05-0",
+          "speaker": "inventor",
+          "text": "BUT A JAR EMPTIES IN ONE SNAP.",
+          "emotion": "calm",
+          "pose": "talk",
+          "startMs": 20050,
+          "endMs": 22450,
+          "durationMs": 2400,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "BUT",
+              "startMs": 20050,
+              "endMs": 20321,
+              "viseme": "U"
+            },
+            {
+              "word": "A",
+              "startMs": 20321,
+              "endMs": 20501,
+              "viseme": "A"
+            },
+            {
+              "word": "JAR",
+              "startMs": 20501,
+              "endMs": 20772,
+              "viseme": "A"
+            },
+            {
+              "word": "EMPTIES",
+              "startMs": 20772,
+              "endMs": 21404,
+              "viseme": "E"
+            },
+            {
+              "word": "IN",
+              "startMs": 21404,
+              "endMs": 21584,
+              "viseme": "E"
+            },
+            {
+              "word": "ONE",
+              "startMs": 21584,
+              "endMs": 21855,
+              "viseme": "O"
+            },
+            {
+              "word": "SNAP.",
+              "startMs": 21855,
+              "endMs": 22450,
+              "viseme": "A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC06",
+      "index": 5,
+      "title": "Voltaic Pile — Copper & Zinc Battery",
+      "layout": "diorama-room",
+      "transition": "cut",
+      "transitionDurationMs": 200,
+      "lightingOverride": {
+        "ambientIntensity": 0.4,
+        "keyIntensity": 1.85,
+        "keyColor": "#FFD580",
+        "dimFactor": 0.95
+      },
+      "cameraRig": {
+        "preset": "zoom-to-prop",
+        "from": [
+          0,
+          1.88,
+          4.75
+        ],
+        "to": [
+          -0.38,
+          1.45,
+          3.05
+        ],
+        "target": [
+          -0.15,
+          1.12,
+          0.55
+        ],
+        "targetTo": [
+          -0.42,
+          1.15,
+          0.62
+        ],
+        "fov": 35,
+        "dof": true,
+        "dofFocusDistance": 3.4
+      },
+      "actors": [
+        {
+          "id": "sc06-inventor",
+          "characterId": "inventor",
+          "type": "sticker-2d",
+          "position": [
+            -0.08,
+            0,
+            -0.35
+          ],
+          "scale": 1.06,
+          "facing": "right",
+          "emotion": "determined",
+          "pose": "point",
+          "opacity": 1,
+          "layer": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "sc06-desk",
+          "model": "workbench",
+          "position": [
+            0,
+            0,
+            0.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.02,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc06-pile",
+          "model": "voltaic-pile",
+          "position": [
+            -0.46,
+            0.86,
+            0.62
+          ],
+          "rotation": [
+            0,
+            0.15,
+            0
+          ],
+          "scale": 1.18,
+          "emissiveColor": "#FFA62B",
+          "emissiveIntensity": 2.8,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc06-jar",
+          "model": "leyden-jar",
+          "position": [
+            -1.15,
+            0.86,
+            0.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.85,
+          "emissiveColor": "#38BDF8",
+          "emissiveIntensity": 0.3,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc06-spool",
+          "model": "copper-spool",
+          "position": [
+            0.58,
+            0.86,
+            0.65
+          ],
+          "rotation": [
+            0,
+            -0.2,
+            0
+          ],
+          "scale": 0.72,
+          "emissiveColor": "#FFE066",
+          "emissiveIntensity": 1.8,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc06-wire",
+          "type": "wire-glow",
+          "from": [
+            -0.46,
+            1.52,
+            0.62
+          ],
+          "to": [
+            0.58,
+            1.15,
+            0.65
+          ],
+          "color": "#FFB703",
+          "startFrame": 165,
+          "endFrame": 276,
+          "intensity": 3.4
+        },
+        {
+          "id": "sc06-spark",
+          "type": "electric-spark",
+          "from": [
+            0.46,
+            1.16,
+            0.65
+          ],
+          "to": [
+            0.68,
+            1.24,
+            0.65
+          ],
+          "color": "#FFF3B0",
+          "startFrame": 186,
+          "endFrame": 270,
+          "intensity": 3.6
+        },
+        {
+          "id": "sc06-aura",
+          "type": "glow-aura",
+          "from": [
+            -0.46,
+            1.22,
+            0.62
+          ],
+          "to": [
+            -0.46,
+            1.22,
+            0.62
+          ],
+          "color": "#FFA62B",
+          "startFrame": 180,
+          "endFrame": 282,
+          "intensity": 3.2
+        }
+      ],
+      "animations": [
+        {
+          "id": "anim-sc06-inv-wow",
+          "targetType": "actor",
+          "targetId": "sc06-inventor",
+          "property": "emotion",
+          "startSec": 6,
+          "endSec": 9,
+          "from": "determined",
+          "to": "surprised",
+          "easing": "step",
+          "loop": false
+        },
+        {
+          "id": "anim-sc06-pile-dim",
+          "targetType": "prop",
+          "targetId": "sc06-pile",
+          "property": "emissiveIntensity",
+          "startSec": 8.8,
+          "endSec": 10.4,
+          "from": 3.2,
+          "to": 0.1,
+          "easing": "ease-out",
+          "loop": false
+        }
+      ],
+      "startMs": 22500,
+      "endMs": 33000,
+      "durationMs": 10500,
+      "startFrame": 675,
+      "endFrame": 990,
+      "lines": [
+        {
+          "key": "SC06-0",
+          "speaker": "inventor",
+          "text": "SO YOU STACK COPPER AND ZINC DISCS WITH SALTY PAPER IN BETWEEN.",
+          "emotion": "determined",
+          "pose": "point",
+          "startMs": 22550,
+          "endMs": 26500,
+          "durationMs": 3950,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "SO",
+              "startMs": 22550,
+              "endMs": 22697,
+              "viseme": "O"
+            },
+            {
+              "word": "YOU",
+              "startMs": 22697,
+              "endMs": 22918,
+              "viseme": "O"
+            },
+            {
+              "word": "STACK",
+              "startMs": 22918,
+              "endMs": 23286,
+              "viseme": "A"
+            },
+            {
+              "word": "COPPER",
+              "startMs": 23286,
+              "endMs": 23728,
+              "viseme": "O"
+            },
+            {
+              "word": "AND",
+              "startMs": 23728,
+              "endMs": 23949,
+              "viseme": "A"
+            },
+            {
+              "word": "ZINC",
+              "startMs": 23949,
+              "endMs": 24244,
+              "viseme": "E"
+            },
+            {
+              "word": "DISCS",
+              "startMs": 24244,
+              "endMs": 24612,
+              "viseme": "E"
+            },
+            {
+              "word": "WITH",
+              "startMs": 24612,
+              "endMs": 24907,
+              "viseme": "E"
+            },
+            {
+              "word": "SALTY",
+              "startMs": 24907,
+              "endMs": 25275,
+              "viseme": "A"
+            },
+            {
+              "word": "PAPER",
+              "startMs": 25275,
+              "endMs": 25643,
+              "viseme": "A"
+            },
+            {
+              "word": "IN",
+              "startMs": 25643,
+              "endMs": 25790,
+              "viseme": "E"
+            },
+            {
+              "word": "BETWEEN.",
+              "startMs": 25790,
+              "endMs": 26500,
+              "viseme": "E"
+            }
+          ]
+        },
+        {
+          "key": "SC06-1",
+          "speaker": "inventor",
+          "text": "THIS IS A BATTERY. ITS TRICKLE MAKES A WIRE GLOW.",
+          "emotion": "determined",
+          "pose": "point",
+          "startMs": 26600,
+          "endMs": 30300,
+          "durationMs": 3700,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "THIS",
+              "startMs": 26600,
+              "endMs": 26927,
+              "viseme": "E"
+            },
+            {
+              "word": "IS",
+              "startMs": 26927,
+              "endMs": 27091,
+              "viseme": "E"
+            },
+            {
+              "word": "A",
+              "startMs": 27091,
+              "endMs": 27255,
+              "viseme": "A"
+            },
+            {
+              "word": "BATTERY.",
+              "startMs": 27255,
+              "endMs": 28041,
+              "viseme": "A"
+            },
+            {
+              "word": "ITS",
+              "startMs": 28041,
+              "endMs": 28287,
+              "viseme": "E"
+            },
+            {
+              "word": "TRICKLE",
+              "startMs": 28287,
+              "endMs": 28860,
+              "viseme": "E"
+            },
+            {
+              "word": "MAKES",
+              "startMs": 28860,
+              "endMs": 29269,
+              "viseme": "A"
+            },
+            {
+              "word": "A",
+              "startMs": 29269,
+              "endMs": 29433,
+              "viseme": "A"
+            },
+            {
+              "word": "WIRE",
+              "startMs": 29433,
+              "endMs": 29760,
+              "viseme": "E"
+            },
+            {
+              "word": "GLOW.",
+              "startMs": 29760,
+              "endMs": 30300,
+              "viseme": "O"
+            }
+          ]
+        },
+        {
+          "key": "SC06-2",
+          "speaker": "inventor",
+          "text": "EXCEPT THE ZINC GETS EATEN, AND THE GLOW DIES.",
+          "emotion": "determined",
+          "pose": "point",
+          "startMs": 30400,
+          "endMs": 32950,
+          "durationMs": 2550,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "EXCEPT",
+              "startMs": 30400,
+              "endMs": 30779,
+              "viseme": "E"
+            },
+            {
+              "word": "THE",
+              "startMs": 30779,
+              "endMs": 30968,
+              "viseme": "E"
+            },
+            {
+              "word": "ZINC",
+              "startMs": 30968,
+              "endMs": 31220,
+              "viseme": "E"
+            },
+            {
+              "word": "GETS",
+              "startMs": 31220,
+              "endMs": 31472,
+              "viseme": "E"
+            },
+            {
+              "word": "EATEN,",
+              "startMs": 31472,
+              "endMs": 31901,
+              "viseme": "A"
+            },
+            {
+              "word": "AND",
+              "startMs": 31901,
+              "endMs": 32090,
+              "viseme": "A"
+            },
+            {
+              "word": "THE",
+              "startMs": 32090,
+              "endMs": 32279,
+              "viseme": "E"
+            },
+            {
+              "word": "GLOW",
+              "startMs": 32279,
+              "endMs": 32531,
+              "viseme": "O"
+            },
+            {
+              "word": "DIES.",
+              "startMs": 32531,
+              "endMs": 32950,
+              "viseme": "E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC07",
+      "index": 6,
+      "title": "Hand-Crank Magnet & Coil Generator",
+      "layout": "diorama-room",
+      "transition": "cut",
+      "transitionDurationMs": 200,
+      "lightingOverride": {
+        "ambientIntensity": 0.45,
+        "keyIntensity": 2.15,
+        "keyColor": "#FFD670",
+        "dimFactor": 1.05
+      },
+      "cameraRig": {
+        "preset": "push-in",
+        "from": [
+          0.05,
+          1.92,
+          4.95
+        ],
+        "to": [
+          -0.05,
+          1.84,
+          4.45
+        ],
+        "target": [
+          0,
+          1.15,
+          0.3
+        ],
+        "fov": 36,
+        "dof": false,
+        "dofFocusDistance": 4.7
+      },
+      "actors": [
+        {
+          "id": "sc07-inventor",
+          "characterId": "inventor",
+          "type": "sticker-2d",
+          "position": [
+            0.1,
+            0,
+            -0.35
+          ],
+          "scale": 1.05,
+          "facing": "left",
+          "emotion": "happy",
+          "pose": "crank",
+          "opacity": 1,
+          "layer": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "sc07-desk",
+          "model": "workbench",
+          "position": [
+            0,
+            0,
+            0.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.02,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc07-gen",
+          "model": "magnet-generator",
+          "position": [
+            -0.45,
+            0.86,
+            0.65
+          ],
+          "rotation": [
+            0,
+            0.05,
+            0
+          ],
+          "scale": 1.18,
+          "emissiveColor": "#FFE066",
+          "emissiveIntensity": 2.4,
+          "spinSpeed": 5.5,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc07-bulb",
+          "model": "hanging-bulb",
+          "position": [
+            0.65,
+            2.38,
+            -2.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.15,
+          "emissiveColor": "#FFF3B0",
+          "emissiveIntensity": 4,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 0
+        },
+        {
+          "id": "sc07-clock",
+          "model": "wall-clock",
+          "position": [
+            -0.82,
+            2.75,
+            -2.42
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.95,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 0
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc07-pulse",
+          "type": "cable-pulse",
+          "from": [
+            -0.45,
+            1.18,
+            0.65
+          ],
+          "to": [
+            0.65,
+            2.38,
+            -2.25
+          ],
+          "color": "#FFE066",
+          "startFrame": 78,
+          "endFrame": 222,
+          "intensity": 3.2
+        },
+        {
+          "id": "sc07-aura",
+          "type": "glow-aura",
+          "from": [
+            0.65,
+            2.38,
+            -2.25
+          ],
+          "to": [
+            0.65,
+            2.38,
+            -2.25
+          ],
+          "color": "#FFD166",
+          "startFrame": 84,
+          "endFrame": 222,
+          "intensity": 4.2
+        }
+      ],
+      "animations": [
+        {
+          "id": "anim-sc07-inv-tired",
+          "targetType": "actor",
+          "targetId": "sc07-inventor",
+          "property": "emotion",
+          "startSec": 7.2,
+          "endSec": 9.5,
+          "from": "happy",
+          "to": "tired",
+          "easing": "step",
+          "loop": false
+        },
+        {
+          "id": "anim-sc07-bulb-dim",
+          "targetType": "prop",
+          "targetId": "sc07-bulb",
+          "property": "emissiveIntensity",
+          "startSec": 7.3,
+          "endSec": 9.4,
+          "from": 4,
+          "to": 0.2,
+          "easing": "ease-out",
+          "loop": false
+        }
+      ],
+      "startMs": 33000,
+      "endMs": 42500,
+      "durationMs": 9500,
+      "startFrame": 990,
+      "endFrame": 1275,
+      "lines": [
+        {
+          "key": "SC07-0",
+          "speaker": "inventor",
+          "text": "SO YOU SPIN A MAGNET INSIDE A COIL OF WIRE. LIGHT, FOR AS LONG AS YOU TURN.",
+          "emotion": "happy",
+          "pose": "crank",
+          "startMs": 33050,
+          "endMs": 38200,
+          "durationMs": 5150,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "SO",
+              "startMs": 33050,
+              "endMs": 33208,
+              "viseme": "O"
+            },
+            {
+              "word": "YOU",
+              "startMs": 33208,
+              "endMs": 33446,
+              "viseme": "O"
+            },
+            {
+              "word": "SPIN",
+              "startMs": 33446,
+              "endMs": 33763,
+              "viseme": "E"
+            },
+            {
+              "word": "A",
+              "startMs": 33763,
+              "endMs": 33921,
+              "viseme": "A"
+            },
+            {
+              "word": "MAGNET",
+              "startMs": 33921,
+              "endMs": 34396,
+              "viseme": "A"
+            },
+            {
+              "word": "INSIDE",
+              "startMs": 34396,
+              "endMs": 34871,
+              "viseme": "E"
+            },
+            {
+              "word": "A",
+              "startMs": 34871,
+              "endMs": 35029,
+              "viseme": "A"
+            },
+            {
+              "word": "COIL",
+              "startMs": 35029,
+              "endMs": 35346,
+              "viseme": "O"
+            },
+            {
+              "word": "OF",
+              "startMs": 35346,
+              "endMs": 35504,
+              "viseme": "O"
+            },
+            {
+              "word": "WIRE.",
+              "startMs": 35504,
+              "endMs": 36027,
+              "viseme": "E"
+            },
+            {
+              "word": "LIGHT,",
+              "startMs": 36027,
+              "endMs": 36566,
+              "viseme": "E"
+            },
+            {
+              "word": "FOR",
+              "startMs": 36566,
+              "endMs": 36804,
+              "viseme": "O"
+            },
+            {
+              "word": "AS",
+              "startMs": 36804,
+              "endMs": 36962,
+              "viseme": "A"
+            },
+            {
+              "word": "LONG",
+              "startMs": 36962,
+              "endMs": 37279,
+              "viseme": "O"
+            },
+            {
+              "word": "AS",
+              "startMs": 37279,
+              "endMs": 37437,
+              "viseme": "A"
+            },
+            {
+              "word": "YOU",
+              "startMs": 37437,
+              "endMs": 37675,
+              "viseme": "O"
+            },
+            {
+              "word": "TURN.",
+              "startMs": 37675,
+              "endMs": 38200,
+              "viseme": "U"
+            }
+          ]
+        },
+        {
+          "key": "SC07-1",
+          "speaker": "inventor",
+          "text": "THIS IS A GENERATOR. BUT YOUR ARM GIVES OUT BEFORE THE NIGHT DOES.",
+          "emotion": "happy",
+          "pose": "crank",
+          "startMs": 38300,
+          "endMs": 42450,
+          "durationMs": 4150,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "THIS",
+              "startMs": 38300,
+              "endMs": 38585,
+              "viseme": "E"
+            },
+            {
+              "word": "IS",
+              "startMs": 38585,
+              "endMs": 38728,
+              "viseme": "E"
+            },
+            {
+              "word": "A",
+              "startMs": 38728,
+              "endMs": 38871,
+              "viseme": "A"
+            },
+            {
+              "word": "GENERATOR.",
+              "startMs": 38871,
+              "endMs": 39698,
+              "viseme": "A"
+            },
+            {
+              "word": "BUT",
+              "startMs": 39698,
+              "endMs": 39912,
+              "viseme": "U"
+            },
+            {
+              "word": "YOUR",
+              "startMs": 39912,
+              "endMs": 40197,
+              "viseme": "O"
+            },
+            {
+              "word": "ARM",
+              "startMs": 40197,
+              "endMs": 40411,
+              "viseme": "A"
+            },
+            {
+              "word": "GIVES",
+              "startMs": 40411,
+              "endMs": 40768,
+              "viseme": "E"
+            },
+            {
+              "word": "OUT",
+              "startMs": 40768,
+              "endMs": 40982,
+              "viseme": "O"
+            },
+            {
+              "word": "BEFORE",
+              "startMs": 40982,
+              "endMs": 41410,
+              "viseme": "O"
+            },
+            {
+              "word": "THE",
+              "startMs": 41410,
+              "endMs": 41624,
+              "viseme": "E"
+            },
+            {
+              "word": "NIGHT",
+              "startMs": 41624,
+              "endMs": 41981,
+              "viseme": "E"
+            },
+            {
+              "word": "DOES.",
+              "startMs": 41981,
+              "endMs": 42450,
+              "viseme": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC08",
+      "index": 7,
+      "title": "Steam Engine Drive & Town Cutaway Flyout",
+      "layout": "flyout-world",
+      "transition": "cut",
+      "transitionDurationMs": 250,
+      "lightingOverride": {
+        "ambientIntensity": 0.42,
+        "keyIntensity": 2,
+        "keyColor": "#FFD68A",
+        "dimFactor": 0.95
+      },
+      "cameraRig": {
+        "preset": "flyout",
+        "from": [
+          0.15,
+          1.9,
+          4.75
+        ],
+        "to": [
+          0.4,
+          9.2,
+          10.6
+        ],
+        "target": [
+          0,
+          1.1,
+          0
+        ],
+        "targetTo": [
+          0,
+          0.35,
+          -3.5
+        ],
+        "fov": 42,
+        "dof": false,
+        "dofFocusDistance": 7.5
+      },
+      "actors": [
+        {
+          "id": "sc08-inventor",
+          "characterId": "inventor",
+          "type": "sticker-2d",
+          "position": [
+            0.55,
+            0,
+            -0.35
+          ],
+          "scale": 1,
+          "facing": "left",
+          "emotion": "happy",
+          "pose": "cheer",
+          "opacity": 1,
+          "layer": 1
+        }
+      ],
+      "props": [
+        {
+          "id": "sc08-desk",
+          "model": "workbench",
+          "position": [
+            0,
+            0,
+            0.55
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc08-gen",
+          "model": "magnet-generator",
+          "position": [
+            -0.62,
+            0.86,
+            0.62
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1,
+          "emissiveColor": "#FFE066",
+          "emissiveIntensity": 2.4,
+          "spinSpeed": 6,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc08-steam",
+          "model": "steam-engine",
+          "position": [
+            0.55,
+            0.86,
+            0.62
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.15,
+          "emissiveColor": "#FB923C",
+          "emissiveIntensity": 1.8,
+          "spinSpeed": 7.2,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc08-bulb",
+          "model": "hanging-bulb",
+          "position": [
+            0.4,
+            2.38,
+            -2.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.1,
+          "emissiveColor": "#FFF3B0",
+          "emissiveIntensity": 3.8,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 0
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc08-steam-puff",
+          "type": "steam-puff",
+          "from": [
+            0.72,
+            1.52,
+            0.62
+          ],
+          "to": [
+            0.72,
+            2.5,
+            0.62
+          ],
+          "color": "#F1F5F9",
+          "startFrame": 0,
+          "endFrame": 180,
+          "intensity": 1.8
+        },
+        {
+          "id": "sc08-pulse",
+          "type": "cable-pulse",
+          "from": [
+            -0.55,
+            1.18,
+            0.62
+          ],
+          "to": [
+            3.2,
+            2.9,
+            -4.5
+          ],
+          "color": "#FFD166",
+          "startFrame": 30,
+          "endFrame": 180,
+          "intensity": 3
+        }
+      ],
+      "animations": [],
+      "startMs": 42500,
+      "endMs": 48500,
+      "durationMs": 6000,
+      "startFrame": 1275,
+      "endFrame": 1455,
+      "lines": [
+        {
+          "key": "SC08-0",
+          "speaker": "inventor",
+          "text": "SO A STEAM ENGINE TURNS IT FOR YOU. EXCEPT YOUR WIRES ONLY REACH A MILE. AFTER THAT, DARKNESS.",
+          "emotion": "happy",
+          "pose": "cheer",
+          "startMs": 42550,
+          "endMs": 48450,
+          "durationMs": 5900,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "SO",
+              "startMs": 42550,
+              "endMs": 42689,
+              "viseme": "O"
+            },
+            {
+              "word": "A",
+              "startMs": 42689,
+              "endMs": 42828,
+              "viseme": "A"
+            },
+            {
+              "word": "STEAM",
+              "startMs": 42828,
+              "endMs": 43177,
+              "viseme": "A"
+            },
+            {
+              "word": "ENGINE",
+              "startMs": 43177,
+              "endMs": 43595,
+              "viseme": "E"
+            },
+            {
+              "word": "TURNS",
+              "startMs": 43595,
+              "endMs": 43944,
+              "viseme": "U"
+            },
+            {
+              "word": "IT",
+              "startMs": 43944,
+              "endMs": 44083,
+              "viseme": "E"
+            },
+            {
+              "word": "FOR",
+              "startMs": 44083,
+              "endMs": 44292,
+              "viseme": "O"
+            },
+            {
+              "word": "YOU.",
+              "startMs": 44292,
+              "endMs": 44683,
+              "viseme": "O"
+            },
+            {
+              "word": "EXCEPT",
+              "startMs": 44683,
+              "endMs": 45101,
+              "viseme": "E"
+            },
+            {
+              "word": "YOUR",
+              "startMs": 45101,
+              "endMs": 45380,
+              "viseme": "O"
+            },
+            {
+              "word": "WIRES",
+              "startMs": 45380,
+              "endMs": 45729,
+              "viseme": "E"
+            },
+            {
+              "word": "ONLY",
+              "startMs": 45729,
+              "endMs": 46008,
+              "viseme": "O"
+            },
+            {
+              "word": "REACH",
+              "startMs": 46008,
+              "endMs": 46357,
+              "viseme": "A"
+            },
+            {
+              "word": "A",
+              "startMs": 46357,
+              "endMs": 46496,
+              "viseme": "A"
+            },
+            {
+              "word": "MILE.",
+              "startMs": 46496,
+              "endMs": 46956,
+              "viseme": "E"
+            },
+            {
+              "word": "AFTER",
+              "startMs": 46956,
+              "endMs": 47305,
+              "viseme": "A"
+            },
+            {
+              "word": "THAT,",
+              "startMs": 47305,
+              "endMs": 47709,
+              "viseme": "A"
+            },
+            {
+              "word": "DARKNESS.",
+              "startMs": 47709,
+              "endMs": 48450,
+              "viseme": "A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC09",
+      "index": 8,
+      "title": "Alternating Current Power Lines & Humming Transformer",
+      "layout": "power-street",
+      "transition": "crossfade",
+      "transitionDurationMs": 300,
+      "lightingOverride": {
+        "ambientIntensity": 0.34,
+        "keyIntensity": 1.35,
+        "keyColor": "#DBEAFE",
+        "dimFactor": 0.78
+      },
+      "cameraRig": {
+        "preset": "pan-right",
+        "from": [
+          -1.4,
+          3.05,
+          5.4
+        ],
+        "to": [
+          0.65,
+          2.2,
+          5.2
+        ],
+        "target": [
+          0,
+          2.25,
+          -0.5
+        ],
+        "targetTo": [
+          0.1,
+          1.9,
+          -0.3
+        ],
+        "fov": 38,
+        "dof": false,
+        "dofFocusDistance": 5.2
+      },
+      "actors": [
+        {
+          "id": "sc09-cat",
+          "characterId": "spark-cat",
+          "type": "sticker-2d",
+          "position": [
+            -0.85,
+            0.92,
+            1.15
+          ],
+          "scale": 0.56,
+          "facing": "right",
+          "emotion": "surprised",
+          "pose": "sit",
+          "opacity": 1,
+          "layer": 2
+        }
+      ],
+      "props": [
+        {
+          "id": "sc09-pole",
+          "model": "power-pole",
+          "position": [
+            0.15,
+            0,
+            0.1
+          ],
+          "rotation": [
+            0,
+            0.15,
+            0
+          ],
+          "scale": 1.15,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc09-transformer",
+          "model": "transformer-box",
+          "position": [
+            -0.28,
+            2.05,
+            0.32
+          ],
+          "rotation": [
+            0,
+            0.2,
+            0
+          ],
+          "scale": 1.15,
+          "emissiveColor": "#FACC15",
+          "emissiveIntensity": 0.9,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc09-fence",
+          "model": "picket-fence",
+          "position": [
+            -0.9,
+            0,
+            1.25
+          ],
+          "rotation": [
+            0,
+            0.15,
+            0
+          ],
+          "scale": 1,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc09-ac-wave",
+          "type": "ac-wave",
+          "from": [
+            -2.4,
+            3.15,
+            0.15
+          ],
+          "to": [
+            2.4,
+            3.15,
+            0.15
+          ],
+          "color": "#FFD166",
+          "startFrame": 6,
+          "endFrame": 330,
+          "intensity": 3.6
+        },
+        {
+          "id": "sc09-hum-rings",
+          "type": "hum-rings",
+          "from": [
+            -0.28,
+            2.35,
+            0.35
+          ],
+          "to": [
+            -0.28,
+            2.35,
+            0.35
+          ],
+          "color": "#93C5FD",
+          "startFrame": 150,
+          "endFrame": 330,
+          "intensity": 2.8
+        }
+      ],
+      "animations": [],
+      "startMs": 48500,
+      "endMs": 59500,
+      "durationMs": 11000,
+      "startFrame": 1455,
+      "endFrame": 1785,
+      "lines": [
+        {
+          "key": "SC09-0",
+          "speaker": "spark-cat",
+          "text": "SO YOU MAKE THE CURRENT SWING BACK AND FORTH. A BOX ON THE POLE SENDS IT FOR MILES.",
+          "emotion": "surprised",
+          "pose": "sit",
+          "startMs": 48600,
+          "endMs": 53800,
+          "durationMs": 5200,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "SO",
+              "startMs": 48600,
+              "endMs": 48748,
+              "viseme": "O"
+            },
+            {
+              "word": "YOU",
+              "startMs": 48748,
+              "endMs": 48970,
+              "viseme": "O"
+            },
+            {
+              "word": "MAKE",
+              "startMs": 48970,
+              "endMs": 49266,
+              "viseme": "A"
+            },
+            {
+              "word": "THE",
+              "startMs": 49266,
+              "endMs": 49488,
+              "viseme": "E"
+            },
+            {
+              "word": "CURRENT",
+              "startMs": 49488,
+              "endMs": 50007,
+              "viseme": "U"
+            },
+            {
+              "word": "SWING",
+              "startMs": 50007,
+              "endMs": 50377,
+              "viseme": "E"
+            },
+            {
+              "word": "BACK",
+              "startMs": 50377,
+              "endMs": 50673,
+              "viseme": "A"
+            },
+            {
+              "word": "AND",
+              "startMs": 50673,
+              "endMs": 50895,
+              "viseme": "A"
+            },
+            {
+              "word": "FORTH.",
+              "startMs": 50895,
+              "endMs": 51458,
+              "viseme": "O"
+            },
+            {
+              "word": "A",
+              "startMs": 51458,
+              "endMs": 51606,
+              "viseme": "A"
+            },
+            {
+              "word": "BOX",
+              "startMs": 51606,
+              "endMs": 51828,
+              "viseme": "O"
+            },
+            {
+              "word": "ON",
+              "startMs": 51828,
+              "endMs": 51976,
+              "viseme": "O"
+            },
+            {
+              "word": "THE",
+              "startMs": 51976,
+              "endMs": 52198,
+              "viseme": "E"
+            },
+            {
+              "word": "POLE",
+              "startMs": 52198,
+              "endMs": 52494,
+              "viseme": "O"
+            },
+            {
+              "word": "SENDS",
+              "startMs": 52494,
+              "endMs": 52864,
+              "viseme": "E"
+            },
+            {
+              "word": "IT",
+              "startMs": 52864,
+              "endMs": 53012,
+              "viseme": "E"
+            },
+            {
+              "word": "FOR",
+              "startMs": 53012,
+              "endMs": 53234,
+              "viseme": "O"
+            },
+            {
+              "word": "MILES.",
+              "startMs": 53234,
+              "endMs": 53800,
+              "viseme": "E"
+            }
+          ]
+        },
+        {
+          "key": "SC09-1",
+          "speaker": "spark-cat",
+          "text": "THAT HUM FROM THE POLE BOX ISN'T A FAULT. IT'S THE CURRENT TURNING, A HUNDRED TIMES A SECOND.",
+          "emotion": "surprised",
+          "pose": "sit",
+          "startMs": 53900,
+          "endMs": 59400,
+          "durationMs": 5500,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "THAT",
+              "startMs": 53900,
+              "endMs": 54172,
+              "viseme": "A"
+            },
+            {
+              "word": "HUM",
+              "startMs": 54172,
+              "endMs": 54376,
+              "viseme": "U"
+            },
+            {
+              "word": "FROM",
+              "startMs": 54376,
+              "endMs": 54648,
+              "viseme": "O"
+            },
+            {
+              "word": "THE",
+              "startMs": 54648,
+              "endMs": 54852,
+              "viseme": "E"
+            },
+            {
+              "word": "POLE",
+              "startMs": 54852,
+              "endMs": 55124,
+              "viseme": "O"
+            },
+            {
+              "word": "BOX",
+              "startMs": 55124,
+              "endMs": 55328,
+              "viseme": "O"
+            },
+            {
+              "word": "ISN'T",
+              "startMs": 55328,
+              "endMs": 55600,
+              "viseme": "E"
+            },
+            {
+              "word": "A",
+              "startMs": 55600,
+              "endMs": 55736,
+              "viseme": "A"
+            },
+            {
+              "word": "FAULT.",
+              "startMs": 55736,
+              "endMs": 56252,
+              "viseme": "A"
+            },
+            {
+              "word": "IT'S",
+              "startMs": 56252,
+              "endMs": 56456,
+              "viseme": "E"
+            },
+            {
+              "word": "THE",
+              "startMs": 56456,
+              "endMs": 56660,
+              "viseme": "E"
+            },
+            {
+              "word": "CURRENT",
+              "startMs": 56660,
+              "endMs": 57135,
+              "viseme": "U"
+            },
+            {
+              "word": "TURNING,",
+              "startMs": 57135,
+              "endMs": 57733,
+              "viseme": "U"
+            },
+            {
+              "word": "A",
+              "startMs": 57733,
+              "endMs": 57869,
+              "viseme": "A"
+            },
+            {
+              "word": "HUNDRED",
+              "startMs": 57869,
+              "endMs": 58344,
+              "viseme": "U"
+            },
+            {
+              "word": "TIMES",
+              "startMs": 58344,
+              "endMs": 58684,
+              "viseme": "E"
+            },
+            {
+              "word": "A",
+              "startMs": 58684,
+              "endMs": 58820,
+              "viseme": "A"
+            },
+            {
+              "word": "SECOND.",
+              "startMs": 58820,
+              "endMs": 59400,
+              "viseme": "O"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC10",
+      "index": 9,
+      "title": "Everyday Electric Homes — Lamp, Fridge & Royal Bedroom",
+      "layout": "royal-bedroom",
+      "transition": "cut",
+      "transitionDurationMs": 200,
+      "lightingOverride": {
+        "ambientIntensity": 0.5,
+        "keyIntensity": 2.1,
+        "keyColor": "#FFE082",
+        "dimFactor": 1.05
+      },
+      "cameraRig": {
+        "preset": "push-in",
+        "from": [
+          0,
+          2.15,
+          5.4
+        ],
+        "to": [
+          0,
+          2,
+          4.7
+        ],
+        "target": [
+          0,
+          1.1,
+          0
+        ],
+        "fov": 38,
+        "dof": false,
+        "dofFocusDistance": 5
+      },
+      "actors": [
+        {
+          "id": "sc10-president",
+          "characterId": "president",
+          "type": "sticker-2d",
+          "position": [
+            -0.52,
+            0.62,
+            0.05
+          ],
+          "scale": 0.86,
+          "facing": "right",
+          "emotion": "surprised",
+          "pose": "bed-rest",
+          "opacity": 1,
+          "layer": 2
+        },
+        {
+          "id": "sc10-lady",
+          "characterId": "first-lady",
+          "type": "sticker-2d",
+          "position": [
+            0.48,
+            0.62,
+            0.05
+          ],
+          "scale": 0.86,
+          "facing": "left",
+          "emotion": "sweat",
+          "pose": "bed-rest",
+          "opacity": 1,
+          "layer": 2
+        }
+      ],
+      "props": [
+        {
+          "id": "sc10-bed",
+          "model": "royal-bed",
+          "position": [
+            0,
+            0,
+            0.15
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.08,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc10-lamp",
+          "model": "table-lamp",
+          "position": [
+            1.55,
+            0.52,
+            -0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.1,
+          "emissiveColor": "#FFD166",
+          "emissiveIntensity": 3.4,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc10-fridge",
+          "model": "fridge",
+          "position": [
+            -1.85,
+            0,
+            -0.8
+          ],
+          "rotation": [
+            0,
+            0.35,
+            0
+          ],
+          "scale": 0.9,
+          "emissiveColor": "#E0F2FE",
+          "emissiveIntensity": 1.8,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc10-glow",
+          "type": "glow-aura",
+          "from": [
+            0,
+            2.55,
+            0
+          ],
+          "to": [
+            0,
+            2.55,
+            0
+          ],
+          "color": "#FFD166",
+          "startFrame": 12,
+          "endFrame": 120,
+          "intensity": 3
+        }
+      ],
+      "animations": [],
+      "startMs": 59500,
+      "endMs": 63500,
+      "durationMs": 4000,
+      "startFrame": 1785,
+      "endFrame": 1905,
+      "lines": [
+        {
+          "key": "SC10-0",
+          "speaker": "president",
+          "text": "NOW IT RUNS A LAMP, A FRIDGE, AND A PRESIDENT SCARED OF LIGHT SWITCHES.",
+          "emotion": "surprised",
+          "pose": "bed-rest",
+          "startMs": 59600,
+          "endMs": 63450,
+          "durationMs": 3850,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "NOW",
+              "startMs": 59600,
+              "endMs": 59780,
+              "viseme": "O"
+            },
+            {
+              "word": "IT",
+              "startMs": 59780,
+              "endMs": 59900,
+              "viseme": "E"
+            },
+            {
+              "word": "RUNS",
+              "startMs": 59900,
+              "endMs": 60140,
+              "viseme": "U"
+            },
+            {
+              "word": "A",
+              "startMs": 60140,
+              "endMs": 60260,
+              "viseme": "A"
+            },
+            {
+              "word": "LAMP,",
+              "startMs": 60260,
+              "endMs": 60608,
+              "viseme": "A"
+            },
+            {
+              "word": "A",
+              "startMs": 60608,
+              "endMs": 60728,
+              "viseme": "A"
+            },
+            {
+              "word": "FRIDGE,",
+              "startMs": 60728,
+              "endMs": 61196,
+              "viseme": "E"
+            },
+            {
+              "word": "AND",
+              "startMs": 61196,
+              "endMs": 61376,
+              "viseme": "A"
+            },
+            {
+              "word": "A",
+              "startMs": 61376,
+              "endMs": 61496,
+              "viseme": "A"
+            },
+            {
+              "word": "PRESIDENT",
+              "startMs": 61496,
+              "endMs": 62036,
+              "viseme": "E"
+            },
+            {
+              "word": "SCARED",
+              "startMs": 62036,
+              "endMs": 62396,
+              "viseme": "A"
+            },
+            {
+              "word": "OF",
+              "startMs": 62396,
+              "endMs": 62516,
+              "viseme": "O"
+            },
+            {
+              "word": "LIGHT",
+              "startMs": 62516,
+              "endMs": 62816,
+              "viseme": "E"
+            },
+            {
+              "word": "SWITCHES.",
+              "startMs": 62816,
+              "endMs": 63450,
+              "viseme": "E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SC11",
+      "index": 10,
+      "title": "Elektron — Greek for Amber (Illuminated Finale)",
+      "layout": "dresser-closeup",
+      "transition": "crossfade",
+      "transitionDurationMs": 400,
+      "lightingOverride": {
+        "ambientIntensity": 0.48,
+        "keyIntensity": 2.2,
+        "keyColor": "#FFD180",
+        "dimFactor": 1.05
+      },
+      "cameraRig": {
+        "preset": "push-in",
+        "from": [
+          0.15,
+          2.1,
+          4.9
+        ],
+        "to": [
+          0,
+          1.85,
+          3.85
+        ],
+        "target": [
+          0,
+          1.28,
+          0.2
+        ],
+        "fov": 36,
+        "dof": true,
+        "dofFocusDistance": 4
+      },
+      "actors": [
+        {
+          "id": "sc11-cat",
+          "characterId": "spark-cat",
+          "type": "sticker-2d",
+          "position": [
+            0.08,
+            1.06,
+            0.42
+          ],
+          "scale": 0.56,
+          "facing": "right",
+          "emotion": "calm",
+          "pose": "sit",
+          "opacity": 1,
+          "layer": 2
+        }
+      ],
+      "props": [
+        {
+          "id": "sc11-dresser",
+          "model": "dresser",
+          "position": [
+            0,
+            0,
+            0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1.25,
+          "emissiveIntensity": 0,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 1
+        },
+        {
+          "id": "sc11-gen",
+          "model": "magnet-generator",
+          "position": [
+            -0.95,
+            1.06,
+            0.4
+          ],
+          "rotation": [
+            0,
+            0.2,
+            0
+          ],
+          "scale": 0.65,
+          "emissiveColor": "#FFE066",
+          "emissiveIntensity": 0.6,
+          "spinSpeed": 1.2,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc11-jar",
+          "model": "leyden-jar",
+          "position": [
+            -0.35,
+            1.06,
+            0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.72,
+          "emissiveColor": "#38BDF8",
+          "emissiveIntensity": 2.8,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc11-amber",
+          "model": "amber-stone",
+          "position": [
+            0.35,
+            1.12,
+            0.52
+          ],
+          "rotation": [
+            0,
+            0.3,
+            0
+          ],
+          "scale": 0.85,
+          "emissiveColor": "#FFA62B",
+          "emissiveIntensity": 3,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        },
+        {
+          "id": "sc11-lamp",
+          "model": "table-lamp",
+          "position": [
+            0.98,
+            1.06,
+            0.28
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.95,
+          "emissiveColor": "#FFD166",
+          "emissiveIntensity": 3.6,
+          "spinSpeed": 0,
+          "visible": true,
+          "layer": 2
+        }
+      ],
+      "vfx": [
+        {
+          "id": "sc11-spark",
+          "type": "electric-spark",
+          "from": [
+            0.32,
+            1.28,
+            0.52
+          ],
+          "to": [
+            0.1,
+            1.48,
+            0.42
+          ],
+          "color": "#FFE066",
+          "startFrame": 96,
+          "endFrame": 165,
+          "intensity": 3.8
+        },
+        {
+          "id": "sc11-aura",
+          "type": "glow-aura",
+          "from": [
+            0.35,
+            1.24,
+            0.52
+          ],
+          "to": [
+            0.35,
+            1.24,
+            0.52
+          ],
+          "color": "#FFA62B",
+          "startFrame": 75,
+          "endFrame": 180,
+          "intensity": 3
+        }
+      ],
+      "animations": [
+        {
+          "id": "anim-sc11-cat-spark",
+          "targetType": "actor",
+          "targetId": "sc11-cat",
+          "property": "emotion",
+          "startSec": 3.2,
+          "endSec": 5.6,
+          "from": "calm",
+          "to": "electrocuted",
+          "easing": "step",
+          "loop": false
+        }
+      ],
+      "startMs": 63500,
+      "endMs": 69530,
+      "durationMs": 6030,
+      "startFrame": 1905,
+      "endFrame": 2086,
+      "lines": [
+        {
+          "key": "SC11-0",
+          "speaker": "spark-cat",
+          "text": "CONGRATULATIONS, YOU HAVE INVENTED ELECTRICITY. ELEKTRON. GREEK FOR AMBER.",
+          "emotion": "calm",
+          "pose": "sit",
+          "startMs": 63600,
+          "endMs": 69430,
+          "durationMs": 5830,
+          "envelope": [],
+          "envelopeWindowMs": 40,
+          "words": [
+            {
+              "word": "CONGRATULATIONS,",
+              "startMs": 63600,
+              "endMs": 64968,
+              "viseme": "A"
+            },
+            {
+              "word": "YOU",
+              "startMs": 64968,
+              "endMs": 65212,
+              "viseme": "O"
+            },
+            {
+              "word": "HAVE",
+              "startMs": 65212,
+              "endMs": 65538,
+              "viseme": "A"
+            },
+            {
+              "word": "INVENTED",
+              "startMs": 65538,
+              "endMs": 66189,
+              "viseme": "E"
+            },
+            {
+              "word": "ELECTRICITY.",
+              "startMs": 66189,
+              "endMs": 67296,
+              "viseme": "E"
+            },
+            {
+              "word": "ELEKTRON.",
+              "startMs": 67296,
+              "endMs": 68159,
+              "viseme": "O"
+            },
+            {
+              "word": "GREEK",
+              "startMs": 68159,
+              "endMs": 68566,
+              "viseme": "E"
+            },
+            {
+              "word": "FOR",
+              "startMs": 68566,
+              "endMs": 68810,
+              "viseme": "O"
+            },
+            {
+              "word": "AMBER.",
+              "startMs": 68810,
+              "endMs": 69430,
+              "viseme": "A"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 import React, { useImperativeHandle, useRef } from 'react';
 import {
+  getThemePack,
+  groupWordsIntoPhrases,
   type Character,
   type Script,
   type Timeline,
@@ -22,6 +24,7 @@ export interface Studio25DCompositionHandle {
     stills: ContactSheetShotStill[];
     sheetDataUrl: string | null;
   }>;
+  captureCompositeFrameAt: (frame: number, width?: number, height?: number) => Promise<string | null>;
   getCanvas: () => HTMLCanvasElement | null;
 }
 
@@ -48,6 +51,22 @@ export const Studio25DComposition = React.forwardRef<Studio25DCompositionHandle,
       timeline.shots.find((s) => clampedFrame >= s.startFrame && clampedFrame < s.endFrame) ??
       timeline.shots[timeline.shots.length - 1];
     const activeLine = activeShot?.lines.find((l) => currentMs >= l.startMs && currentMs < l.endMs) ?? null;
+    const activeSubtitleStyle = timeline.subtitleStyle ?? script.subtitleStyle;
+
+    // Deterministic transition progress (0..1 during transition intro of each shot)
+    const transitionFrames = Math.max(
+      1,
+      Math.round(((activeShot?.transitionDurationMs ?? 250) * timeline.fps) / 1000),
+    );
+    const localFrame = activeShot ? Math.max(0, clampedFrame - activeShot.startFrame) : 0;
+    const isTransitioning = Boolean(
+      activeShot &&
+        activeShot.startFrame > 0 &&
+        activeShot.transition &&
+        activeShot.transition !== 'cut' &&
+        localFrame < transitionFrames,
+    );
+    const transitionProgress = isTransitioning ? Math.min(1, localFrame / transitionFrames) : 1;
 
     useImperativeHandle(ref, () => ({
       async captureContactSheet() {
@@ -63,12 +82,10 @@ export const Studio25DComposition = React.forwardRef<Studio25DCompositionHandle,
             stills.push({ ...kf, dataUrl });
           }
         }
-        // Khôi phục frame hiện tại sau khi chụp xong
         stage.captureFrameDataUrl(clampedFrame);
 
         if (stills.length === 0) return { stills, sheetDataUrl: null };
 
-        // Ghép các ảnh đại diện thành 1 tấm Contact Sheet PNG có nhãn từng cảnh
         const cols = Math.min(3, stills.length);
         const rows = Math.ceil(stills.length / cols);
         const cellW = timeline.aspectRatio === '9:16' ? 360 : timeline.aspectRatio === '1:1' ? 420 : 560;
@@ -127,12 +144,105 @@ export const Studio25DComposition = React.forwardRef<Studio25DCompositionHandle,
 
         return { stills, sheetDataUrl: sheetCanvas.toDataURL('image/png') };
       },
+
+      async captureCompositeFrameAt(targetFrame: number, outWidth?: number, outHeight?: number) {
+        const stage = stageRef.current;
+        if (!stage) return null;
+        const rawDataUrl = stage.captureFrameDataUrl(targetFrame);
+        if (!rawDataUrl) return null;
+
+        const w = outWidth ?? (timeline.aspectRatio === '9:16' ? 540 : timeline.aspectRatio === '1:1' ? 720 : 960);
+        const h = outHeight ?? (timeline.aspectRatio === '9:16' ? 960 : timeline.aspectRatio === '1:1' ? 720 : 540);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d')!;
+
+        const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const i = new Image();
+          i.onload = () => resolve(i);
+          i.onerror = reject;
+          i.src = rawDataUrl;
+        });
+        ctx.drawImage(img, 0, 0, w, h);
+
+        // Burn captions deterministically onto composite frame
+        const fMs = Math.round((targetFrame * 1000) / Math.max(1, timeline.fps));
+        const fShot =
+          timeline.shots.find((s) => targetFrame >= s.startFrame && targetFrame < s.endFrame) ??
+          timeline.shots[timeline.shots.length - 1];
+        const fLine = fShot?.lines.find((l) => fMs >= l.startMs && fMs < l.endMs) ?? null;
+
+        if (script.captionsEnabled && fLine && fLine.words.length > 0) {
+          const theme = getThemePack(themeOverride || script.theme);
+          const isPort = timeline.aspectRatio === '9:16';
+          const maxWords = activeSubtitleStyle?.maxWordsPerLine ?? (isPort ? 3 : 5);
+          const phrases = groupWordsIntoPhrases(fLine.words, maxWords);
+          const phrase =
+            phrases.find((p) => fMs >= p.startMs && fMs <= p.endMs) ??
+            phrases.find((p) => fMs < p.endMs) ??
+            phrases[phrases.length - 1];
+          if (phrase) {
+            const text = phrase.words
+              .map((wd) => (activeSubtitleStyle?.uppercase ? wd.word.toUpperCase() : wd.word))
+              .join(' ');
+            const fontSize = Math.round(w * (isPort ? 0.072 : 0.048));
+            ctx.font = `800 ${fontSize}px "Be Vietnam Pro", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineJoin = 'round';
+            const y = isPort ? h * 0.78 : h * 0.87;
+            ctx.lineWidth = Math.max(6, fontSize * 0.22);
+            ctx.strokeStyle = activeSubtitleStyle?.outlineColor ?? theme.colors.captionStroke;
+            ctx.strokeText(text, w / 2, y, w * 0.9);
+            ctx.fillStyle = activeSubtitleStyle?.color ?? '#FFFFFF';
+            ctx.fillText(text, w / 2, y, w * 0.9);
+          }
+        }
+
+        return canvas.toDataURL('image/jpeg', 0.88);
+      },
+
       getCanvas() {
         return stageRef.current?.getCanvas() ?? null;
       },
     }));
 
     const isPortrait = timeline.aspectRatio === '9:16';
+
+    let transitionOverlay: React.ReactNode = null;
+    if (isTransitioning && activeShot) {
+      const fadeAlpha = Math.max(0, 1 - transitionProgress);
+      if (activeShot.transition === 'fade' || activeShot.transition === 'crossfade') {
+        transitionOverlay = (
+          <div
+            className="pointer-events-none absolute inset-0 z-25 bg-black"
+            style={{ opacity: fadeAlpha * (activeShot.transition === 'fade' ? 0.92 : 0.55) }}
+          />
+        );
+      } else if (activeShot.transition === 'wipe-left' || activeShot.transition === 'slide-left') {
+        transitionOverlay = (
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 z-25 bg-[#090B10]"
+            style={{ width: `${(1 - transitionProgress) * 100}%` }}
+          />
+        );
+      } else if (activeShot.transition === 'wipe-right' || activeShot.transition === 'slide-right') {
+        transitionOverlay = (
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 z-25 bg-[#090B10]"
+            style={{ width: `${(1 - transitionProgress) * 100}%` }}
+          />
+        );
+      } else if (activeShot.transition === 'whip-pan') {
+        transitionOverlay = (
+          <div
+            className="pointer-events-none absolute inset-0 z-25 bg-amber-100/20"
+            style={{ opacity: fadeAlpha }}
+          />
+        );
+      }
+    }
 
     return (
       <div className="relative w-full h-full overflow-hidden bg-[#090B10]">
@@ -146,6 +256,8 @@ export const Studio25DComposition = React.forwardRef<Studio25DCompositionHandle,
           onWebglStatusChange={onWebglStatusChange}
         />
 
+        {transitionOverlay}
+
         <WordCaptions
           activeLine={activeLine}
           currentMs={currentMs}
@@ -153,6 +265,7 @@ export const Studio25DComposition = React.forwardRef<Studio25DCompositionHandle,
           aspectRatio={timeline.aspectRatio}
           themeId={themeOverride || script.theme}
           enabled={script.captionsEnabled}
+          subtitleStyle={activeSubtitleStyle}
         />
 
         {showSafeZone && (
