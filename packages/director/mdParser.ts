@@ -1,4 +1,5 @@
 import { parse as parseYaml } from 'yaml';
+import { generateProceduralCharacter } from './characterGenerator.js';
 import {
   AspectRatioSchema,
   CameraMoveSchema,
@@ -421,29 +422,21 @@ export function compileMarkdownScript(markdown: string): CompiledMarkdownResult 
   }
 
   const charMap = new Map<string, Character>();
-  const ensureCharacter = (displayName: string): Character => {
+  const usedShirtColors = new Set<string>();
+  const ensureCharacter = (displayName: string, roleHint?: string): Character => {
     const id = toKebabId(displayName);
     const existing = charMap.get(id);
     if (existing) return existing;
 
-    const idx = charMap.size;
-    const charObj: Character = {
+    const charObj = generateProceduralCharacter({
       id,
       name: displayName.trim(),
       gender: guessGender(displayName),
       style: defaultCharStyle,
       voice: voiceOverrides[id] ?? voiceOverrides[displayName.trim()] ?? 'auto',
-      appearance: {
-        headColor: '#F6C99E',
-        shirtColor: SHIRT_PALETTE[idx % SHIRT_PALETTE.length]!,
-        pantsColor: '#1E293B',
-        outlineColor: '#111827',
-        hat: HAT_CYCLE[idx % HAT_CYCLE.length]!,
-        hatColor: '#DC2626',
-        glasses: false,
-        stickerOutline: true,
-      },
-    };
+      roleHint,
+      usedShirtColors,
+    });
     charMap.set(id, charObj);
     return charObj;
   };

@@ -52,7 +52,7 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
       ? { top: isPortrait ? '12%' : '8%' }
       : pos === 'center'
         ? { top: '50%', transform: 'translateY(-50%)' }
-        : { bottom: isPortrait ? '19%' : aspectRatio === '1:1' ? '10%' : '8%' };
+        : { bottom: isPortrait ? '26%' : aspectRatio === '1:1' ? '10%' : '8%' };
 
   const baseColor = subtitleStyle?.color ?? '#FFFFFF';
   const highlightColor = subtitleStyle?.highlightColor ?? theme.colors.captionHighlight;

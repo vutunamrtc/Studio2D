@@ -183,20 +183,45 @@ export const Studio25DComposition = React.forwardRef<Studio25DCompositionHandle,
             phrases.find((p) => fMs < p.endMs) ??
             phrases[phrases.length - 1];
           if (phrase) {
-            const text = phrase.words
-              .map((wd) => (activeSubtitleStyle?.uppercase ? wd.word.toUpperCase() : wd.word))
-              .join(' ');
-            const fontSize = Math.round(w * (isPort ? 0.056 : 0.044));
-            ctx.font = `800 ${fontSize}px "Be Vietnam Pro", sans-serif`;
-            ctx.textAlign = 'center';
+            const fontSize = Math.round(w * (isPort ? 0.058 : 0.044));
+            ctx.font = `900 ${fontSize}px "Be Vietnam Pro", sans-serif`;
+            ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
             ctx.lineJoin = 'round';
-            const y = isPort ? h * 0.72 : h * 0.87;
-            ctx.lineWidth = Math.max(6, fontSize * 0.22);
-            ctx.strokeStyle = activeSubtitleStyle?.outlineColor ?? theme.colors.captionStroke;
-            ctx.strokeText(text, w / 2, y, w * 0.9);
-            ctx.fillStyle = activeSubtitleStyle?.color ?? '#FFFFFF';
-            ctx.fillText(text, w / 2, y, w * 0.9);
+            const y = isPort ? h * 0.74 : h * 0.87;
+            const gap = Math.round(fontSize * 0.28);
+            const wordItems = phrase.words.map((wd) => {
+              const label = activeSubtitleStyle?.uppercase ? wd.word.toUpperCase() : wd.word;
+              const isActive = fMs >= wd.startMs && fMs < wd.endMs;
+              const isSpoken = fMs >= wd.endMs;
+              const width = ctx.measureText(label).width;
+              return { label, isActive, isSpoken, width };
+            });
+            const rawTotalW =
+              wordItems.reduce((sum, item) => sum + item.width, 0) + Math.max(0, wordItems.length - 1) * gap;
+            const maxAllowedW = w * 0.88;
+            const fitScale = rawTotalW > maxAllowedW ? maxAllowedW / rawTotalW : 1;
+            let cursorX = w / 2 - (rawTotalW * fitScale) / 2;
+
+            const baseColor = activeSubtitleStyle?.color ?? '#FFFFFF';
+            const highlightColor = activeSubtitleStyle?.highlightColor ?? theme.colors.captionHighlight;
+            const strokeColor = activeSubtitleStyle?.outlineColor ?? theme.colors.captionStroke;
+
+            for (const item of wordItems) {
+              const itemW = item.width * fitScale;
+              const popScale = fitScale * (item.isActive ? 1.12 : 1.0);
+              ctx.save();
+              ctx.translate(cursorX + itemW / 2, y);
+              ctx.scale(popScale, popScale);
+              ctx.textAlign = 'center';
+              ctx.lineWidth = Math.max(6, fontSize * 0.22);
+              ctx.strokeStyle = strokeColor;
+              ctx.strokeText(item.label, 0, 0);
+              ctx.fillStyle = item.isActive ? highlightColor : item.isSpoken ? baseColor : '#E2E8F0';
+              ctx.fillText(item.label, 0, 0);
+              ctx.restore();
+              cursorX += itemW + gap * fitScale;
+            }
           }
         }
 

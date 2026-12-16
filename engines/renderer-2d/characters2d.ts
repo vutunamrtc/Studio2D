@@ -60,6 +60,11 @@ function buildCharacterSvg(charObj, state) {
   const outline = app.outlineColor || '#111827';
   const hat = app.hat || 'none';
   const hatColor = app.hatColor || '#DC2626';
+  const hairColor = app.hairColor || '#451A03';
+  const topStyle = app.topStyle || 'tshirt';
+  const accessory = app.accessory || 'none';
+  const scarfColor = app.scarfColor || '#DC2626';
+  const apronColor = app.apronColor || '#FEF3C7';
   const useSticker = app.stickerOutline !== false;
 
   const mouthOpen = state.mouthOpen || 0;
@@ -79,9 +84,28 @@ function buildCharacterSvg(charObj, state) {
     ? \`<polygon points="0,-212 -86,-138 86,-138" fill="#FDE68A" stroke="\${outline}" stroke-width="7" stroke-linejoin="round"/>\`
     : \`<g>
         <!-- Tóc mái + chỏm ăng-ten đặc trưng -->
-        <path d="M -40 -174 Q -24 -192 -8 -178 Q 8 -192 24 -178 Q 38 -186 44 -170 Q 0 -184 -40 -174 Z" fill="#451A03" stroke="\${outline}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M -40 -174 Q -24 -192 -8 -178 Q 8 -192 24 -178 Q 38 -186 44 -170 Q 0 -184 -40 -174 Z" fill="\${hairColor}" stroke="\${outline}" stroke-width="5" stroke-linejoin="round"/>
         <line x1="2" y1="-190" x2="\${(14 + hairTipTilt).toFixed(1)}" y2="-212" stroke="\${outline}" stroke-width="5.5" stroke-linecap="round"/>
        </g>\`;
+
+  const torsoFill = topStyle === 'lab-coat' ? '#F8FAFC' : shirtColor;
+  const outfitDetailSvg = topStyle === 'apron'
+    ? \`<rect x="-20" y="-82" width="40" height="76" rx="6" fill="\${apronColor}" stroke="\${outline}" stroke-width="5"/>\`
+    : topStyle === 'dress-shirt' || topStyle === 'vest'
+    ? \`<polygon points="-18,-96 18,-96 0,-64" fill="#FFFFFF" stroke="\${outline}" stroke-width="4.5"/>\`
+    : '';
+  const neckAccessorySvg = accessory === 'tie'
+    ? \`<polygon points="-6,-86 6,-86 8,-44 0,-32 -8,-44" fill="\${scarfColor}" stroke="\${outline}" stroke-width="4"/>\`
+    : accessory === 'scarf'
+    ? \`<polygon points="-24,-96 24,-96 0,-66" fill="\${scarfColor}" stroke="\${outline}" stroke-width="5" stroke-linejoin="round"/>\`
+    : '';
+  const glassesSvg = (app.glasses || accessory === 'glasses')
+    ? \`<g fill="rgba(224,242,254,0.35)" stroke="\${outline}" stroke-width="4">
+        <circle cx="-18" cy="-125" r="15"/>
+        <circle cx="18" cy="-125" r="15"/>
+        <line x1="-3" y1="-125" x2="3" y2="-125"/>
+       </g>\`
+    : '';
 
   const sweatSvg = state.emotion === 'sweat'
     ? \`<path d="M 44 -152 C 56 -132, 58 -116, 44 -111 C 30 -116, 32 -132, 44 -152 Z" fill="#38BDF8" stroke="\${outline}" stroke-width="5"/>\`
@@ -117,6 +141,7 @@ function buildCharacterSvg(charObj, state) {
           <circle cx="0" cy="-134" r="56" fill="\${headColor}" stroke="\${outline}" stroke-width="8"/>
           \${hatSvg}
           \${buildEyesSvg(state.emotion, outline)}
+        \${glassesSvg}
           <ellipse cx="0" cy="-98" rx="\${mouthRx}" ry="\${mouthRy}" fill="#7F1D1D" stroke="\${outline}" stroke-width="5.5"/>
           \${sweatSvg}
         </g>
@@ -133,10 +158,10 @@ function buildCharacterSvg(charObj, state) {
         <ellipse cx="-26" cy="52" rx="22" ry="10.5" fill="\${pantsColor}" stroke="\${outline}" stroke-width="6"/>
         <ellipse cx="26" cy="52" rx="22" ry="10.5" fill="\${pantsColor}" stroke="\${outline}" stroke-width="6"/>
 
-        <!-- Thân áo + tạp dề/yếm + khăn quàng tam giác đỏ -->
-        <rect x="-46" y="-98" width="92" height="96" rx="44" fill="\${shirtColor}" stroke="\${outline}" stroke-width="8"/>
-        <rect x="-20" y="-82" width="40" height="76" rx="6" fill="#92400E" stroke="\${outline}" stroke-width="5"/>
-        <polygon points="-24,-96 24,-96 0,-66" fill="#DC2626" stroke="\${outline}" stroke-width="5.5" stroke-linejoin="round"/>
+        <!-- Thân áo + chi tiết trang phục -->
+        <rect x="-46" y="-98" width="92" height="96" rx="44" fill="\${torsoFill}" stroke="\${outline}" stroke-width="8"/>
+        \${outfitDetailSvg}
+        \${neckAccessorySvg}
 
         <!-- Tay -->
         <path d="M -44 -72 Q -70 -34 \${-58} \${(2 + armWave).toFixed(1)}" fill="none" stroke="\${outline}" stroke-width="10.5" stroke-linecap="round"/>
@@ -149,6 +174,7 @@ function buildCharacterSvg(charObj, state) {
         <path d="M 28 -184 A 57 57 0 0 1 28 -88 A 48 57 0 0 0 28 -184 Z" fill="rgba(15,23,42,0.14)"/>
         \${hatSvg}
         \${buildEyesSvg(state.emotion, outline)}
+        \${glassesSvg}
 
         \${isHappy && mouthOpen < 0.15
           ? \`<path d="M -16 -98 Q 0 -84 16 -98" fill="none" stroke="\${outline}" stroke-width="6.5" stroke-linecap="round"/>\`

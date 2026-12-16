@@ -185,10 +185,17 @@ function drawEyesCanvas(ctx: CanvasRenderingContext2D, emotion: Emotion, outline
   ctx.stroke();
 }
 
-function drawVisemeMouth(ctx: CanvasRenderingContext2D, viseme: Viseme, emotion: Emotion, outline: string): void {
+function drawVisemeMouth(
+  ctx: CanvasRenderingContext2D,
+  viseme: Viseme,
+  emotion: Emotion,
+  outline: string,
+  mouthLevel = 1,
+): void {
   ctx.strokeStyle = outline;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
+  const openScale = mouthLevel === 0 ? 0.72 : mouthLevel === 2 ? 1.2 : 1.0;
 
   if (emotion === 'electrocuted' || emotion === 'shocked') {
     ctx.fillStyle = '#7F1D1D';
@@ -227,17 +234,18 @@ function drawVisemeMouth(ctx: CanvasRenderingContext2D, viseme: Viseme, emotion:
   }
 
   if (viseme === 'A') {
+    const ry = 14.5 * openScale;
     ctx.fillStyle = '#7F1D1D';
     ctx.lineWidth = 5.5;
     ctx.beginPath();
-    ctx.ellipse(0, -95, 17, 15, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, -95, 16 + mouthLevel, ry, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(-10, -107, 20, 5.5);
+    ctx.fillRect(-10, -95 - ry + 2.5, 20, 5);
     ctx.fillStyle = '#F87171';
     ctx.beginPath();
-    ctx.ellipse(0, -85, 10, 5, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, -95 + ry - 5, 9.5, 4.5, 0, 0, Math.PI * 2);
     ctx.fill();
     return;
   }
@@ -246,7 +254,7 @@ function drawVisemeMouth(ctx: CanvasRenderingContext2D, viseme: Viseme, emotion:
     ctx.fillStyle = '#7F1D1D';
     ctx.lineWidth = 5.5;
     ctx.beginPath();
-    ctx.ellipse(0, -95, 12, 15, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, -95, 11.5, 14 * openScale, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
     return;
@@ -256,21 +264,22 @@ function drawVisemeMouth(ctx: CanvasRenderingContext2D, viseme: Viseme, emotion:
     ctx.fillStyle = '#7F1D1D';
     ctx.lineWidth = 5.5;
     ctx.beginPath();
-    ctx.ellipse(0, -95, 8.5, 9.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, -95, 8.5, 9 * openScale, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
     return;
   }
 
+  const eHeight = Math.round(13 * openScale);
   ctx.fillStyle = '#7F1D1D';
   ctx.lineWidth = 5;
   ctx.beginPath();
-  ctx.roundRect(-17, -103, 34, 14, 7);
+  ctx.roundRect(-17, -96 - eHeight / 2, 34, eHeight, 7);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = '#FFFFFF';
   ctx.beginPath();
-  ctx.roundRect(-13, -101, 26, 5.5, 2);
+  ctx.roundRect(-13, -96 - eHeight / 2 + 2, 26, 4.5, 2);
   ctx.fill();
 }
 
@@ -616,12 +625,334 @@ function drawRoyalGuard(
   ctx.restore();
 }
 
+function drawProceduralTorso(
+  ctx: CanvasRenderingContext2D,
+  app: Character['appearance'],
+  pose: Pose,
+): void {
+  const shirtColor = app.shirtColor || '#1D4ED8';
+  const apronColor = app.apronColor || '#FEF3C7';
+  const scarfColor = app.scarfColor || '#D62828';
+  const outline = app.outlineColor || '#111827';
+  const topStyle = app.topStyle ?? 'tshirt';
+  const accessory = app.accessory ?? 'none';
+
+  // Base torso
+  ctx.fillStyle = topStyle === 'lab-coat' ? '#F8FAFC' : shirtColor;
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.roundRect(-46, -98, 92, 96, 40);
+  ctx.fill();
+  ctx.stroke();
+
+  if (pose === 'bed-rest') return;
+
+  if (topStyle === 'hoodie') {
+    // Hood rim + kangaroo pocket + drawstrings
+    ctx.fillStyle = shirtColor;
+    ctx.lineWidth = 5.5;
+    ctx.beginPath();
+    ctx.ellipse(0, -90, 32, 11, 0, 0, Math.PI);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.roundRect(-24, -42, 48, 28, 10);
+    ctx.fill();
+    ctx.stroke();
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-10, -82);
+    ctx.lineTo(-10, -60);
+    ctx.moveTo(10, -82);
+    ctx.lineTo(10, -60);
+    ctx.stroke();
+  } else if (topStyle === 'dress-shirt') {
+    // Collar + buttons
+    ctx.fillStyle = '#FFFFFF';
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(-22, -96);
+    ctx.lineTo(-4, -80);
+    ctx.lineTo(-18, -74);
+    ctx.closePath();
+    ctx.moveTo(22, -96);
+    ctx.lineTo(4, -80);
+    ctx.lineTo(18, -74);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = outline;
+    for (const by of [-62, -44, -26]) {
+      ctx.beginPath();
+      ctx.arc(0, by, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (topStyle === 'vest') {
+    // Inner white tee V-neck over colored vest
+    ctx.fillStyle = '#F8FAFC';
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(-18, -96);
+    ctx.lineTo(18, -96);
+    ctx.lineTo(0, -60);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = outline;
+    for (const by of [-48, -32, -16]) {
+      ctx.beginPath();
+      ctx.arc(0, by, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (topStyle === 'ao-dai') {
+    // Mandarin collar + front flowing flap
+    ctx.fillStyle = shirtColor;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(-20, -102, 40, 14, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.roundRect(-24, -18, 48, 36, 10);
+    ctx.fill();
+    ctx.stroke();
+  } else if (topStyle === 'ao-ba-ba') {
+    // Center seam + two front pockets
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -94);
+    ctx.lineTo(0, -8);
+    ctx.stroke();
+    for (const px of [-24, 24]) {
+      ctx.beginPath();
+      ctx.roundRect(px - 10, -40, 20, 20, 4);
+      ctx.stroke();
+    }
+  } else if (topStyle === 'apron') {
+    ctx.fillStyle = apronColor;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.roundRect(-24, -82, 48, 76, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(-12, -52, 24, 18, 4);
+    ctx.stroke();
+  } else if (topStyle === 'lab-coat') {
+    // Inner shirt V + coat lapels + pocket
+    ctx.fillStyle = shirtColor;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(-16, -96);
+    ctx.lineTo(16, -96);
+    ctx.lineTo(0, -56);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, -56);
+    ctx.lineTo(0, -4);
+    ctx.roundRect(12, -54, 18, 20, 3);
+    ctx.stroke();
+  } else {
+    // T-shirt neckline + subtle chest stripe
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.arc(0, -96, 18, 0.1 * Math.PI, 0.9 * Math.PI);
+    ctx.stroke();
+  }
+
+  // Accessories on torso/neck
+  if (accessory === 'tie') {
+    ctx.fillStyle = scarfColor;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(-7, -86);
+    ctx.lineTo(7, -86);
+    ctx.lineTo(9, -42);
+    ctx.lineTo(0, -30);
+    ctx.lineTo(-9, -42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  } else if (accessory === 'bowtie') {
+    ctx.fillStyle = scarfColor;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(-16, -96);
+    ctx.lineTo(0, -88);
+    ctx.lineTo(-16, -80);
+    ctx.closePath();
+    ctx.moveTo(16, -96);
+    ctx.lineTo(0, -88);
+    ctx.lineTo(16, -80);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  } else if (accessory === 'scarf') {
+    ctx.fillStyle = scarfColor;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-26, -96);
+    ctx.lineTo(26, -96);
+    ctx.lineTo(0, -64);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+function drawProceduralHair(
+  ctx: CanvasRenderingContext2D,
+  hairStyle: NonNullable<Character['appearance']['hairStyle']>,
+  hairColor: string,
+  outline: string,
+  talkStep: number,
+): void {
+  if (hairStyle === 'bald') return;
+
+  ctx.fillStyle = hairColor;
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 5.5;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  if (hairStyle === 'spiky') {
+    ctx.beginPath();
+    ctx.moveTo(-48, -162);
+    ctx.lineTo(-34, -202);
+    ctx.lineTo(-14, -182);
+    ctx.lineTo(0, -210);
+    ctx.lineTo(16, -182);
+    ctx.lineTo(36, -200);
+    ctx.lineTo(48, -162);
+    ctx.quadraticCurveTo(0, -180, -48, -162);
+    ctx.fill();
+    ctx.stroke();
+  } else if (hairStyle === 'bob') {
+    ctx.beginPath();
+    ctx.moveTo(-58, -124);
+    ctx.bezierCurveTo(-64, -198, 64, -198, 58, -124);
+    ctx.lineTo(48, -118);
+    ctx.quadraticCurveTo(44, -162, 0, -170);
+    ctx.quadraticCurveTo(-44, -162, -48, -118);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  } else if (hairStyle === 'ponytail') {
+    ctx.beginPath();
+    ctx.ellipse(48, -150, 16, 30, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-50, -164);
+    ctx.bezierCurveTo(-42, -202, 42, -202, 50, -164);
+    ctx.quadraticCurveTo(0, -176, -50, -164);
+    ctx.fill();
+    ctx.stroke();
+  } else if (hairStyle === 'bun') {
+    ctx.beginPath();
+    ctx.arc(0, -204, 18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-48, -166);
+    ctx.bezierCurveTo(-40, -198, 40, -198, 48, -166);
+    ctx.quadraticCurveTo(0, -178, -48, -166);
+    ctx.fill();
+    ctx.stroke();
+  } else if (hairStyle === 'curly') {
+    for (const [cx, cy, r] of [
+      [-38, -176, 16],
+      [-16, -190, 18],
+      [14, -190, 18],
+      [38, -176, 16],
+    ] as const) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  } else if (hairStyle === 'side-part') {
+    ctx.beginPath();
+    ctx.moveTo(-50, -162);
+    ctx.bezierCurveTo(-36, -202, 34, -202, 52, -164);
+    ctx.quadraticCurveTo(14, -158, -14, -176);
+    ctx.quadraticCurveTo(-32, -162, -50, -162);
+    ctx.fill();
+    ctx.stroke();
+  } else {
+    // Classic short bangs + antenna ahoge
+    ctx.beginPath();
+    ctx.moveTo(-42, -172);
+    ctx.quadraticCurveTo(-24, -194, -8, -178);
+    ctx.quadraticCurveTo(8, -194, 24, -178);
+    ctx.quadraticCurveTo(38, -186, 44, -170);
+    ctx.quadraticCurveTo(0, -184, -42, -172);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(2, -190);
+    ctx.lineTo(14 + (talkStep % 2 === 0 ? 4 : -4), -212);
+    ctx.stroke();
+  }
+}
+
+function drawHeadAccessories(
+  ctx: CanvasRenderingContext2D,
+  glasses: boolean,
+  accessory: Character['appearance']['accessory'],
+  outline: string,
+): void {
+  if (glasses || accessory === 'glasses') {
+    ctx.strokeStyle = outline;
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.35)';
+    ctx.lineWidth = 4.5;
+    for (const ex of [-20, 20]) {
+      ctx.beginPath();
+      ctx.arc(ex, -132, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(-4, -132);
+    ctx.lineTo(4, -132);
+    ctx.moveTo(-54, -135);
+    ctx.lineTo(-36, -133);
+    ctx.moveTo(36, -133);
+    ctx.lineTo(54, -135);
+    ctx.stroke();
+  }
+
+  if (accessory === 'headset') {
+    ctx.strokeStyle = outline;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(0, -136, 63, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.stroke();
+    ctx.fillStyle = '#38BDF8';
+    ctx.lineWidth = 4.5;
+    for (const sx of [-62, 62]) {
+      ctx.beginPath();
+      ctx.roundRect(sx - 8, -148, 16, 30, 8);
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(-58, -124);
+    ctx.quadraticCurveTo(-48, -96, -22, -96);
+    ctx.stroke();
+  }
+}
+
 function renderCharacterCanvasTexture(
   character: Character,
   emotion: Emotion,
   pose: Pose,
   viseme: Viseme,
   talkStep: number,
+  mouthLevel: number,
   maxAnisotropy: number,
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
@@ -637,18 +968,17 @@ function renderCharacterCanvasTexture(
   } else {
     const app = character.appearance;
     const headColor = app.headColor || '#F3C794';
-    const shirtColor = app.shirtColor || '#1E4C9A';
     const pantsColor = app.pantsColor || '#1E293B';
     const outline = app.outlineColor || '#111827';
     const hat = app.hat || 'none';
     const hatColor = app.hatColor || '#DC2626';
-    const apronColor = app.apronColor || '#8B4A1C';
-    const scarfColor = app.scarfColor || '#D62828';
+    const ageGroup = app.ageGroup ?? 'adult';
+    const ageScale = ageGroup === 'kid' ? 0.86 : ageGroup === 'teen' ? 0.94 : ageGroup === 'elder' ? 0.97 : 1.0;
     const isElectrocuted = emotion === 'electrocuted' || emotion === 'shocked';
 
     ctx.save();
     ctx.translate(256, pose === 'bed-rest' ? 600 : 535);
-    ctx.scale(1.42, 1.42);
+    ctx.scale(1.42 * ageScale, 1.42 * ageScale);
 
     const armWave = talkStep % 2 === 0 ? 10 : -10;
     const isStickman = character.style === 'stickman';
@@ -706,34 +1036,8 @@ function renderCharacterCanvasTexture(
         }
       }
 
-      // Coat + center apron + red neckerchief
-      ctx.fillStyle = shirtColor;
-      ctx.strokeStyle = outline;
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      ctx.roundRect(-46, -98, 92, 96, 44);
-      ctx.fill();
-      ctx.stroke();
-
-      if (pose !== 'bed-rest') {
-        ctx.fillStyle = apronColor;
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.roundRect(-20, -82, 40, 76, 6);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = scarfColor;
-        ctx.lineWidth = 5.5;
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-24, -96);
-        ctx.lineTo(24, -96);
-        ctx.lineTo(0, -66);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-      }
+      // Procedural outfit torso + accessories
+      drawProceduralTorso(ctx, app, pose);
 
       // Arms based on pose
       ctx.strokeStyle = outline;
@@ -843,27 +1147,12 @@ function renderCharacterCanvasTexture(
       ctx.fill();
       ctx.stroke();
     } else {
-      ctx.fillStyle = '#451A03';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(-40, -174);
-      ctx.quadraticCurveTo(-24, -192, -8, -178);
-      ctx.quadraticCurveTo(8, -192, 24, -178);
-      ctx.quadraticCurveTo(38, -186, 44, -170);
-      ctx.quadraticCurveTo(0, -184, -40, -174);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.lineWidth = 5.5;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(2, -190);
-      ctx.lineTo(14 + (talkStep % 2 === 0 ? 4 : -4), -214);
-      ctx.stroke();
+      drawProceduralHair(ctx, app.hairStyle ?? 'short', app.hairColor || '#451A03', outline, talkStep);
     }
 
     drawEyesCanvas(ctx, emotion, outline);
-    drawVisemeMouth(ctx, viseme, emotion, outline);
+    drawVisemeMouth(ctx, viseme, emotion, outline, mouthLevel);
+    drawHeadAccessories(ctx, Boolean(app.glasses), app.accessory ?? 'none', outline);
 
     if (emotion === 'sweat') {
       ctx.fillStyle = '#38BDF8';
@@ -927,7 +1216,7 @@ export class StickerActorRig {
     const geom = new THREE.PlaneGeometry(planeW, planeH);
     geom.translate(0, planeH / 2 - 0.14, 0);
 
-    const initialTex = this.getTexture('neutral', 'idle', 'REST', 0);
+    const initialTex = this.getTexture('neutral', 'idle', 'REST', 0, 1);
 
     this.material = new THREE.ShaderMaterial({
       uniforms: {
@@ -973,11 +1262,25 @@ export class StickerActorRig {
     this.group.add(this.shadowDisc);
   }
 
-  private getTexture(emotion: Emotion, pose: Pose, viseme: Viseme, talkStep: number): THREE.CanvasTexture {
-    const key = `${emotion}:${pose}:${viseme}:${talkStep}`;
+  private getTexture(
+    emotion: Emotion,
+    pose: Pose,
+    viseme: Viseme,
+    talkStep: number,
+    mouthLevel = 1,
+  ): THREE.CanvasTexture {
+    const key = `${emotion}:${pose}:${viseme}:${mouthLevel}:${talkStep}`;
     const existing = this.textureCache.get(key);
     if (existing) return existing;
-    const tex = renderCharacterCanvasTexture(this.character, emotion, pose, viseme, talkStep, this.maxAnisotropy);
+    const tex = renderCharacterCanvasTexture(
+      this.character,
+      emotion,
+      pose,
+      viseme,
+      talkStep,
+      mouthLevel,
+      this.maxAnisotropy,
+    );
     this.textureCache.set(key, tex);
     return tex;
   }
@@ -991,6 +1294,7 @@ export class StickerActorRig {
     pose?: Pose;
     opacity?: number;
     viseme: Viseme;
+    mouthOpen?: number;
     isSpeaking: boolean;
     localFrame: number;
     emotionAgeFrames: number;
@@ -1006,6 +1310,7 @@ export class StickerActorRig {
       pose = 'idle',
       opacity = 1,
       viseme,
+      mouthOpen = 0.5,
       isSpeaking,
       localFrame,
       emotionAgeFrames,
@@ -1013,13 +1318,14 @@ export class StickerActorRig {
       cameraPosition,
     } = params;
 
+    const mouthLevel = mouthOpen < 0.25 ? 0 : mouthOpen >= 0.58 ? 2 : 1;
     const talkStep =
       isSpeaking || emotion === 'electrocuted' || emotion === 'shocked' || pose === 'crank'
         ? Math.floor(localFrame / 2.5) % 2
         : 0;
-    const texKey = `${emotion}:${pose}:${viseme}:${talkStep}`;
+    const texKey = `${emotion}:${pose}:${viseme}:${mouthLevel}:${talkStep}`;
     if (texKey !== this.currentTexKey) {
-      const tex = this.getTexture(emotion, pose, viseme, talkStep);
+      const tex = this.getTexture(emotion, pose, viseme, talkStep, mouthLevel);
       this.material.uniforms.uMap!.value = tex;
       this.depthMaterial.map = tex;
       this.depthMaterial.needsUpdate = true;

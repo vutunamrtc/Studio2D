@@ -544,7 +544,7 @@ export function buildAssSubtitles(timeline: Timeline, script: Script): string {
     '',
     '[V4+ Styles]',
     'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
-    `Style: Default,${fontName},${fontSize},&H00FFFFFF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,${outlinePx},2,2,48,48,${marginV},1`,
+    `Style: Default,${fontName},${fontSize},&H0047E0FD,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,${outlinePx},2,2,48,48,${marginV},1`,
     '',
     '[Events]',
     'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text',
@@ -554,10 +554,21 @@ export function buildAssSubtitles(timeline: Timeline, script: Script): string {
     for (const line of shot.lines) {
       const phrases = groupWordsIntoPhrases(line.words, isPortrait ? 3 : 5);
       for (const phrase of phrases) {
-        const raw = phrase.words.map((w) => w.word).join(' ').replace(/\r?\n/g, ' ').replace(/\\N/gi, ' ');
-        const text = (uppercase ? raw.toUpperCase() : raw).replace(/[{}]/g, '').trim();
-        if (text) {
-          lines.push(`Dialogue: 0,${fmtTime(phrase.startMs)},${fmtTime(phrase.endMs)},Default,,0,0,0,,${text}`);
+        const karaokeTokens = phrase.words
+          .map((w) => {
+            const clean = (uppercase ? w.word.toUpperCase() : w.word)
+              .replace(/\r?\n/g, ' ')
+              .replace(/\\N/gi, ' ')
+              .replace(/[{}]/g, '')
+              .trim();
+            if (!clean) return '';
+            const cs = Math.max(5, Math.round((w.endMs - w.startMs) / 10));
+            return `{\\kf${cs}}${clean}`;
+          })
+          .filter(Boolean)
+          .join(' ');
+        if (karaokeTokens) {
+          lines.push(`Dialogue: 0,${fmtTime(phrase.startMs)},${fmtTime(phrase.endMs)},Default,,0,0,0,,${karaokeTokens}`);
         }
       }
     }

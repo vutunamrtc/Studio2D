@@ -351,8 +351,21 @@ export const Stage3D = React.forwardRef<Stage3DHandle, Stage3DProps>(function St
             : {};
         const isSpeaking = Boolean(activeLine && activeLine.speaker === actor.characterId);
         let viseme: Viseme = 'REST';
+        let mouthOpen = 0;
         if (isSpeaking && activeLine) {
           viseme = getVisemeAtMs(activeLine.words, ms);
+          if (activeLine.envelope.length > 0 && activeLine.envelopeWindowMs > 0) {
+            const envIdx = Math.min(
+              activeLine.envelope.length - 1,
+              Math.max(0, Math.floor((ms - activeLine.startMs) / activeLine.envelopeWindowMs)),
+            );
+            mouthOpen = activeLine.envelope[envIdx] ?? 0.5;
+            if (mouthOpen < 0.06 && viseme !== 'M') {
+              viseme = 'REST';
+            }
+          } else {
+            mouthOpen = viseme === 'REST' ? 0 : 0.65;
+          }
         }
         const emotion = (actorOverrides.emotion ??
           (isSpeaking && activeLine ? activeLine.emotion : actor.emotion)) as Emotion;
@@ -369,6 +382,7 @@ export const Stage3D = React.forwardRef<Stage3DHandle, Stage3DProps>(function St
           pose,
           opacity: actorOverrides.opacity ?? 1,
           viseme,
+          mouthOpen,
           isSpeaking,
           localFrame,
           emotionAgeFrames,

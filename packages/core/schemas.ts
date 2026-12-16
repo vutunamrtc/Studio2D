@@ -103,6 +103,43 @@ export const PoseSchema = z.enum([
 ]);
 export type Pose = z.infer<typeof PoseSchema>;
 
+export const AgeGroupSchema = z.enum(['kid', 'teen', 'adult', 'elder']);
+export type AgeGroup = z.infer<typeof AgeGroupSchema>;
+
+export const HairStyleSchema = z.enum([
+  'short',
+  'spiky',
+  'bob',
+  'ponytail',
+  'bun',
+  'curly',
+  'side-part',
+  'bald',
+]);
+export type HairStyle = z.infer<typeof HairStyleSchema>;
+
+export const TopStyleSchema = z.enum([
+  'tshirt',
+  'hoodie',
+  'dress-shirt',
+  'vest',
+  'ao-dai',
+  'ao-ba-ba',
+  'apron',
+  'lab-coat',
+]);
+export type TopStyle = z.infer<typeof TopStyleSchema>;
+
+export const AccessorySchema = z.enum([
+  'none',
+  'glasses',
+  'headset',
+  'tie',
+  'scarf',
+  'bowtie',
+]);
+export type Accessory = z.infer<typeof AccessorySchema>;
+
 export const CharacterSchema = z.object({
   id: KebabIdSchema,
   name: z.string().min(1).max(48),
@@ -119,6 +156,11 @@ export const CharacterSchema = z.object({
       hatColor: z.string().regex(HEX_COLOR_REGEX).default('#DC2626'),
       glasses: z.boolean().default(false),
       stickerOutline: z.boolean().default(true),
+      ageGroup: AgeGroupSchema.optional(),
+      hairStyle: HairStyleSchema.optional(),
+      hairColor: z.string().regex(HEX_COLOR_REGEX).optional(),
+      topStyle: TopStyleSchema.optional(),
+      accessory: AccessorySchema.optional(),
       scarfColor: z.string().regex(HEX_COLOR_REGEX).optional(),
       apronColor: z.string().regex(HEX_COLOR_REGEX).optional(),
       furColor: z.string().regex(HEX_COLOR_REGEX).optional(),
