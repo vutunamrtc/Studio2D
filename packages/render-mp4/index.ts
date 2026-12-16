@@ -12,10 +12,12 @@ import {
   type TimelineShot,
 } from '../core/index.js';
 
+import { getFfmpegBinSafe } from '../reverse-engineer/probe.js';
+
 const execFileAsync = promisify(execFile);
 
 function getFfmpegBin(): string {
-  return process.env.FFMPEG_PATH?.trim() || 'ffmpeg';
+  return getFfmpegBinSafe();
 }
 
 function parseHexRgb(hex: string, fallback: [number, number, number] = [30, 35, 50]): [number, number, number] {
@@ -328,11 +330,11 @@ function drawCutoutActor(
   colorHex: string,
   localSec: number,
 ): void {
-  const unit = Math.max(18, Math.round(canvas.width * 0.078 * scale));
+  const unit = Math.max(36, Math.round(canvas.width * 0.165 * scale));
   const white: [number, number, number] = [250, 250, 250];
   const ink: [number, number, number] = [18, 22, 30];
-  const shirt = parseHexRgb(colorHex, [66, 110, 170]);
-  const skin: [number, number, number] = [255, 220, 192];
+  const shirt = parseHexRgb(colorHex, [30, 78, 160]);
+  const skin: [number, number, number] = [246, 201, 158];
 
   // Ground contact shadow
   canvas.fillEllipse(x, y + unit * 0.08, unit * 0.72, unit * 0.22, [10, 12, 18], 0.42);
@@ -374,36 +376,54 @@ function drawCutoutActor(
   }
 
   // Default 2.5D Sticker Inventor / Host character with white die-cut outline
-  const bob = Math.sin(localSec * 4) * unit * 0.04;
+  const bob = Math.sin(localSec * 4) * unit * 0.03;
   const cy = y + bob;
+  const armWave = Math.sin(localSec * 6.5) * unit * 0.14;
   // White sticker outline
-  canvas.fillEllipse(x, cy - unit * 0.86, unit * 0.56, unit * 0.78, white, 0.96);
-  canvas.fillEllipse(x, cy - unit * 1.84, unit * 0.52, unit * 0.5, white, 0.96);
-  // Black ink border + torso
-  canvas.fillEllipse(x, cy - unit * 0.84, unit * 0.47, unit * 0.68, ink, 1);
-  canvas.fillEllipse(x, cy - unit * 0.84, unit * 0.41, unit * 0.62, shirt, 1);
+  canvas.fillEllipse(x, cy - unit * 0.86, unit * 0.58, unit * 0.80, white, 0.96);
+  canvas.fillEllipse(x, cy - unit * 1.84, unit * 0.56, unit * 0.54, white, 0.96);
+  // Arms
+  canvas.drawLine(x - unit * 0.38, cy - unit * 1.15, x - unit * 0.62, cy - unit * 0.65 + armWave, Math.max(4, unit * 0.1), ink);
+  canvas.drawLine(x + unit * 0.38, cy - unit * 1.15, x + unit * 0.62, cy - unit * 0.65 - armWave, Math.max(4, unit * 0.1), ink);
+  // Black ink border + torso + apron + red kerchief
+  canvas.fillEllipse(x, cy - unit * 0.84, unit * 0.48, unit * 0.68, ink, 1);
+  canvas.fillEllipse(x, cy - unit * 0.84, unit * 0.42, unit * 0.62, shirt, 1);
+  canvas.fillRect(x - unit * 0.18, cy - unit * 1.15, unit * 0.36, unit * 0.62, [146, 64, 14], 1);
+  canvas.fillEllipse(x, cy - unit * 1.28, unit * 0.2, unit * 0.13, [220, 38, 38], 1);
   // Head
-  canvas.fillEllipse(x, cy - unit * 1.82, unit * 0.43, unit * 0.41, ink, 1);
-  canvas.fillEllipse(x, cy - unit * 1.82, unit * 0.37, unit * 0.35, skin, 1);
-  // Hair cap (spiky when electrocuted)
-  canvas.fillEllipse(x, cy - unit * 2.08, unit * 0.4, unit * 0.2, [58, 36, 22], 1);
+  canvas.fillEllipse(x, cy - unit * 1.82, unit * 0.46, unit * 0.44, ink, 1);
+  canvas.fillEllipse(x, cy - unit * 1.82, unit * 0.40, unit * 0.38, skin, 1);
+  // Hair cap + ahoge strand (spiky when electrocuted)
+  canvas.fillEllipse(x, cy - unit * 2.10, unit * 0.38, unit * 0.16, [69, 26, 3], 1);
+  canvas.drawLine(x, cy - unit * 2.22, x + unit * 0.12, cy - unit * 2.42, Math.max(3, unit * 0.05), ink);
   if (emotion === 'electrocuted' || emotion === 'shocked') {
     for (let i = 0; i < 8; i += 1) {
       const a = -Math.PI + (i / 7) * Math.PI;
       canvas.drawLine(
-        x + Math.cos(a) * unit * 0.35,
-        cy - unit * 1.9 + Math.sin(a) * unit * 0.35,
-        x + Math.cos(a) * unit * 0.78,
-        cy - unit * 1.9 + Math.sin(a) * unit * 0.78,
-        Math.max(2, unit * 0.07),
+        x + Math.cos(a) * unit * 0.38,
+        cy - unit * 1.9 + Math.sin(a) * unit * 0.38,
+        x + Math.cos(a) * unit * 0.82,
+        cy - unit * 1.9 + Math.sin(a) * unit * 0.82,
+        Math.max(3, unit * 0.08),
         [58, 36, 22],
       );
     }
-    canvas.addRadialGlow(x, cy - unit * 1.6, unit * 1.25, [125, 211, 252], 0.45);
+    canvas.addRadialGlow(x, cy - unit * 1.6, unit * 1.35, [125, 211, 252], 0.48);
   }
-  // Eyes
-  canvas.fillEllipse(x - unit * 0.13, cy - unit * 1.82, unit * 0.055, unit * 0.065, ink, 1);
-  canvas.fillEllipse(x + unit * 0.13, cy - unit * 1.82, unit * 0.055, unit * 0.065, ink, 1);
+  // Expressive Eyes (sclera + pupil + brow) + Mouth
+  if (emotion === 'calm' || emotion === 'happy') {
+    canvas.drawLine(x - unit * 0.22, cy - unit * 1.82, x - unit * 0.07, cy - unit * 1.82, Math.max(3, unit * 0.06), ink);
+    canvas.drawLine(x + unit * 0.07, cy - unit * 1.82, x + unit * 0.22, cy - unit * 1.82, Math.max(3, unit * 0.06), ink);
+  } else {
+    canvas.fillEllipse(x - unit * 0.14, cy - unit * 1.84, unit * 0.11, unit * 0.10, white, 1);
+    canvas.fillEllipse(x + unit * 0.14, cy - unit * 1.84, unit * 0.11, unit * 0.10, white, 1);
+    canvas.fillEllipse(x - unit * 0.14, cy - unit * 1.84, unit * 0.048, unit * 0.05, ink, 1);
+    canvas.fillEllipse(x + unit * 0.14, cy - unit * 1.84, unit * 0.048, unit * 0.05, ink, 1);
+    canvas.drawLine(x - unit * 0.24, cy - unit * 1.98, x - unit * 0.06, cy - unit * 1.94, Math.max(3, unit * 0.055), ink);
+    canvas.drawLine(x + unit * 0.24, cy - unit * 1.98, x + unit * 0.06, cy - unit * 1.94, Math.max(3, unit * 0.055), ink);
+  }
+  const mouthOpen = 0.05 + 0.05 * Math.abs(Math.sin(localSec * 11));
+  canvas.fillEllipse(x, cy - unit * 1.56, unit * 0.085, unit * mouthOpen, [127, 29, 29], 1);
 }
 
 function drawProceduralProp25D(
@@ -496,12 +516,15 @@ function drawProceduralProp25D(
   canvas.fillRect(x - unit * 0.48, y - unit * 0.85, unit * 0.96, unit * 0.85, [100, 116, 139], 0.95);
 }
 
-function buildAssSubtitles(timeline: Timeline, script: Script): string {
+export function buildAssSubtitles(timeline: Timeline, script: Script): string {
   const style = timeline.subtitleStyle ?? script.subtitleStyle;
   const uppercase = style?.uppercase ?? true;
   const isPortrait = timeline.aspectRatio === '9:16';
-  const fontSize = isPortrait ? Math.round(timeline.width * 0.068) : Math.round(timeline.width * 0.045);
-  const marginV = isPortrait ? Math.round(timeline.height * 0.18) : Math.round(timeline.height * 0.08);
+  const fontSize = isPortrait ? Math.round(timeline.width * 0.056) : Math.round(timeline.width * 0.042);
+  const marginV = isPortrait ? Math.round(timeline.height * 0.28) : Math.round(timeline.height * 0.08);
+  const outlinePx = Math.max(3, Math.round(timeline.width * 0.0045));
+  const rawFont = style?.font?.trim();
+  const fontName = rawFont && rawFont !== 'Be Vietnam Pro' ? rawFont : 'Arial';
 
   const fmtTime = (ms: number): string => {
     const clamped = Math.max(0, Math.round(ms));
@@ -517,10 +540,11 @@ function buildAssSubtitles(timeline: Timeline, script: Script): string {
     'ScriptType: v4.00+',
     `PlayResX: ${timeline.width}`,
     `PlayResY: ${timeline.height}`,
+    'WrapStyle: 2',
     '',
     '[V4+ Styles]',
     'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
-    `Style: Default,DejaVu Sans,${fontSize},&H00FFFFFF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,48,48,${marginV},1`,
+    `Style: Default,${fontName},${fontSize},&H00FFFFFF,&H0000D4FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,${outlinePx},2,2,48,48,${marginV},1`,
     '',
     '[Events]',
     'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text',
@@ -528,17 +552,21 @@ function buildAssSubtitles(timeline: Timeline, script: Script): string {
 
   for (const shot of timeline.shots) {
     for (const line of shot.lines) {
-      const phrases = groupWordsIntoPhrases(line.words, isPortrait ? 4 : 6);
+      const phrases = groupWordsIntoPhrases(line.words, isPortrait ? 3 : 5);
       for (const phrase of phrases) {
-        const raw = phrase.words.map((w) => w.word).join(' ').replace(/\r?\n/g, ' ');
-        const text = (uppercase ? raw.toUpperCase() : raw).replace(/[{}]/g, '');
-        lines.push(`Dialogue: 0,${fmtTime(phrase.startMs)},${fmtTime(phrase.endMs)},Default,,0,0,0,,${text}`);
+        const raw = phrase.words.map((w) => w.word).join(' ').replace(/\r?\n/g, ' ').replace(/\\N/gi, ' ');
+        const text = (uppercase ? raw.toUpperCase() : raw).replace(/[{}]/g, '').trim();
+        if (text) {
+          lines.push(`Dialogue: 0,${fmtTime(phrase.startMs)},${fmtTime(phrase.endMs)},Default,,0,0,0,,${text}`);
+        }
       }
     }
   }
 
   return `${lines.join('\n')}\n`;
 }
+
+export { renderStage3DWithHeadlessBrowser } from './headlessChrome.js';
 
 export interface RenderFramesToMp4Options {
   frameDataUrls: string[];
@@ -671,7 +699,7 @@ export async function renderTimelineHeadlessMp4(options: RenderHeadlessMp4Option
   const charById = new Map(characters.map((c) => [c.id, c]));
 
   const hasAudio = Boolean(options.audioSourcePath && fs.existsSync(options.audioSourcePath));
-  const escapedAss = assPath.replace(/\\/g, '/').replace(/:/g, '\\:');
+  const escapedAss = assPath.replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'");
 
   const ffmpegArgs: string[] = [
     '-y',
@@ -704,7 +732,7 @@ export async function renderTimelineHeadlessMp4(options: RenderHeadlessMp4Option
 
   ffmpegArgs.push(
     '-vf',
-    script.captionsEnabled ? `ass=${escapedAss},format=yuv420p` : 'format=yuv420p',
+    script.captionsEnabled ? `ass='${escapedAss}',format=yuv420p` : 'format=yuv420p',
     '-c:v',
     'libx264',
     '-preset',
@@ -730,17 +758,26 @@ export async function renderTimelineHeadlessMp4(options: RenderHeadlessMp4Option
     await new Promise<void>((resolve, reject) => {
       const proc = spawn(getFfmpegBin(), ffmpegArgs, { stdio: ['pipe', 'ignore', 'pipe'] });
       let stderr = '';
+      let aborted = false;
       proc.stderr.on('data', (chunk: Buffer) => {
         stderr += chunk.toString('utf8');
       });
-      proc.on('error', reject);
+      proc.stdin.on('error', () => {
+        aborted = true;
+      });
+      proc.on('error', (err) => {
+        aborted = true;
+        reject(err);
+      });
       proc.on('close', (code) => {
+        aborted = true;
         if (code === 0) resolve();
         else reject(new Error(`FFmpeg render thất bại (code ${code}): ${stderr.slice(-400)}`));
       });
 
       const writeAllFrames = async () => {
         for (let rf = 0; rf < totalRenderFrames; rf += 1) {
+          if (aborted || proc.killed || proc.exitCode !== null) break;
           const ms = Math.round((rf / fps) * 1000);
           const tFrame = Math.min(timeline.totalFrames - 1, Math.round((ms * timeline.fps) / 1000));
           const shot =
@@ -848,22 +885,25 @@ export async function renderTimelineHeadlessMp4(options: RenderHeadlessMp4Option
             }
           }
 
-          // Apply lighting dim + transition fade + cinematic vignette
-          let dim = shot.lightingOverride?.dimFactor ?? 1.0;
+          // Apply lighting dim (clamped so scenes stay readable) + transition fade + cinematic vignette
+          let dim = Math.max(0.84, shot.lightingOverride?.dimFactor ?? 1.0);
           if (shot.startFrame > 0 && shot.transition && shot.transition !== 'cut') {
             const tDur = (shot.transitionDurationMs ?? 250) / 1000;
             if (localSec < tDur) {
               dim *= 0.25 + 0.75 * (localSec / Math.max(0.05, tDur));
             }
           }
-          canvas.applyDimAndVignette(dim, 0.3);
+          canvas.applyDimAndVignette(dim, 0.22);
 
+          if (aborted || proc.killed || proc.exitCode !== null) break;
           const ok = proc.stdin.write(Buffer.from(canvas.data.buffer));
           if (!ok) {
             await new Promise<void>((drainResolve) => proc.stdin.once('drain', drainResolve));
           }
         }
-        proc.stdin.end();
+        if (!aborted && !proc.stdin.writableEnded) {
+          proc.stdin.end();
+        }
       };
 
       writeAllFrames().catch((err) => {

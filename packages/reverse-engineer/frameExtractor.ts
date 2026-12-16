@@ -178,8 +178,8 @@ async function detectSceneCutTimestamps(
   sensitivity: number,
   durationSec: number,
 ): Promise<number[]> {
-  // Sensitivity 0.1..0.9 -> FFmpeg scene threshold ~ 0.48 down to 0.14
-  const threshold = Math.max(0.12, Math.min(0.55, 0.56 - sensitivity * 0.42));
+  // Sensitivity 0.1..0.9 -> FFmpeg scene threshold ~ 0.34 down to 0.14
+  const threshold = Math.max(0.14, Math.min(0.38, 0.36 - sensitivity * 0.24));
   const { stderr } = await execFileAsync(
     getFfmpegBinSafe(),
     [

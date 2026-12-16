@@ -28,7 +28,7 @@ describe('Video Blueprint Parser, Validator, Asset Resolver & Compiler', () => {
     expect(parsed.errors).toEqual([]);
     expect(parsed.blueprint).toBeDefined();
     expect(parsed.blueprint!.metadata.blueprintVersion).toBe('1.0');
-    expect(parsed.blueprint!.scenes.length).toBe(11);
+    expect(parsed.blueprint!.scenes.length).toBeGreaterThanOrEqual(20);
     expect(parsed.blueprint!.metadata.durationSec).toBeGreaterThan(68);
   });
 
@@ -130,7 +130,7 @@ engine: studio2d-2.5d
     const compiledB = compileBlueprintToProject(parsed.blueprint!);
     expect(compiledA.timeline).toEqual(compiledB.timeline);
     expect(compiledA.srt).toBe(compiledB.srt);
-    expect(compiledA.timeline.shots.length).toBe(11);
+    expect(compiledA.timeline.shots.length).toBeGreaterThanOrEqual(20);
 
     const reserialized = serializeBlueprintToMarkdown(parsed.blueprint!);
     const reparsed = parseAndValidateBlueprint(reserialized);

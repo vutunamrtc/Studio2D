@@ -272,6 +272,25 @@ export async function compareVideos(params: {
   const meanColorSimilarity = Number(
     (samples.reduce((a, b) => a + b.colorHistogramSimilarity, 0) / Math.max(1, samples.length)).toFixed(3),
   );
+  const meanLumaDelta = Number(
+    (samples.reduce((a, b) => a + b.luminanceDelta, 0) / Math.max(1, samples.length)).toFixed(3),
+  );
+
+  const countSceneCuts = async (vid: string): Promise<number> => {
+    try {
+      const { stderr } = await execFileAsync(
+        getFfmpegBinSafe(),
+        ['-i', vid, '-vf', "select='gt(scene,0.15)',showinfo", '-an', '-f', 'null', '-'],
+        { timeout: 60_000, maxBuffer: 16 * 1024 * 1024 },
+      );
+      const matches = stderr.match(/pts_time:/g);
+      return matches ? matches.length : 0;
+    } catch {
+      return 0;
+    }
+  };
+  const [refCuts, genCuts] = await Promise.all([countSceneCuts(referenceVideoPath), countSceneCuts(generatedVideoPath)]);
+
   const overallSimilarityPct = Math.round(
     (samples.reduce((a, b) => a + b.compositeScore, 0) / Math.max(1, samples.length)) * 100,
   );
@@ -309,10 +328,11 @@ export async function compareVideos(params: {
   const mdLines = [
     '# Reconstruction Visual Comparison Report',
     '',
-    `- **Reference Video**: \`${refMeta.fileName}\` (${refMeta.width}×${refMeta.height}, ${refMeta.fps}fps, ${refMeta.durationSec.toFixed(2)}s)`,
-    `- **Reconstructed Video**: \`${genMeta.fileName}\` (${genMeta.width}×${genMeta.height}, ${genMeta.fps}fps, ${genMeta.durationSec.toFixed(2)}s)`,
-    `- **Duration Delta**: ${durationDeltaSec}s · **FPS Delta**: ${fpsDelta}`,
-    `- **Mean SSIM**: ${meanSsim} · **Mean PSNR**: ${meanPsnrDb} dB · **Color Histogram Similarity**: ${(meanColorSimilarity * 100).toFixed(1)}%`,
+    `- **Reference Video**: \`${refMeta.fileName}\` (${refMeta.width}×${refMeta.height}, ${refMeta.fps}fps, ${refMeta.durationSec.toFixed(2)}s, ${Math.round(refMeta.bitrateBps / 1000)} kbps)`,
+    `- **Reconstructed Video**: \`${genMeta.fileName}\` (${genMeta.width}×${genMeta.height}, ${genMeta.fps}fps, ${genMeta.durationSec.toFixed(2)}s, ${Math.round(genMeta.bitrateBps / 1000)} kbps)`,
+    `- **Duration Delta**: ${durationDeltaSec}s · **FPS Delta**: ${fpsDelta} · **Resolution Match**: ${resolutionMatch ? 'YES' : 'NO'}`,
+    `- **Scene Cuts (>0.15)**: Reference=${refCuts} · Reconstructed=${genCuts}`,
+    `- **Mean SSIM**: ${meanSsim} · **Mean PSNR**: ${meanPsnrDb} dB · **Color Histogram Similarity**: ${(meanColorSimilarity * 100).toFixed(1)}% · **Mean Luma Delta**: ${(meanLumaDelta * 100).toFixed(1)}%`,
     `- **Composite Visual Alignment**: **${overallSimilarityPct}%**`,
     '',
     '## Timestamped Frame Comparison',

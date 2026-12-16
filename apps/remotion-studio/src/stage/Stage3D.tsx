@@ -116,7 +116,7 @@ export const Stage3D = React.forwardRef<Stage3DHandle, Stage3DProps>(function St
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 0.72;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -140,6 +140,7 @@ export const Stage3D = React.forwardRef<Stage3DHandle, Stage3DProps>(function St
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
+    scene.environmentIntensity = 0.14;
     pmrem.dispose();
 
     const width = Math.max(160, container.clientWidth);
@@ -249,24 +250,22 @@ export const Stage3D = React.forwardRef<Stage3DHandle, Stage3DProps>(function St
       const dim = lo?.dimFactor ?? 1;
       const isNightLayout = tShot.layout === 'flyout-world' || tShot.layout === 'power-street';
 
-      scene.background = new THREE.Color(isNightLayout ? '#080C18' : theme.colors.background);
-      scene.fog = new THREE.FogExp2(
-        isNightLayout ? '#0B1224' : theme.colors.fog,
-        isNightLayout ? 0.022 : 0.032,
-      );
+      scene.background = new THREE.Color(isNightLayout ? '#050811' : '#0b0e14');
+      scene.fog = null;
 
-      ambientLight.intensity = (lo?.ambientIntensity ?? theme.lighting.ambient) * dim;
+      const lightScale = isNightLayout ? 0.38 : 0.46;
+      ambientLight.intensity = (lo?.ambientIntensity ?? theme.lighting.ambient) * dim * lightScale;
       hemiLight.color.set(theme.lighting.hemiSky);
       hemiLight.groundColor.set(theme.lighting.hemiGround);
-      hemiLight.intensity = theme.lighting.hemiIntensity * dim;
+      hemiLight.intensity = theme.lighting.hemiIntensity * dim * lightScale;
       keyLight.color.set(lo?.keyColor ?? theme.lighting.keyColor);
-      keyLight.intensity = (lo?.keyIntensity ?? theme.lighting.keyIntensity) * dim;
+      keyLight.intensity = (lo?.keyIntensity ?? theme.lighting.keyIntensity) * dim * lightScale;
       rimLight.color.set(theme.lighting.rimColor);
-      rimLight.intensity = theme.lighting.rimIntensity * Math.max(0.45, dim);
+      rimLight.intensity = theme.lighting.rimIntensity * Math.max(0.35, dim) * 0.55;
 
-      bloomPass.strength = theme.postprocessing.bloomIntensity * 0.58;
-      bloomPass.threshold = theme.postprocessing.bloomThreshold;
-      vignettePass.uniforms['darkness']!.value = theme.postprocessing.vignette;
+      bloomPass.strength = 0.18;
+      bloomPass.threshold = 1.05;
+      vignettePass.uniforms['darkness']!.value = 0.65;
 
       const layoutHandle = buildLayoutScene(tShot.layout as LayoutMode, theme, maxAniso);
       eng.shotRoot.add(layoutHandle.group);

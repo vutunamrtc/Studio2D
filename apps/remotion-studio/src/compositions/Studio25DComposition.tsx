@@ -186,12 +186,12 @@ export const Studio25DComposition = React.forwardRef<Studio25DCompositionHandle,
             const text = phrase.words
               .map((wd) => (activeSubtitleStyle?.uppercase ? wd.word.toUpperCase() : wd.word))
               .join(' ');
-            const fontSize = Math.round(w * (isPort ? 0.072 : 0.048));
+            const fontSize = Math.round(w * (isPort ? 0.056 : 0.044));
             ctx.font = `800 ${fontSize}px "Be Vietnam Pro", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.lineJoin = 'round';
-            const y = isPort ? h * 0.78 : h * 0.87;
+            const y = isPort ? h * 0.72 : h * 0.87;
             ctx.lineWidth = Math.max(6, fontSize * 0.22);
             ctx.strokeStyle = activeSubtitleStyle?.outlineColor ?? theme.colors.captionStroke;
             ctx.strokeText(text, w / 2, y, w * 0.9);
@@ -200,7 +200,7 @@ export const Studio25DComposition = React.forwardRef<Studio25DCompositionHandle,
           }
         }
 
-        return canvas.toDataURL('image/jpeg', 0.88);
+        return canvas.toDataURL('image/jpeg', 0.94);
       },
 
       getCanvas() {

@@ -1,10 +1,12 @@
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import type { AspectRatio } from '../core/index.js';
 
 const execFileAsync = promisify(execFile);
+const require = createRequire(import.meta.url);
 
 export const SUPPORTED_VIDEO_EXTENSIONS = new Set(['.mp4', '.mov', '.webm', '.avi', '.mkv']);
 
@@ -35,12 +37,24 @@ export interface VideoMetadata {
 export function getFfprobeBin(): string {
   const custom = process.env.FFPROBE_PATH?.trim();
   if (custom && fs.existsSync(custom)) return custom;
+  try {
+    const mod = require('@ffprobe-installer/ffprobe') as { path?: string };
+    if (mod?.path && fs.existsSync(mod.path)) return mod.path;
+  } catch {
+    // ignore
+  }
   return 'ffprobe';
 }
 
 export function getFfmpegBinSafe(): string {
   const custom = process.env.FFMPEG_PATH?.trim();
   if (custom && fs.existsSync(custom)) return custom;
+  try {
+    const bin = require('ffmpeg-static') as string | null;
+    if (bin && fs.existsSync(bin)) return bin;
+  } catch {
+    // ignore
+  }
   return 'ffmpeg';
 }
 

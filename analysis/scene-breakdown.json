@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "filePath": "/app/applet/public/assets/aistudio/How_You_Invented_Electricity_4cd85ad4.mp4",
+    "filePath": "D:\\07. RenderVidTool\\Studio2D\\public\\assets\\aistudio\\How_You_Invented_Electricity_4cd85ad4.mp4",
     "fileName": "How_You_Invented_Electricity_4cd85ad4.mp4",
     "fileSizeBytes": 7347098,
     "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
@@ -10,7 +10,7 @@
     "fps": 30,
     "totalFrames": 2086,
     "videoCodec": "av1",
-    "bitrateBps": 844603,
+    "bitrateBps": 844612,
     "aspectRatio": "9:16",
     "rawAspectRatio": "9:16",
     "audio": {
@@ -24,24 +24,24 @@
   },
   "scenes": [
     {
-      "id": "SC01",
-      "title": "Amber & Cat Static Spark in Dark Room",
+      "id": "SC01_1",
+      "title": "Amber & Cat Static Spark in Dark Room (Beat 1/3)",
       "startSec": 0,
-      "endSec": 6.5,
-      "durationSec": 6.5,
+      "endSec": 2.17,
+      "durationSec": 2.17,
       "observed": {
-        "averageBrightness": 0.116,
-        "warmth": 0.093,
-        "averageMotion": 0.051,
-        "peakMotion": 0.134,
+        "averageBrightness": 0.099,
+        "warmth": 0.07,
+        "averageMotion": 0.035,
+        "peakMotion": 0.066,
         "dominantColors": [
           "#1A0D09",
           "#521D0E",
           "#5F5A60",
           "#31384C"
         ],
-        "frameCount": 2,
-        "representativeFrameUrl": "/analysis/frames/frame_002_3500ms.jpg"
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_001_180ms.jpg"
       },
       "inferred": {
         "layout": "diorama-room",
@@ -82,12 +82,132 @@
           "kind": "voice-over",
           "startSec": 1.75,
           "endSec": 2.5
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 0.1,
+          "endSec": 2.3,
+          "text": "IF YOU RUB AMBER ON THE CAT IN THE DARK,"
+        }
+      ]
+    },
+    {
+      "id": "SC01_2",
+      "title": "Amber & Cat Static Spark in Dark Room (Beat 2/3)",
+      "startSec": 2.17,
+      "endSec": 4.33,
+      "durationSec": 2.16,
+      "observed": {
+        "averageBrightness": 0.174,
+        "warmth": 0.116,
+        "averageMotion": 0.077,
+        "peakMotion": 0.094,
+        "dominantColors": [
+          "#1D110C",
+          "#58220F",
+          "#24314A",
+          "#645859"
+        ],
+        "frameCount": 2,
+        "representativeFrameUrl": "/analysis/frames/frame_003_3500ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "pull-out",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "rug",
+          "dresser",
+          "amber-stone"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura",
+          "steam-puff"
+        ],
+        "characters": [
+          "inventor",
+          "spark-cat"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-2",
+          "kind": "voice-over",
+          "startSec": 1.75,
+          "endSec": 2.5
         },
         {
           "id": "aud-vo-3",
           "kind": "voice-over",
           "startSec": 3.5,
           "endSec": 4.25
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 2.35,
+          "endSec": 4.4,
+          "text": "IT SPARKS. YOU HAVE A NIGHT LIGHT."
+        }
+      ]
+    },
+    {
+      "id": "SC01_3",
+      "title": "Amber & Cat Static Spark in Dark Room (Beat 3/3)",
+      "startSec": 4.33,
+      "endSec": 6.5,
+      "durationSec": 2.17,
+      "observed": {
+        "averageBrightness": 0.08,
+        "warmth": 0.099,
+        "averageMotion": 0.044,
+        "peakMotion": 0.134,
+        "dominantColors": [
+          "#1B0802",
+          "#4C290A",
+          "#636069",
+          "#8E94A0"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_004_4910ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "push-in",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "rug",
+          "dresser",
+          "amber-stone"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura",
+          "steam-puff"
+        ],
+        "characters": [
+          "inventor",
+          "spark-cat"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
         },
         {
           "id": "aud-vo-4",
@@ -98,16 +218,6 @@
       ],
       "subtitles": [
         {
-          "startSec": 0.1,
-          "endSec": 2.3,
-          "text": "IF YOU RUB AMBER ON THE CAT IN THE DARK,"
-        },
-        {
-          "startSec": 2.35,
-          "endSec": 4.4,
-          "text": "IT SPARKS. YOU HAVE A NIGHT LIGHT."
-        },
-        {
           "startSec": 4.5,
           "endSec": 6.45,
           "text": "BUT THE SPARK DIES IN A SECOND."
@@ -115,15 +225,15 @@
       ]
     },
     {
-      "id": "SC02",
-      "title": "Spinning Sulfur Globe Static Machine",
+      "id": "SC02_1",
+      "title": "Spinning Sulfur Globe Static Machine (Beat 1/2)",
       "startSec": 6.5,
-      "endSec": 12,
-      "durationSec": 5.5,
+      "endSec": 9.25,
+      "durationSec": 2.75,
       "observed": {
-        "averageBrightness": 0.307,
-        "warmth": 0.095,
-        "averageMotion": 0.062,
+        "averageBrightness": 0.27,
+        "warmth": 0.091,
+        "averageMotion": 0.073,
         "peakMotion": 0.219,
         "dominantColors": [
           "#5B5F62",
@@ -131,8 +241,8 @@
           "#E4AE74",
           "#6D4B2B"
         ],
-        "frameCount": 2,
-        "representativeFrameUrl": "/analysis/frames/frame_004_9500ms.jpg"
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_005_7500ms.jpg"
       },
       "inferred": {
         "layout": "diorama-room",
@@ -166,6 +276,61 @@
           "kind": "voice-over",
           "startSec": 7,
           "endSec": 9
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 6.55,
+          "endSec": 9.2,
+          "text": "SO YOU SPIN A BALL OF SULPHUR AGAINST YOUR PALM."
+        }
+      ]
+    },
+    {
+      "id": "SC02_2",
+      "title": "Spinning Sulfur Globe Static Machine (Beat 2/2)",
+      "startSec": 9.25,
+      "endSec": 12,
+      "durationSec": 2.75,
+      "observed": {
+        "averageBrightness": 0.351,
+        "warmth": 0.1,
+        "averageMotion": 0.049,
+        "peakMotion": 0.07,
+        "dominantColors": [
+          "#7C4B24",
+          "#FFB703",
+          "#1E4C9A"
+        ],
+        "frameCount": 0,
+        "representativeFrameUrl": null
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "pan-right",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "sulfur-globe",
+          "hanging-bulb"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura",
+          "particles"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
         },
         {
           "id": "aud-vo-6",
@@ -181,11 +346,6 @@
         }
       ],
       "subtitles": [
-        {
-          "startSec": 6.55,
-          "endSec": 9.2,
-          "text": "SO YOU SPIN A BALL OF SULPHUR AGAINST YOUR PALM."
-        },
         {
           "startSec": 9.3,
           "endSec": 11.95,
@@ -205,13 +365,13 @@
         "averageMotion": 0.097,
         "peakMotion": 0.179,
         "dominantColors": [
-          "#221918",
-          "#4A2807",
-          "#666065",
-          "#DBA770"
+          "#1B0A06",
+          "#576166",
+          "#502F13",
+          "#374853"
         ],
         "frameCount": 1,
-        "representativeFrameUrl": "/analysis/frames/frame_005_12500ms.jpg"
+        "representativeFrameUrl": "/analysis/frames/frame_006_14050ms.jpg"
       },
       "inferred": {
         "layout": "diorama-room",
@@ -269,24 +429,23 @@
       ]
     },
     {
-      "id": "SC04",
-      "title": "1746 Palace Experiment — 180 Royal Guards",
+      "id": "SC04_1",
+      "title": "1746 Palace Experiment — 180 Royal Guards (Beat 1/2)",
       "startSec": 14.5,
-      "endSec": 20,
-      "durationSec": 5.5,
+      "endSec": 17.25,
+      "durationSec": 2.75,
       "observed": {
-        "averageBrightness": 0.356,
-        "warmth": 0.607,
-        "averageMotion": 0.096,
+        "averageBrightness": 0.344,
+        "warmth": 0.563,
+        "averageMotion": 0.085,
         "peakMotion": 0.246,
         "dominantColors": [
-          "#D51906",
-          "#A2230F",
-          "#A05E15",
-          "#612A16"
+          "#7C4B24",
+          "#FFB703",
+          "#1E4C9A"
         ],
-        "frameCount": 3,
-        "representativeFrameUrl": "/analysis/frames/frame_007_15600ms.jpg"
+        "frameCount": 0,
+        "representativeFrameUrl": null
       },
       "inferred": {
         "layout": "palace-hall",
@@ -340,6 +499,64 @@
       ]
     },
     {
+      "id": "SC04_2",
+      "title": "1746 Palace Experiment — 180 Royal Guards (Beat 2/2)",
+      "startSec": 17.25,
+      "endSec": 20,
+      "durationSec": 2.75,
+      "observed": {
+        "averageBrightness": 0.371,
+        "warmth": 0.661,
+        "averageMotion": 0.108,
+        "peakMotion": 0.175,
+        "dominantColors": [
+          "#7C4B24",
+          "#FFB703",
+          "#1E4C9A"
+        ],
+        "frameCount": 0,
+        "representativeFrameUrl": null
+      },
+      "inferred": {
+        "layout": "palace-hall",
+        "camera": "push-in",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "pedestal",
+          "leyden-jar"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura",
+          "shock-flash"
+        ],
+        "characters": [
+          "royal-guard",
+          "royal-guard",
+          "royal-guard",
+          "royal-guard",
+          "spark-cat"
+        ],
+        "transition": "cut",
+        "confidence": 0.93
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-10",
+          "kind": "voice-over",
+          "startSec": 16.25,
+          "endSec": 20
+        }
+      ],
+      "subtitles": []
+    },
+    {
       "id": "SC05",
       "title": "Leyden Jar Empties in One Snap",
       "startSec": 20,
@@ -356,8 +573,8 @@
           "#523219",
           "#677887"
         ],
-        "frameCount": 2,
-        "representativeFrameUrl": "/analysis/frames/frame_010_21500ms.jpg"
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_007_20500ms.jpg"
       },
       "inferred": {
         "layout": "diorama-room",
@@ -409,24 +626,24 @@
       ]
     },
     {
-      "id": "SC06",
-      "title": "Voltaic Pile — Copper & Zinc Battery",
+      "id": "SC06_1",
+      "title": "Voltaic Pile — Copper & Zinc Battery (Beat 1/4)",
       "startSec": 22.5,
-      "endSec": 33,
-      "durationSec": 10.5,
+      "endSec": 25.13,
+      "durationSec": 2.63,
       "observed": {
-        "averageBrightness": 0.229,
-        "warmth": 0.184,
-        "averageMotion": 0.057,
-        "peakMotion": 0.201,
+        "averageBrightness": 0.176,
+        "warmth": 0.046,
+        "averageMotion": 0.035,
+        "peakMotion": 0.105,
         "dominantColors": [
-          "#935404",
-          "#5F2302",
-          "#300D06",
-          "#7A4702"
+          "#211B19",
+          "#4B2508",
+          "#082C58",
+          "#E6B074"
         ],
-        "frameCount": 3,
-        "representativeFrameUrl": "/analysis/frames/frame_012_31380ms.jpg"
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_008_23550ms.jpg"
       },
       "inferred": {
         "layout": "diorama-room",
@@ -467,6 +684,63 @@
           "kind": "voice-over",
           "startSec": 23.5,
           "endSec": 24.25
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 22.55,
+          "endSec": 26.5,
+          "text": "SO YOU STACK COPPER AND ZINC DISCS WITH SALTY PAPER IN BETWEEN."
+        }
+      ]
+    },
+    {
+      "id": "SC06_2",
+      "title": "Voltaic Pile — Copper & Zinc Battery (Beat 2/4)",
+      "startSec": 25.13,
+      "endSec": 27.75,
+      "durationSec": 2.62,
+      "observed": {
+        "averageBrightness": 0.18,
+        "warmth": 0.059,
+        "averageMotion": 0.034,
+        "peakMotion": 0.07,
+        "dominantColors": [
+          "#221D1C",
+          "#492708",
+          "#E7B075",
+          "#646062"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_009_27290ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "pan-left",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "voltaic-pile",
+          "leyden-jar",
+          "copper-spool"
+        ],
+        "vfx": [
+          "wire-glow",
+          "electric-spark",
+          "glow-aura"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
         },
         {
           "id": "aud-vo-15",
@@ -479,12 +753,126 @@
           "kind": "voice-over",
           "startSec": 27.5,
           "endSec": 28.5
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "SC06_3",
+      "title": "Voltaic Pile — Copper & Zinc Battery (Beat 3/4)",
+      "startSec": 27.75,
+      "endSec": 30.38,
+      "durationSec": 2.63,
+      "observed": {
+        "averageBrightness": 0.211,
+        "warmth": 0.153,
+        "averageMotion": 0.055,
+        "peakMotion": 0.183,
+        "dominantColors": [
+          "#935404",
+          "#5F2302",
+          "#300D06",
+          "#7A4702"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_010_30000ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "pan-right",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "voltaic-pile",
+          "leyden-jar",
+          "copper-spool"
+        ],
+        "vfx": [
+          "wire-glow",
+          "electric-spark",
+          "glow-aura"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-16",
+          "kind": "voice-over",
+          "startSec": 27.5,
+          "endSec": 28.5
         },
         {
           "id": "aud-vo-17",
           "kind": "voice-over",
           "startSec": 28.75,
           "endSec": 30.25
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 26.6,
+          "endSec": 30.3,
+          "text": "THIS IS A BATTERY. ITS TRICKLE MAKES A WIRE GLOW."
+        }
+      ]
+    },
+    {
+      "id": "SC06_4",
+      "title": "Voltaic Pile — Copper & Zinc Battery (Beat 4/4)",
+      "startSec": 30.38,
+      "endSec": 33,
+      "durationSec": 2.62,
+      "observed": {
+        "averageBrightness": 0.362,
+        "warmth": 0.506,
+        "averageMotion": 0.111,
+        "peakMotion": 0.201,
+        "dominantColors": [
+          "#E35F02",
+          "#602E02",
+          "#953500",
+          "#A7510C"
+        ],
+        "frameCount": 2,
+        "representativeFrameUrl": "/analysis/frames/frame_012_32650ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "pan-left",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "voltaic-pile",
+          "leyden-jar",
+          "copper-spool"
+        ],
+        "vfx": [
+          "wire-glow",
+          "electric-spark",
+          "glow-aura"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
         },
         {
           "id": "aud-vo-18",
@@ -501,16 +889,6 @@
       ],
       "subtitles": [
         {
-          "startSec": 22.55,
-          "endSec": 26.5,
-          "text": "SO YOU STACK COPPER AND ZINC DISCS WITH SALTY PAPER IN BETWEEN."
-        },
-        {
-          "startSec": 26.6,
-          "endSec": 30.3,
-          "text": "THIS IS A BATTERY. ITS TRICKLE MAKES A WIRE GLOW."
-        },
-        {
           "startSec": 30.4,
           "endSec": 32.95,
           "text": "EXCEPT THE ZINC GETS EATEN, AND THE GLOW DIES."
@@ -518,24 +896,24 @@
       ]
     },
     {
-      "id": "SC07",
-      "title": "Hand-Crank Magnet & Coil Generator",
+      "id": "SC07_1",
+      "title": "Hand-Crank Magnet & Coil Generator (Beat 1/4)",
       "startSec": 33,
-      "endSec": 42.5,
-      "durationSec": 9.5,
+      "endSec": 35.38,
+      "durationSec": 2.38,
       "observed": {
-        "averageBrightness": 0.246,
-        "warmth": 0.203,
-        "averageMotion": 0.064,
-        "peakMotion": 0.265,
+        "averageBrightness": 0.097,
+        "warmth": 0.047,
+        "averageMotion": 0.067,
+        "peakMotion": 0.156,
         "dominantColors": [
           "#0F0C0D",
           "#645C5E",
           "#94755E",
           "#07264D"
         ],
-        "frameCount": 3,
-        "representativeFrameUrl": "/analysis/frames/frame_015_36950ms.jpg"
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_013_34620ms.jpg"
       },
       "inferred": {
         "layout": "diorama-room",
@@ -575,6 +953,123 @@
           "kind": "voice-over",
           "startSec": 34.25,
           "endSec": 36.5
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "SC07_2",
+      "title": "Hand-Crank Magnet & Coil Generator (Beat 2/4)",
+      "startSec": 35.38,
+      "endSec": 37.75,
+      "durationSec": 2.37,
+      "observed": {
+        "averageBrightness": 0.199,
+        "warmth": 0.163,
+        "averageMotion": 0.066,
+        "peakMotion": 0.265,
+        "dominantColors": [
+          "#91651D",
+          "#2D0C02",
+          "#572503",
+          "#725118"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_014_36950ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "pan-left",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "magnet-generator",
+          "hanging-bulb",
+          "wall-clock"
+        ],
+        "vfx": [
+          "cable-pulse",
+          "glow-aura"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.95
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-20",
+          "kind": "voice-over",
+          "startSec": 34.25,
+          "endSec": 36.5
+        },
+        {
+          "id": "aud-vo-21",
+          "kind": "voice-over",
+          "startSec": 37.25,
+          "endSec": 38.5
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 33.05,
+          "endSec": 38.2,
+          "text": "SO YOU SPIN A MAGNET INSIDE A COIL OF WIRE. LIGHT, FOR AS LONG AS YOU TURN."
+        }
+      ]
+    },
+    {
+      "id": "SC07_3",
+      "title": "Hand-Crank Magnet & Coil Generator (Beat 3/4)",
+      "startSec": 37.75,
+      "endSec": 40.13,
+      "durationSec": 2.38,
+      "observed": {
+        "averageBrightness": 0.427,
+        "warmth": 0.39,
+        "averageMotion": 0.053,
+        "peakMotion": 0.106,
+        "dominantColors": [
+          "#7C4B24",
+          "#FFB703",
+          "#1E4C9A"
+        ],
+        "frameCount": 0,
+        "representativeFrameUrl": null
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "pan-right",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "magnet-generator",
+          "hanging-bulb",
+          "wall-clock"
+        ],
+        "vfx": [
+          "cable-pulse",
+          "glow-aura"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.95
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
         },
         {
           "id": "aud-vo-21",
@@ -587,6 +1082,56 @@
           "kind": "voice-over",
           "startSec": 38.75,
           "endSec": 40
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "SC07_4",
+      "title": "Hand-Crank Magnet & Coil Generator (Beat 4/4)",
+      "startSec": 40.13,
+      "endSec": 42.5,
+      "durationSec": 2.37,
+      "observed": {
+        "averageBrightness": 0.263,
+        "warmth": 0.213,
+        "averageMotion": 0.072,
+        "peakMotion": 0.152,
+        "dominantColors": [
+          "#926720",
+          "#2C0C02",
+          "#592703",
+          "#725218"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_015_40300ms.jpg"
+      },
+      "inferred": {
+        "layout": "diorama-room",
+        "camera": "pan-left",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "magnet-generator",
+          "hanging-bulb",
+          "wall-clock"
+        ],
+        "vfx": [
+          "cable-pulse",
+          "glow-aura"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.95
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
         },
         {
           "id": "aud-vo-23",
@@ -603,11 +1148,6 @@
       ],
       "subtitles": [
         {
-          "startSec": 33.05,
-          "endSec": 38.2,
-          "text": "SO YOU SPIN A MAGNET INSIDE A COIL OF WIRE. LIGHT, FOR AS LONG AS YOU TURN."
-        },
-        {
           "startSec": 38.3,
           "endSec": 42.45,
           "text": "THIS IS A GENERATOR. BUT YOUR ARM GIVES OUT BEFORE THE NIGHT DOES."
@@ -615,15 +1155,15 @@
       ]
     },
     {
-      "id": "SC08",
-      "title": "Steam Engine Drive & Town Cutaway Flyout",
+      "id": "SC08_1",
+      "title": "Steam Engine Drive & Town Cutaway Flyout (Beat 1/2)",
       "startSec": 42.5,
-      "endSec": 48.5,
-      "durationSec": 6,
+      "endSec": 45.5,
+      "durationSec": 3,
       "observed": {
-        "averageBrightness": 0.234,
-        "warmth": 0.161,
-        "averageMotion": 0.115,
+        "averageBrightness": 0.327,
+        "warmth": 0.267,
+        "averageMotion": 0.146,
         "peakMotion": 0.278,
         "dominantColors": [
           "#2E0C01",
@@ -631,8 +1171,8 @@
           "#E2AF50",
           "#9D651B"
         ],
-        "frameCount": 3,
-        "representativeFrameUrl": "/analysis/frames/frame_018_45000ms.jpg"
+        "frameCount": 2,
+        "representativeFrameUrl": "/analysis/frames/frame_017_45000ms.jpg"
       },
       "inferred": {
         "layout": "flyout-world",
@@ -672,6 +1212,62 @@
           "kind": "voice-over",
           "startSec": 45,
           "endSec": 47.25
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "SC08_2",
+      "title": "Steam Engine Drive & Town Cutaway Flyout (Beat 2/2)",
+      "startSec": 45.5,
+      "endSec": 48.5,
+      "durationSec": 3,
+      "observed": {
+        "averageBrightness": 0.141,
+        "warmth": 0.055,
+        "averageMotion": 0.084,
+        "peakMotion": 0.182,
+        "dominantColors": [
+          "#110D0E",
+          "#502B17",
+          "#15284A",
+          "#5A5051"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_018_46480ms.jpg"
+      },
+      "inferred": {
+        "layout": "flyout-world",
+        "camera": "pan-left",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "workbench",
+          "magnet-generator",
+          "steam-engine",
+          "hanging-bulb"
+        ],
+        "vfx": [
+          "steam-puff",
+          "cable-pulse"
+        ],
+        "characters": [
+          "inventor"
+        ],
+        "transition": "cut",
+        "confidence": 0.95
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-26",
+          "kind": "voice-over",
+          "startSec": 45,
+          "endSec": 47.25
         },
         {
           "id": "aud-vo-27",
@@ -689,24 +1285,24 @@
       ]
     },
     {
-      "id": "SC09",
-      "title": "Alternating Current Power Lines & Humming Transformer",
+      "id": "SC09_1",
+      "title": "Alternating Current Power Lines & Humming Transformer (Beat 1/4)",
       "startSec": 48.5,
-      "endSec": 59.5,
-      "durationSec": 11,
+      "endSec": 51.25,
+      "durationSec": 2.75,
       "observed": {
-        "averageBrightness": 0.145,
-        "warmth": -0.034,
-        "averageMotion": 0.062,
-        "peakMotion": 0.181,
+        "averageBrightness": 0.094,
+        "warmth": -0.085,
+        "averageMotion": 0.06,
+        "peakMotion": 0.157,
         "dominantColors": [
           "#050622",
           "#041245",
           "#5C545D",
           "#5B2F32"
         ],
-        "frameCount": 6,
-        "representativeFrameUrl": "/analysis/frames/frame_023_53020ms.jpg"
+        "frameCount": 2,
+        "representativeFrameUrl": "/analysis/frames/frame_020_50430ms.jpg"
       },
       "inferred": {
         "layout": "power-street",
@@ -745,12 +1341,116 @@
           "kind": "voice-over",
           "startSec": 50.25,
           "endSec": 51.25
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 48.6,
+          "endSec": 53.8,
+          "text": "SO YOU MAKE THE CURRENT SWING BACK AND FORTH. A BOX ON THE POLE SENDS IT FOR MILES."
+        }
+      ]
+    },
+    {
+      "id": "SC09_2",
+      "title": "Alternating Current Power Lines & Humming Transformer (Beat 2/4)",
+      "startSec": 51.25,
+      "endSec": 54,
+      "durationSec": 2.75,
+      "observed": {
+        "averageBrightness": 0.158,
+        "warmth": -0.018,
+        "averageMotion": 0.098,
+        "peakMotion": 0.181,
+        "dominantColors": [
+          "#0E0B18",
+          "#061247",
+          "#4F5253",
+          "#68342B"
+        ],
+        "frameCount": 2,
+        "representativeFrameUrl": "/analysis/frames/frame_022_53020ms.jpg"
+      },
+      "inferred": {
+        "layout": "power-street",
+        "camera": "pan-right",
+        "lightingMood": "cool-moonlit-night",
+        "props": [
+          "power-pole",
+          "transformer-box",
+          "picket-fence"
+        ],
+        "vfx": [
+          "ac-wave",
+          "hum-rings"
+        ],
+        "characters": [
+          "spark-cat"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
         },
         {
           "id": "aud-vo-30",
           "kind": "voice-over",
           "startSec": 51.5,
           "endSec": 53.75
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "SC09_3",
+      "title": "Alternating Current Power Lines & Humming Transformer (Beat 3/4)",
+      "startSec": 54,
+      "endSec": 56.75,
+      "durationSec": 2.75,
+      "observed": {
+        "averageBrightness": 0.157,
+        "warmth": -0.027,
+        "averageMotion": 0.072,
+        "peakMotion": 0.16,
+        "dominantColors": [
+          "#0A0A1B",
+          "#0C1946",
+          "#6C2F27",
+          "#5A5B60"
+        ],
+        "frameCount": 2,
+        "representativeFrameUrl": "/analysis/frames/frame_024_55850ms.jpg"
+      },
+      "inferred": {
+        "layout": "power-street",
+        "camera": "pan-left",
+        "lightingMood": "cool-moonlit-night",
+        "props": [
+          "power-pole",
+          "transformer-box",
+          "picket-fence"
+        ],
+        "vfx": [
+          "ac-wave",
+          "hum-rings"
+        ],
+        "characters": [
+          "spark-cat"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
         },
         {
           "id": "aud-vo-31",
@@ -763,6 +1463,61 @@
           "kind": "voice-over",
           "startSec": 55.75,
           "endSec": 56.5
+        }
+      ],
+      "subtitles": [
+        {
+          "startSec": 53.9,
+          "endSec": 59.4,
+          "text": "THAT HUM FROM THE POLE BOX ISN'T A FAULT. IT'S THE CURRENT TURNING, A HUNDRED TIMES A SECOND."
+        }
+      ]
+    },
+    {
+      "id": "SC09_4",
+      "title": "Alternating Current Power Lines & Humming Transformer (Beat 4/4)",
+      "startSec": 56.75,
+      "endSec": 59.5,
+      "durationSec": 2.75,
+      "observed": {
+        "averageBrightness": 0.18,
+        "warmth": 0.002,
+        "averageMotion": 0.015,
+        "peakMotion": 0.02,
+        "dominantColors": [
+          "#110F22",
+          "#0F1949",
+          "#6C3123",
+          "#F9DA9C"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_025_58120ms.jpg"
+      },
+      "inferred": {
+        "layout": "power-street",
+        "camera": "pan-right",
+        "lightingMood": "cool-moonlit-night",
+        "props": [
+          "power-pole",
+          "transformer-box",
+          "picket-fence"
+        ],
+        "vfx": [
+          "ac-wave",
+          "hum-rings"
+        ],
+        "characters": [
+          "spark-cat"
+        ],
+        "transition": "cut",
+        "confidence": 0.94
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
         },
         {
           "id": "aud-vo-33",
@@ -777,38 +1532,27 @@
           "endSec": 59.25
         }
       ],
-      "subtitles": [
-        {
-          "startSec": 48.6,
-          "endSec": 53.8,
-          "text": "SO YOU MAKE THE CURRENT SWING BACK AND FORTH. A BOX ON THE POLE SENDS IT FOR MILES."
-        },
-        {
-          "startSec": 53.9,
-          "endSec": 59.4,
-          "text": "THAT HUM FROM THE POLE BOX ISN'T A FAULT. IT'S THE CURRENT TURNING, A HUNDRED TIMES A SECOND."
-        }
-      ]
+      "subtitles": []
     },
     {
-      "id": "SC10",
-      "title": "Everyday Electric Homes — Lamp, Fridge & Royal Bedroom",
+      "id": "SC10_1",
+      "title": "Everyday Electric Homes — Lamp, Fridge & Royal Bedroom (Beat 1/2)",
       "startSec": 59.5,
-      "endSec": 63.5,
-      "durationSec": 4,
+      "endSec": 61.5,
+      "durationSec": 2,
       "observed": {
-        "averageBrightness": 0.294,
-        "warmth": 0.181,
-        "averageMotion": 0.177,
-        "peakMotion": 0.369,
+        "averageBrightness": 0.312,
+        "warmth": 0.197,
+        "averageMotion": 0.183,
+        "peakMotion": 0.272,
         "dominantColors": [
           "#652904",
           "#615523",
           "#A05D12",
           "#EF9A12"
         ],
-        "frameCount": 2,
-        "representativeFrameUrl": "/analysis/frames/frame_027_62210ms.jpg"
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_026_60750ms.jpg"
       },
       "inferred": {
         "layout": "royal-bedroom",
@@ -847,6 +1591,55 @@
           "kind": "voice-over",
           "startSec": 61,
           "endSec": 61.5
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "SC10_2",
+      "title": "Everyday Electric Homes — Lamp, Fridge & Royal Bedroom (Beat 2/2)",
+      "startSec": 61.5,
+      "endSec": 63.5,
+      "durationSec": 2,
+      "observed": {
+        "averageBrightness": 0.277,
+        "warmth": 0.164,
+        "averageMotion": 0.17,
+        "peakMotion": 0.369,
+        "dominantColors": [
+          "#57170D",
+          "#30040A",
+          "#932E06",
+          "#A35714"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_027_62210ms.jpg"
+      },
+      "inferred": {
+        "layout": "royal-bedroom",
+        "camera": "pan-right",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "royal-bed",
+          "table-lamp",
+          "fridge"
+        ],
+        "vfx": [
+          "glow-aura"
+        ],
+        "characters": [
+          "president",
+          "first-lady"
+        ],
+        "transition": "cut",
+        "confidence": 0.92
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
         },
         {
           "id": "aud-vo-37",
@@ -870,24 +1663,23 @@
       ]
     },
     {
-      "id": "SC11",
-      "title": "Elektron — Greek for Amber (Illuminated Finale)",
+      "id": "SC11_1",
+      "title": "Elektron — Greek for Amber (Illuminated Finale) (Beat 1/3)",
       "startSec": 63.5,
-      "endSec": 69.53,
-      "durationSec": 6.03,
+      "endSec": 65.51,
+      "durationSec": 2.01,
       "observed": {
-        "averageBrightness": 0.267,
-        "warmth": 0.23,
-        "averageMotion": 0.095,
+        "averageBrightness": 0.197,
+        "warmth": 0.196,
+        "averageMotion": 0.096,
         "peakMotion": 0.18,
         "dominantColors": [
-          "#140C07",
-          "#552209",
-          "#6E4F1E",
-          "#95631D"
+          "#7C4B24",
+          "#FFB703",
+          "#1E4C9A"
         ],
-        "frameCount": 1,
-        "representativeFrameUrl": "/analysis/frames/frame_028_65780ms.jpg"
+        "frameCount": 0,
+        "representativeFrameUrl": null
       },
       "inferred": {
         "layout": "dresser-closeup",
@@ -928,18 +1720,69 @@
           "kind": "voice-over",
           "startSec": 65,
           "endSec": 66.75
+        }
+      ],
+      "subtitles": []
+    },
+    {
+      "id": "SC11_2",
+      "title": "Elektron — Greek for Amber (Illuminated Finale) (Beat 2/3)",
+      "startSec": 65.51,
+      "endSec": 67.52,
+      "durationSec": 2.01,
+      "observed": {
+        "averageBrightness": 0.295,
+        "warmth": 0.256,
+        "averageMotion": 0.132,
+        "peakMotion": 0.156,
+        "dominantColors": [
+          "#140C07",
+          "#552209",
+          "#6E4F1E",
+          "#95631D"
+        ],
+        "frameCount": 1,
+        "representativeFrameUrl": "/analysis/frames/frame_028_65780ms.jpg"
+      },
+      "inferred": {
+        "layout": "dresser-closeup",
+        "camera": "pan-left",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "dresser",
+          "magnet-generator",
+          "leyden-jar",
+          "amber-stone",
+          "table-lamp"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura"
+        ],
+        "characters": [
+          "spark-cat"
+        ],
+        "transition": "cut",
+        "confidence": 0.95
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-40",
+          "kind": "voice-over",
+          "startSec": 65,
+          "endSec": 66.75
         },
         {
           "id": "aud-vo-41",
           "kind": "voice-over",
           "startSec": 67,
           "endSec": 67.5
-        },
-        {
-          "id": "aud-vo-42",
-          "kind": "voice-over",
-          "startSec": 67.75,
-          "endSec": 69
         }
       ],
       "subtitles": [
@@ -949,11 +1792,67 @@
           "text": "CONGRATULATIONS, YOU HAVE INVENTED ELECTRICITY. ELEKTRON. GREEK FOR AMBER."
         }
       ]
+    },
+    {
+      "id": "SC11_3",
+      "title": "Elektron — Greek for Amber (Illuminated Finale) (Beat 3/3)",
+      "startSec": 67.52,
+      "endSec": 69.53,
+      "durationSec": 2.01,
+      "observed": {
+        "averageBrightness": 0.346,
+        "warmth": 0.252,
+        "averageMotion": 0.046,
+        "peakMotion": 0.051,
+        "dominantColors": [
+          "#7C4B24",
+          "#FFB703",
+          "#1E4C9A"
+        ],
+        "frameCount": 0,
+        "representativeFrameUrl": null
+      },
+      "inferred": {
+        "layout": "dresser-closeup",
+        "camera": "pan-right",
+        "lightingMood": "warm-amber-diorama",
+        "props": [
+          "dresser",
+          "magnet-generator",
+          "leyden-jar",
+          "amber-stone",
+          "table-lamp"
+        ],
+        "vfx": [
+          "electric-spark",
+          "glow-aura"
+        ],
+        "characters": [
+          "spark-cat"
+        ],
+        "transition": "cut",
+        "confidence": 0.95
+      },
+      "audioEvents": [
+        {
+          "id": "aud-bgm-main",
+          "kind": "music",
+          "startSec": 0,
+          "endSec": 69.53
+        },
+        {
+          "id": "aud-vo-42",
+          "kind": "voice-over",
+          "startSec": 67.75,
+          "endSec": 69
+        }
+      ],
+      "subtitles": []
     }
   ],
   "audio": {
     "hasAudio": true,
-    "extractedWavPath": "/app/applet/analysis/reference-audio.wav",
+    "extractedWavPath": "D:\\07. RenderVidTool\\Studio2D\\analysis\\reference-audio.wav",
     "extractedWavUrl": "/analysis/reference-audio.wav",
     "meanVolumeDb": -17.9,
     "maxVolumeDb": -1.9,
@@ -981,7 +1880,7 @@
       },
       {
         "timeSec": 1.25,
-        "rms": 0.1631
+        "rms": 0.163
       },
       {
         "timeSec": 1.5,
@@ -1049,7 +1948,7 @@
       },
       {
         "timeSec": 5.5,
-        "rms": 0.1405
+        "rms": 0.1406
       },
       {
         "timeSec": 5.75,
@@ -1605,7 +2504,7 @@
       },
       {
         "timeSec": 40.25,
-        "rms": 0.1304
+        "rms": 0.1303
       },
       {
         "timeSec": 40.5,
@@ -1613,7 +2512,7 @@
       },
       {
         "timeSec": 40.75,
-        "rms": 0.1805
+        "rms": 0.1806
       },
       {
         "timeSec": 41,
@@ -1641,7 +2540,7 @@
       },
       {
         "timeSec": 42.5,
-        "rms": 0.028
+        "rms": 0.0279
       },
       {
         "timeSec": 42.75,
@@ -1813,11 +2712,11 @@
       },
       {
         "timeSec": 53.25,
-        "rms": 0.1601
+        "rms": 0.1602
       },
       {
         "timeSec": 53.5,
-        "rms": 0.1604
+        "rms": 0.1605
       },
       {
         "timeSec": 53.75,
@@ -1941,7 +2840,7 @@
       },
       {
         "timeSec": 61.25,
-        "rms": 0.1265
+        "rms": 0.1264
       },
       {
         "timeSec": 61.5,
@@ -2290,7 +3189,7 @@
         "startSec": 40.25,
         "endSec": 41.5,
         "meanRms": 0.147,
-        "peakRms": 0.18,
+        "peakRms": 0.181,
         "confidence": 0.78
       },
       {
@@ -2407,7 +3306,7 @@
         "startSec": 61,
         "endSec": 61.5,
         "meanRms": 0.125,
-        "peakRms": 0.127,
+        "peakRms": 0.126,
         "confidence": 0.78
       },
       {

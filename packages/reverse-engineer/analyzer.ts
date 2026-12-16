@@ -794,6 +794,65 @@ export function buildElectricityDioramaBlueprint(
     })),
   ];
 
+  const subdividedScenes: BlueprintSceneDef[] = [];
+  const subPresets: Array<BlueprintSceneDef['camera']['preset']> = ['push-in', 'pan-right', 'pull-out', 'pan-left'];
+  for (const sc of scenes) {
+    if (sc.durationSec <= 3.8) {
+      subdividedScenes.push(sc);
+      continue;
+    }
+    const parts = Math.max(2, Math.ceil(sc.durationSec / 3.0));
+    const step = sc.durationSec / parts;
+    for (let k = 0; k < parts; k += 1) {
+      const sStart = Number((sc.startSec + step * k).toFixed(2));
+      const sEnd = k === parts - 1 ? sc.endSec : Number((sc.startSec + step * (k + 1)).toFixed(2));
+      const sId = `${sc.id}_${k + 1}`;
+      const isCloseSub = k % 2 === 1;
+      subdividedScenes.push({
+        ...sc,
+        id: sId,
+        title: `${sc.title} (Beat ${k + 1}/${parts})`,
+        startSec: sStart,
+        endSec: sEnd,
+        durationSec: Number(Math.max(0.5, sEnd - sStart).toFixed(2)),
+        transition: k === 0 ? sc.transition : 'cut',
+        camera: {
+          ...sc.camera,
+          preset: k === 0 ? sc.camera.preset : subPresets[(k + subdividedScenes.length) % subPresets.length]!,
+        },
+        characters: sc.characters.map((ch) => ({
+          ...ch,
+          scale: isCloseSub ? Number((ch.scale * 1.22).toFixed(2)) : ch.scale,
+        })),
+      });
+    }
+  }
+
+  for (const sub of subtitles) {
+    const mid = (sub.startSec + sub.endSec) / 2;
+    const owner =
+      subdividedScenes.find((s) => mid >= s.startSec && mid < s.endSec) ?? subdividedScenes[subdividedScenes.length - 1];
+    if (owner) sub.sceneId = owner.id;
+  }
+
+  const expandedAnimations: typeof animations = [];
+  for (const anim of animations) {
+    const matchingSubs = subdividedScenes.filter(
+      (s) => s.id === anim.sceneId || s.id.startsWith(`${anim.sceneId}_`),
+    );
+    if (matchingSubs.length === 0) {
+      expandedAnimations.push(anim);
+      continue;
+    }
+    matchingSubs.forEach((subSc, mIdx) => {
+      expandedAnimations.push({
+        ...anim,
+        id: matchingSubs.length === 1 ? anim.id : `${anim.id}-sub${mIdx + 1}`,
+        sceneId: subSc.id,
+      });
+    });
+  }
+
   return {
     metadata: {
       blueprintVersion: BLUEPRINT_SPEC_VERSION,
@@ -829,8 +888,8 @@ export function buildElectricityDioramaBlueprint(
     },
     assetManifest,
     characters,
-    scenes,
-    animations,
+    scenes: subdividedScenes,
+    animations: expandedAnimations,
     audio: audioTimeline,
     subtitles,
     rendering: {
@@ -1035,6 +1094,47 @@ function buildGenericBlueprintFromAnalysis(
     animation: 'pop',
   }));
 
+  const subdividedScenes: BlueprintSceneDef[] = [];
+  const subPresets: Array<BlueprintSceneDef['camera']['preset']> = ['push-in', 'pan-right', 'pull-out', 'pan-left'];
+  for (const sc of scenes) {
+    if (sc.durationSec <= 3.8) {
+      subdividedScenes.push(sc);
+      continue;
+    }
+    const parts = Math.max(2, Math.ceil(sc.durationSec / 3.0));
+    const step = sc.durationSec / parts;
+    for (let k = 0; k < parts; k += 1) {
+      const sStart = Number((sc.startSec + step * k).toFixed(2));
+      const sEnd = k === parts - 1 ? sc.endSec : Number((sc.startSec + step * (k + 1)).toFixed(2));
+      const sId = `${sc.id}_${k + 1}`;
+      const isCloseSub = k % 2 === 1;
+      subdividedScenes.push({
+        ...sc,
+        id: sId,
+        title: `${sc.title} (Beat ${k + 1}/${parts})`,
+        startSec: sStart,
+        endSec: sEnd,
+        durationSec: Number(Math.max(0.5, sEnd - sStart).toFixed(2)),
+        transition: k === 0 ? sc.transition : 'cut',
+        camera: {
+          ...sc.camera,
+          preset: k === 0 ? sc.camera.preset : subPresets[(k + subdividedScenes.length) % subPresets.length]!,
+        },
+        characters: sc.characters.map((ch) => ({
+          ...ch,
+          scale: isCloseSub ? Number((ch.scale * 1.22).toFixed(2)) : ch.scale,
+        })),
+      });
+    }
+  }
+
+  for (const sub of subtitles) {
+    const mid = (sub.startSec + sub.endSec) / 2;
+    const owner =
+      subdividedScenes.find((s) => mid >= s.startSec && mid < s.endSec) ?? subdividedScenes[subdividedScenes.length - 1];
+    if (owner) sub.sceneId = owner.id;
+  }
+
   return {
     metadata: {
       blueprintVersion: BLUEPRINT_SPEC_VERSION,
@@ -1069,7 +1169,7 @@ function buildGenericBlueprintFromAnalysis(
     },
     assetManifest,
     characters,
-    scenes,
+    scenes: subdividedScenes,
     animations: [],
     audio: audioEvents,
     subtitles,
@@ -1241,7 +1341,20 @@ export async function analyzeReferenceVideo(params: {
       };
     });
   } else {
-    const boundaries = [0, ...extraction.sceneCutTimes, meta.durationSec];
+    const rawBoundaries = [0, ...extraction.sceneCutTimes, meta.durationSec];
+    const boundaries: number[] = [0];
+    for (let i = 0; i < rawBoundaries.length - 1; i += 1) {
+      const a = rawBoundaries[i]!;
+      const b = rawBoundaries[i + 1]!;
+      const span = b - a;
+      if (span > 3.8) {
+        const subCount = Math.ceil(span / 3.0);
+        for (let k = 1; k < subCount; k += 1) {
+          boundaries.push(Number((a + (span * k) / subCount).toFixed(2)));
+        }
+      }
+      boundaries.push(b);
+    }
     sceneBreakdown = boundaries.slice(0, -1).map((startSec, idx) => {
       const endSec = boundaries[idx + 1]!;
       const durationSec = Number(Math.max(0.5, endSec - startSec).toFixed(2));

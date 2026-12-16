@@ -2,12 +2,12 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import { promisify } from 'node:util';
 import type { AudioLineMeta, Timeline } from '../core/index.js';
+import { getFfmpegBinSafe } from '../reverse-engineer/probe.js';
 
 const execFileAsync = promisify(execFile);
 
 export function getFfmpegBin(): string {
-  const custom = process.env.FFMPEG_PATH?.trim();
-  return custom && fs.existsSync(custom) ? custom : 'ffmpeg';
+  return getFfmpegBinSafe();
 }
 
 export async function checkFfmpegAvailable(): Promise<boolean> {

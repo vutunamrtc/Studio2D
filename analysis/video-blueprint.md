@@ -422,36 +422,36 @@ fonts:
 ## E. Scene Definitions
 
 ```yaml blueprint:scenes
-- id: SC01
-  title: Amber & Cat Static Spark in Dark Room
+- id: SC01_1
+  title: Amber & Cat Static Spark in Dark Room (Beat 1/3)
   startSec: 0
-  endSec: 6.5
-  durationSec: 6.5
+  endSec: 2.17
+  durationSec: 2.17
   layout: diorama-room
   backgroundAssetId: bg-workshop-room
   backgroundPreset: room
   camera:
     preset: push-in
-    from:
+    from: &a1
       - 0
       - 2.7
       - 5.9
-    to:
+    to: &a2
       - 0.1
       - 2.25
       - 4.9
-    target:
+    target: &a3
       - 0
       - 0.85
       - 0.35
     fov: 38
     dof: false
     dofFocusDistance: 5.2
-  lighting:
+  lighting: &a4
     ambientIntensity: 0.28
     keyIntensity: 1.2
     dimFactor: 0.62
-  layers:
+  layers: &a5
     - background
     - rug-floor
     - characters
@@ -461,7 +461,7 @@ fonts:
   characters:
     - actorId: sc01-inventor
       characterId: inventor
-      position:
+      position: &a6
         - -0.35
         - 0
         - 0.15
@@ -473,7 +473,7 @@ fonts:
       layer: 2
     - actorId: sc01-cat
       characterId: spark-cat
-      position:
+      position: &a7
         - 0.55
         - 0.04
         - 0.55
@@ -483,7 +483,7 @@ fonts:
       emotion: calm
       opacity: 1
       layer: 2
-  objects:
+  objects: &a8
     - id: sc01-rug
       assetId: prop-rug
       model: rug
@@ -533,7 +533,7 @@ fonts:
       spinSpeed: 0
       visible: true
       layer: 2
-  vfx:
+  vfx: &a9
     - id: sc01-spark
       type: electric-spark
       from:
@@ -578,41 +578,127 @@ fonts:
       intensity: 1.4
   transition: cut
   transitionDurationSec: 0.15
-  provenance:
+  provenance: &a10
     timing: observed
     visuals: observed
     camera: observed
     confidence: 0.94
-- id: SC02
-  title: Spinning Sulfur Globe Static Machine
+- id: SC01_2
+  title: Amber & Cat Static Spark in Dark Room (Beat 2/3)
+  startSec: 2.17
+  endSec: 4.33
+  durationSec: 2.16
+  layout: diorama-room
+  backgroundAssetId: bg-workshop-room
+  backgroundPreset: room
+  camera:
+    preset: pull-out
+    from: *a1
+    to: *a2
+    target: *a3
+    fov: 38
+    dof: false
+    dofFocusDistance: 5.2
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a4
+  layers: *a5
+  characters:
+    - actorId: sc01-inventor
+      characterId: inventor
+      position: *a6
+      scale: 1.28
+      facing: right
+      pose: kneel
+      emotion: calm
+      opacity: 1
+      layer: 2
+    - actorId: sc01-cat
+      characterId: spark-cat
+      position: *a7
+      scale: 0.76
+      facing: left
+      pose: sit
+      emotion: calm
+      opacity: 1
+      layer: 2
+  objects: *a8
+  vfx: *a9
+  transition: cut
+  transitionDurationSec: 0.15
+  provenance: *a10
+- id: SC01_3
+  title: Amber & Cat Static Spark in Dark Room (Beat 3/3)
+  startSec: 4.33
+  endSec: 6.5
+  durationSec: 2.17
+  layout: diorama-room
+  backgroundAssetId: bg-workshop-room
+  backgroundPreset: room
+  camera:
+    preset: push-in
+    from: *a1
+    to: *a2
+    target: *a3
+    fov: 38
+    dof: false
+    dofFocusDistance: 5.2
+  lighting: *a4
+  layers: *a5
+  characters:
+    - actorId: sc01-inventor
+      characterId: inventor
+      position: *a6
+      scale: 1.05
+      facing: right
+      pose: kneel
+      emotion: calm
+      opacity: 1
+      layer: 2
+    - actorId: sc01-cat
+      characterId: spark-cat
+      position: *a7
+      scale: 0.62
+      facing: left
+      pose: sit
+      emotion: calm
+      opacity: 1
+      layer: 2
+  objects: *a8
+  vfx: *a9
+  transition: cut
+  transitionDurationSec: 0.15
+  provenance: *a10
+- id: SC02_1
+  title: Spinning Sulfur Globe Static Machine (Beat 1/2)
   startSec: 6.5
-  endSec: 12
-  durationSec: 5.5
+  endSec: 9.25
+  durationSec: 2.75
   layout: diorama-room
   backgroundAssetId: bg-workshop-room
   backgroundPreset: room
   camera:
     preset: shake
-    from:
+    from: &a11
       - 0.05
       - 1.85
       - 4.7
-    to:
+    to: &a12
       - -0.08
       - 1.78
       - 4.15
-    target:
+    target: &a13
       - -0.15
       - 1.15
       - 0.35
     fov: 36
     dof: false
     dofFocusDistance: 4.5
-  lighting:
+  lighting: &a14
     ambientIntensity: 0.42
     keyIntensity: 1.85
     dimFactor: 0.95
-  layers:
+  layers: &a15
     - background
     - workbench
     - characters
@@ -622,7 +708,7 @@ fonts:
   characters:
     - actorId: sc02-inventor
       characterId: inventor
-      position:
+      position: &a16
         - -0.05
         - 0
         - -0.35
@@ -632,7 +718,7 @@ fonts:
       emotion: determined
       opacity: 1
       layer: 1
-  objects:
+  objects: &a17
     - id: sc02-desk
       assetId: prop-workbench
       model: workbench
@@ -683,7 +769,7 @@ fonts:
       spinSpeed: 0
       visible: true
       layer: 0
-  vfx:
+  vfx: &a18
     - id: sc02-spark
       type: electric-spark
       from:
@@ -728,11 +814,46 @@ fonts:
       intensity: 2.6
   transition: cut
   transitionDurationSec: 0.15
-  provenance:
+  provenance: &a19
     timing: observed
     visuals: observed
     camera: observed
     confidence: 0.94
+- id: SC02_2
+  title: Spinning Sulfur Globe Static Machine (Beat 2/2)
+  startSec: 9.25
+  endSec: 12
+  durationSec: 2.75
+  layout: diorama-room
+  backgroundAssetId: bg-workshop-room
+  backgroundPreset: room
+  camera:
+    preset: pan-right
+    from: *a11
+    to: *a12
+    target: *a13
+    fov: 36
+    dof: false
+    dofFocusDistance: 4.5
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a14
+  layers: *a15
+  characters:
+    - actorId: sc02-inventor
+      characterId: inventor
+      position: *a16
+      scale: 1.32
+      facing: right
+      pose: crank
+      emotion: determined
+      opacity: 1
+      layer: 1
+  objects: *a17
+  vfx: *a18
+  transition: cut
+  transitionDurationSec: 0.15
+  provenance: *a19
 - id: SC03
   title: Catching Sparks in the Leyden Jar
   startSec: 12
@@ -897,41 +1018,41 @@ fonts:
     visuals: observed
     camera: observed
     confidence: 0.94
-- id: SC04
-  title: 1746 Palace Experiment — 180 Royal Guards
+- id: SC04_1
+  title: 1746 Palace Experiment — 180 Royal Guards (Beat 1/2)
   startSec: 14.5
-  endSec: 20
-  durationSec: 5.5
+  endSec: 17.25
+  durationSec: 2.75
   layout: palace-hall
   backgroundAssetId: bg-palace-hall
   backgroundPreset: palace
   camera:
     preset: crane-out
-    from:
+    from: &a20
       - 0.35
       - 2.15
       - 4.6
-    to:
+    to: &a21
       - 2.85
       - 3.35
       - 7.6
-    target:
+    target: &a22
       - -0.1
       - 1.1
       - 0.2
-    targetTo:
+    targetTo: &a23
       - 0.6
       - 1
       - -0.4
     fov: 40
     dof: false
     dofFocusDistance: 6.2
-  lighting:
+  lighting: &a24
     ambientIntensity: 0.55
     keyIntensity: 2.1
     keyColor: "#FFE4A3"
     dimFactor: 1.05
-  layers:
+  layers: &a25
     - palace-architecture
     - red-carpet
     - pedestal
@@ -941,7 +1062,7 @@ fonts:
   characters:
     - actorId: sc04-guard-1
       characterId: royal-guard
-      position:
+      position: &a26
         - -0.45
         - 0
         - -0.3
@@ -953,7 +1074,7 @@ fonts:
       layer: 2
     - actorId: sc04-guard-2
       characterId: royal-guard
-      position:
+      position: &a27
         - 0.45
         - 0
         - -0.15
@@ -965,7 +1086,7 @@ fonts:
       layer: 2
     - actorId: sc04-guard-3
       characterId: royal-guard
-      position:
+      position: &a28
         - 1.35
         - 0
         - 0.05
@@ -977,7 +1098,7 @@ fonts:
       layer: 2
     - actorId: sc04-guard-4
       characterId: royal-guard
-      position:
+      position: &a29
         - 2.25
         - 0
         - 0.25
@@ -989,7 +1110,7 @@ fonts:
       layer: 2
     - actorId: sc04-cat
       characterId: spark-cat
-      position:
+      position: &a30
         - 2.9
         - 0.04
         - 0.52
@@ -999,7 +1120,7 @@ fonts:
       emotion: surprised
       opacity: 1
       layer: 2
-  objects:
+  objects: &a31
     - id: sc04-pedestal
       assetId: prop-pedestal
       model: pedestal
@@ -1033,7 +1154,7 @@ fonts:
       spinSpeed: 0
       visible: true
       layer: 2
-  vfx:
+  vfx: &a32
     - id: sc04-chain-spark
       type: electric-spark
       from:
@@ -1078,11 +1199,83 @@ fonts:
       intensity: 3.2
   transition: crossfade
   transitionDurationSec: 0.35
-  provenance:
+  provenance: &a33
     timing: observed
     visuals: observed
     camera: observed
     confidence: 0.93
+- id: SC04_2
+  title: 1746 Palace Experiment — 180 Royal Guards (Beat 2/2)
+  startSec: 17.25
+  endSec: 20
+  durationSec: 2.75
+  layout: palace-hall
+  backgroundAssetId: bg-palace-hall
+  backgroundPreset: palace
+  camera:
+    preset: push-in
+    from: *a20
+    to: *a21
+    target: *a22
+    targetTo: *a23
+    fov: 40
+    dof: false
+    dofFocusDistance: 6.2
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a24
+  layers: *a25
+  characters:
+    - actorId: sc04-guard-1
+      characterId: royal-guard
+      position: *a26
+      scale: 1.16
+      facing: left
+      pose: guard-stand
+      emotion: neutral
+      opacity: 1
+      layer: 2
+    - actorId: sc04-guard-2
+      characterId: royal-guard
+      position: *a27
+      scale: 1.16
+      facing: left
+      pose: guard-stand
+      emotion: angry
+      opacity: 1
+      layer: 2
+    - actorId: sc04-guard-3
+      characterId: royal-guard
+      position: *a28
+      scale: 1.16
+      facing: left
+      pose: guard-stand
+      emotion: angry
+      opacity: 1
+      layer: 2
+    - actorId: sc04-guard-4
+      characterId: royal-guard
+      position: *a29
+      scale: 1.16
+      facing: left
+      pose: guard-stand
+      emotion: angry
+      opacity: 1
+      layer: 2
+    - actorId: sc04-cat
+      characterId: spark-cat
+      position: *a30
+      scale: 0.63
+      facing: left
+      pose: sit
+      emotion: surprised
+      opacity: 1
+      layer: 2
+  objects: *a31
+  vfx: *a32
+  transition: cut
+  transitionDurationSec: 0.35
+  provenance: *a33
 - id: SC05
   title: Leyden Jar Empties in One Snap
   startSec: 20
@@ -1244,41 +1437,41 @@ fonts:
     visuals: observed
     camera: observed
     confidence: 0.94
-- id: SC06
-  title: Voltaic Pile — Copper & Zinc Battery
+- id: SC06_1
+  title: Voltaic Pile — Copper & Zinc Battery (Beat 1/4)
   startSec: 22.5
-  endSec: 33
-  durationSec: 10.5
+  endSec: 25.13
+  durationSec: 2.63
   layout: diorama-room
   backgroundAssetId: bg-workshop-room
   backgroundPreset: room
   camera:
     preset: zoom-to-prop
-    from:
+    from: &a34
       - 0
       - 1.88
       - 4.75
-    to:
+    to: &a35
       - -0.38
       - 1.45
       - 3.05
-    target:
+    target: &a36
       - -0.15
       - 1.12
       - 0.55
-    targetTo:
+    targetTo: &a37
       - -0.42
       - 1.15
       - 0.62
     fov: 35
     dof: true
     dofFocusDistance: 3.4
-  lighting:
+  lighting: &a38
     ambientIntensity: 0.4
     keyIntensity: 1.85
     keyColor: "#FFD580"
     dimFactor: 0.95
-  layers:
+  layers: &a39
     - background
     - workbench
     - characters
@@ -1288,7 +1481,7 @@ fonts:
   characters:
     - actorId: sc06-inventor
       characterId: inventor
-      position:
+      position: &a40
         - -0.08
         - 0
         - -0.35
@@ -1298,7 +1491,7 @@ fonts:
       emotion: determined
       opacity: 1
       layer: 1
-  objects:
+  objects: &a41
     - id: sc06-desk
       assetId: prop-workbench
       model: workbench
@@ -1366,7 +1559,7 @@ fonts:
       spinSpeed: 0
       visible: true
       layer: 2
-  vfx:
+  vfx: &a42
     - id: sc06-wire
       type: wire-glow
       from:
@@ -1411,42 +1604,148 @@ fonts:
       intensity: 3.2
   transition: cut
   transitionDurationSec: 0.2
-  provenance:
+  provenance: &a43
     timing: observed
     visuals: observed
     camera: observed
     confidence: 0.94
-- id: SC07
-  title: Hand-Crank Magnet & Coil Generator
+- id: SC06_2
+  title: Voltaic Pile — Copper & Zinc Battery (Beat 2/4)
+  startSec: 25.13
+  endSec: 27.75
+  durationSec: 2.62
+  layout: diorama-room
+  backgroundAssetId: bg-workshop-room
+  backgroundPreset: room
+  camera:
+    preset: pan-left
+    from: *a34
+    to: *a35
+    target: *a36
+    targetTo: *a37
+    fov: 35
+    dof: true
+    dofFocusDistance: 3.4
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a38
+  layers: *a39
+  characters:
+    - actorId: sc06-inventor
+      characterId: inventor
+      position: *a40
+      scale: 1.29
+      facing: right
+      pose: point
+      emotion: determined
+      opacity: 1
+      layer: 1
+  objects: *a41
+  vfx: *a42
+  transition: cut
+  transitionDurationSec: 0.2
+  provenance: *a43
+- id: SC06_3
+  title: Voltaic Pile — Copper & Zinc Battery (Beat 3/4)
+  startSec: 27.75
+  endSec: 30.38
+  durationSec: 2.63
+  layout: diorama-room
+  backgroundAssetId: bg-workshop-room
+  backgroundPreset: room
+  camera:
+    preset: pan-right
+    from: *a34
+    to: *a35
+    target: *a36
+    targetTo: *a37
+    fov: 35
+    dof: true
+    dofFocusDistance: 3.4
+  lighting: *a38
+  layers: *a39
+  characters:
+    - actorId: sc06-inventor
+      characterId: inventor
+      position: *a40
+      scale: 1.06
+      facing: right
+      pose: point
+      emotion: determined
+      opacity: 1
+      layer: 1
+  objects: *a41
+  vfx: *a42
+  transition: cut
+  transitionDurationSec: 0.2
+  provenance: *a43
+- id: SC06_4
+  title: Voltaic Pile — Copper & Zinc Battery (Beat 4/4)
+  startSec: 30.38
+  endSec: 33
+  durationSec: 2.62
+  layout: diorama-room
+  backgroundAssetId: bg-workshop-room
+  backgroundPreset: room
+  camera:
+    preset: pan-left
+    from: *a34
+    to: *a35
+    target: *a36
+    targetTo: *a37
+    fov: 35
+    dof: true
+    dofFocusDistance: 3.4
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a38
+  layers: *a39
+  characters:
+    - actorId: sc06-inventor
+      characterId: inventor
+      position: *a40
+      scale: 1.29
+      facing: right
+      pose: point
+      emotion: determined
+      opacity: 1
+      layer: 1
+  objects: *a41
+  vfx: *a42
+  transition: cut
+  transitionDurationSec: 0.2
+  provenance: *a43
+- id: SC07_1
+  title: Hand-Crank Magnet & Coil Generator (Beat 1/4)
   startSec: 33
-  endSec: 42.5
-  durationSec: 9.5
+  endSec: 35.38
+  durationSec: 2.38
   layout: diorama-room
   backgroundAssetId: bg-workshop-room
   backgroundPreset: room
   camera:
     preset: push-in
-    from:
+    from: &a44
       - 0.05
       - 1.92
       - 4.95
-    to:
+    to: &a45
       - -0.05
       - 1.84
       - 4.45
-    target:
+    target: &a46
       - 0
       - 1.15
       - 0.3
     fov: 36
     dof: false
     dofFocusDistance: 4.7
-  lighting:
+  lighting: &a47
     ambientIntensity: 0.45
     keyIntensity: 2.15
     keyColor: "#FFD670"
     dimFactor: 1.05
-  layers:
+  layers: &a48
     - background
     - workbench
     - characters
@@ -1456,7 +1755,7 @@ fonts:
   characters:
     - actorId: sc07-inventor
       characterId: inventor
-      position:
+      position: &a49
         - 0.1
         - 0
         - -0.35
@@ -1466,7 +1765,7 @@ fonts:
       emotion: happy
       opacity: 1
       layer: 1
-  objects:
+  objects: &a50
     - id: sc07-desk
       assetId: prop-workbench
       model: workbench
@@ -1533,7 +1832,7 @@ fonts:
       spinSpeed: 0
       visible: true
       layer: 0
-  vfx:
+  vfx: &a51
     - id: sc07-pulse
       type: cable-pulse
       from:
@@ -1564,46 +1863,149 @@ fonts:
       intensity: 4.2
   transition: cut
   transitionDurationSec: 0.2
-  provenance:
+  provenance: &a52
     timing: observed
     visuals: observed
     camera: observed
     confidence: 0.95
-- id: SC08
-  title: Steam Engine Drive & Town Cutaway Flyout
+- id: SC07_2
+  title: Hand-Crank Magnet & Coil Generator (Beat 2/4)
+  startSec: 35.38
+  endSec: 37.75
+  durationSec: 2.37
+  layout: diorama-room
+  backgroundAssetId: bg-workshop-room
+  backgroundPreset: room
+  camera:
+    preset: pan-left
+    from: *a44
+    to: *a45
+    target: *a46
+    fov: 36
+    dof: false
+    dofFocusDistance: 4.7
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a47
+  layers: *a48
+  characters:
+    - actorId: sc07-inventor
+      characterId: inventor
+      position: *a49
+      scale: 1.28
+      facing: left
+      pose: crank
+      emotion: happy
+      opacity: 1
+      layer: 1
+  objects: *a50
+  vfx: *a51
+  transition: cut
+  transitionDurationSec: 0.2
+  provenance: *a52
+- id: SC07_3
+  title: Hand-Crank Magnet & Coil Generator (Beat 3/4)
+  startSec: 37.75
+  endSec: 40.13
+  durationSec: 2.38
+  layout: diorama-room
+  backgroundAssetId: bg-workshop-room
+  backgroundPreset: room
+  camera:
+    preset: pan-right
+    from: *a44
+    to: *a45
+    target: *a46
+    fov: 36
+    dof: false
+    dofFocusDistance: 4.7
+  lighting: *a47
+  layers: *a48
+  characters:
+    - actorId: sc07-inventor
+      characterId: inventor
+      position: *a49
+      scale: 1.05
+      facing: left
+      pose: crank
+      emotion: happy
+      opacity: 1
+      layer: 1
+  objects: *a50
+  vfx: *a51
+  transition: cut
+  transitionDurationSec: 0.2
+  provenance: *a52
+- id: SC07_4
+  title: Hand-Crank Magnet & Coil Generator (Beat 4/4)
+  startSec: 40.13
+  endSec: 42.5
+  durationSec: 2.37
+  layout: diorama-room
+  backgroundAssetId: bg-workshop-room
+  backgroundPreset: room
+  camera:
+    preset: pan-left
+    from: *a44
+    to: *a45
+    target: *a46
+    fov: 36
+    dof: false
+    dofFocusDistance: 4.7
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a47
+  layers: *a48
+  characters:
+    - actorId: sc07-inventor
+      characterId: inventor
+      position: *a49
+      scale: 1.28
+      facing: left
+      pose: crank
+      emotion: happy
+      opacity: 1
+      layer: 1
+  objects: *a50
+  vfx: *a51
+  transition: cut
+  transitionDurationSec: 0.2
+  provenance: *a52
+- id: SC08_1
+  title: Steam Engine Drive & Town Cutaway Flyout (Beat 1/2)
   startSec: 42.5
-  endSec: 48.5
-  durationSec: 6
+  endSec: 45.5
+  durationSec: 3
   layout: flyout-world
   backgroundAssetId: bg-flyout-village
   backgroundPreset: village
   camera:
     preset: flyout
-    from:
+    from: &a53
       - 0.15
       - 1.9
       - 4.75
-    to:
+    to: &a54
       - 0.4
       - 9.2
       - 10.6
-    target:
+    target: &a55
       - 0
       - 1.1
       - 0
-    targetTo:
+    targetTo: &a56
       - 0
       - 0.35
       - -3.5
     fov: 42
     dof: false
     dofFocusDistance: 7.5
-  lighting:
+  lighting: &a57
     ambientIntensity: 0.42
     keyIntensity: 2
     keyColor: "#FFD68A"
     dimFactor: 0.95
-  layers:
+  layers: &a58
     - village-exterior
     - cutaway-room
     - workbench
@@ -1614,7 +2016,7 @@ fonts:
   characters:
     - actorId: sc08-inventor
       characterId: inventor
-      position:
+      position: &a59
         - 0.55
         - 0
         - -0.35
@@ -1624,7 +2026,7 @@ fonts:
       emotion: happy
       opacity: 1
       layer: 1
-  objects:
+  objects: &a60
     - id: sc08-desk
       assetId: prop-workbench
       model: workbench
@@ -1692,7 +2094,7 @@ fonts:
       spinSpeed: 0
       visible: true
       layer: 0
-  vfx:
+  vfx: &a61
     - id: sc08-steam-puff
       type: steam-puff
       from:
@@ -1723,46 +2125,82 @@ fonts:
       intensity: 3
   transition: cut
   transitionDurationSec: 0.25
-  provenance:
+  provenance: &a62
     timing: observed
     visuals: observed
     camera: observed
     confidence: 0.95
-- id: SC09
-  title: Alternating Current Power Lines & Humming Transformer
+- id: SC08_2
+  title: Steam Engine Drive & Town Cutaway Flyout (Beat 2/2)
+  startSec: 45.5
+  endSec: 48.5
+  durationSec: 3
+  layout: flyout-world
+  backgroundAssetId: bg-flyout-village
+  backgroundPreset: village
+  camera:
+    preset: pan-left
+    from: *a53
+    to: *a54
+    target: *a55
+    targetTo: *a56
+    fov: 42
+    dof: false
+    dofFocusDistance: 7.5
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a57
+  layers: *a58
+  characters:
+    - actorId: sc08-inventor
+      characterId: inventor
+      position: *a59
+      scale: 1.22
+      facing: left
+      pose: cheer
+      emotion: happy
+      opacity: 1
+      layer: 1
+  objects: *a60
+  vfx: *a61
+  transition: cut
+  transitionDurationSec: 0.25
+  provenance: *a62
+- id: SC09_1
+  title: Alternating Current Power Lines & Humming Transformer (Beat 1/4)
   startSec: 48.5
-  endSec: 59.5
-  durationSec: 11
+  endSec: 51.25
+  durationSec: 2.75
   layout: power-street
   backgroundAssetId: bg-power-street
   backgroundPreset: night
   camera:
     preset: pan-right
-    from:
+    from: &a63
       - -1.4
       - 3.05
       - 5.4
-    to:
+    to: &a64
       - 0.65
       - 2.2
       - 5.2
-    target:
+    target: &a65
       - 0
       - 2.25
       - -0.5
-    targetTo:
+    targetTo: &a66
       - 0.1
       - 1.9
       - -0.3
     fov: 38
     dof: false
     dofFocusDistance: 5.2
-  lighting:
+  lighting: &a67
     ambientIntensity: 0.34
     keyIntensity: 1.35
     keyColor: "#DBEAFE"
     dimFactor: 0.78
-  layers:
+  layers: &a68
     - night-sky-moon
     - houses
     - power-poles
@@ -1773,7 +2211,7 @@ fonts:
   characters:
     - actorId: sc09-cat
       characterId: spark-cat
-      position:
+      position: &a69
         - -0.85
         - 0.92
         - 1.15
@@ -1783,7 +2221,7 @@ fonts:
       emotion: surprised
       opacity: 1
       layer: 2
-  objects:
+  objects: &a70
     - id: sc09-pole
       assetId: prop-power-pole
       model: power-pole
@@ -1833,7 +2271,7 @@ fonts:
       spinSpeed: 0
       visible: true
       layer: 1
-  vfx:
+  vfx: &a71
     - id: sc09-ac-wave
       type: ac-wave
       from:
@@ -1864,42 +2302,148 @@ fonts:
       intensity: 2.8
   transition: crossfade
   transitionDurationSec: 0.3
-  provenance:
+  provenance: &a72
     timing: observed
     visuals: observed
     camera: observed
     confidence: 0.94
-- id: SC10
-  title: Everyday Electric Homes — Lamp, Fridge & Royal Bedroom
+- id: SC09_2
+  title: Alternating Current Power Lines & Humming Transformer (Beat 2/4)
+  startSec: 51.25
+  endSec: 54
+  durationSec: 2.75
+  layout: power-street
+  backgroundAssetId: bg-power-street
+  backgroundPreset: night
+  camera:
+    preset: pan-right
+    from: *a63
+    to: *a64
+    target: *a65
+    targetTo: *a66
+    fov: 38
+    dof: false
+    dofFocusDistance: 5.2
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a67
+  layers: *a68
+  characters:
+    - actorId: sc09-cat
+      characterId: spark-cat
+      position: *a69
+      scale: 0.68
+      facing: right
+      pose: sit
+      emotion: surprised
+      opacity: 1
+      layer: 2
+  objects: *a70
+  vfx: *a71
+  transition: cut
+  transitionDurationSec: 0.3
+  provenance: *a72
+- id: SC09_3
+  title: Alternating Current Power Lines & Humming Transformer (Beat 3/4)
+  startSec: 54
+  endSec: 56.75
+  durationSec: 2.75
+  layout: power-street
+  backgroundAssetId: bg-power-street
+  backgroundPreset: night
+  camera:
+    preset: pan-left
+    from: *a63
+    to: *a64
+    target: *a65
+    targetTo: *a66
+    fov: 38
+    dof: false
+    dofFocusDistance: 5.2
+  lighting: *a67
+  layers: *a68
+  characters:
+    - actorId: sc09-cat
+      characterId: spark-cat
+      position: *a69
+      scale: 0.56
+      facing: right
+      pose: sit
+      emotion: surprised
+      opacity: 1
+      layer: 2
+  objects: *a70
+  vfx: *a71
+  transition: cut
+  transitionDurationSec: 0.3
+  provenance: *a72
+- id: SC09_4
+  title: Alternating Current Power Lines & Humming Transformer (Beat 4/4)
+  startSec: 56.75
+  endSec: 59.5
+  durationSec: 2.75
+  layout: power-street
+  backgroundAssetId: bg-power-street
+  backgroundPreset: night
+  camera:
+    preset: pan-right
+    from: *a63
+    to: *a64
+    target: *a65
+    targetTo: *a66
+    fov: 38
+    dof: false
+    dofFocusDistance: 5.2
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a67
+  layers: *a68
+  characters:
+    - actorId: sc09-cat
+      characterId: spark-cat
+      position: *a69
+      scale: 0.68
+      facing: right
+      pose: sit
+      emotion: surprised
+      opacity: 1
+      layer: 2
+  objects: *a70
+  vfx: *a71
+  transition: cut
+  transitionDurationSec: 0.3
+  provenance: *a72
+- id: SC10_1
+  title: Everyday Electric Homes — Lamp, Fridge & Royal Bedroom (Beat 1/2)
   startSec: 59.5
-  endSec: 63.5
-  durationSec: 4
+  endSec: 61.5
+  durationSec: 2
   layout: royal-bedroom
   backgroundAssetId: bg-royal-bedroom
   backgroundPreset: bedroom
   camera:
     preset: push-in
-    from:
+    from: &a73
       - 0
       - 2.15
       - 5.4
-    to:
+    to: &a74
       - 0
       - 2
       - 4.7
-    target:
+    target: &a75
       - 0
       - 1.1
       - 0
     fov: 38
     dof: false
     dofFocusDistance: 5
-  lighting:
+  lighting: &a76
     ambientIntensity: 0.5
     keyIntensity: 2.1
     keyColor: "#FFE082"
     dimFactor: 1.05
-  layers:
+  layers: &a77
     - bedroom-walls
     - bed-and-lamp
     - characters
@@ -1908,7 +2452,7 @@ fonts:
   characters:
     - actorId: sc10-president
       characterId: president
-      position:
+      position: &a78
         - -0.52
         - 0.62
         - 0.05
@@ -1920,7 +2464,7 @@ fonts:
       layer: 2
     - actorId: sc10-lady
       characterId: first-lady
-      position:
+      position: &a79
         - 0.48
         - 0.62
         - 0.05
@@ -1930,7 +2474,7 @@ fonts:
       emotion: sweat
       opacity: 1
       layer: 2
-  objects:
+  objects: &a80
     - id: sc10-bed
       assetId: prop-royal-bed
       model: royal-bed
@@ -1981,7 +2525,7 @@ fonts:
       spinSpeed: 0
       visible: true
       layer: 1
-  vfx:
+  vfx: &a81
     - id: sc10-glow
       type: glow-aura
       from:
@@ -1998,42 +2542,86 @@ fonts:
       intensity: 3
   transition: cut
   transitionDurationSec: 0.2
-  provenance:
+  provenance: &a82
     timing: observed
     visuals: observed
     camera: observed
     confidence: 0.92
-- id: SC11
-  title: Elektron — Greek for Amber (Illuminated Finale)
+- id: SC10_2
+  title: Everyday Electric Homes — Lamp, Fridge & Royal Bedroom (Beat 2/2)
+  startSec: 61.5
+  endSec: 63.5
+  durationSec: 2
+  layout: royal-bedroom
+  backgroundAssetId: bg-royal-bedroom
+  backgroundPreset: bedroom
+  camera:
+    preset: pan-right
+    from: *a73
+    to: *a74
+    target: *a75
+    fov: 38
+    dof: false
+    dofFocusDistance: 5
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a76
+  layers: *a77
+  characters:
+    - actorId: sc10-president
+      characterId: president
+      position: *a78
+      scale: 1.05
+      facing: right
+      pose: bed-rest
+      emotion: surprised
+      opacity: 1
+      layer: 2
+    - actorId: sc10-lady
+      characterId: first-lady
+      position: *a79
+      scale: 1.05
+      facing: left
+      pose: bed-rest
+      emotion: sweat
+      opacity: 1
+      layer: 2
+  objects: *a80
+  vfx: *a81
+  transition: cut
+  transitionDurationSec: 0.2
+  provenance: *a82
+- id: SC11_1
+  title: Elektron — Greek for Amber (Illuminated Finale) (Beat 1/3)
   startSec: 63.5
-  endSec: 69.53
-  durationSec: 6.03
+  endSec: 65.51
+  durationSec: 2.01
   layout: dresser-closeup
   backgroundAssetId: bg-dresser-closeup
   backgroundPreset: room
   camera:
     preset: push-in
-    from:
+    from: &a83
       - 0.15
       - 2.1
       - 4.9
-    to:
+    to: &a84
       - 0
       - 1.85
       - 3.85
-    target:
+    target: &a85
       - 0
       - 1.28
       - 0.2
     fov: 36
     dof: true
     dofFocusDistance: 4
-  lighting:
+  lighting: &a86
     ambientIntensity: 0.48
     keyIntensity: 2.2
     keyColor: "#FFD180"
     dimFactor: 1.05
-  layers:
+  layers: &a87
     - window-night
     - dresser-top
     - mini-inventions
@@ -2043,7 +2631,7 @@ fonts:
   characters:
     - actorId: sc11-cat
       characterId: spark-cat
-      position:
+      position: &a88
         - 0.08
         - 1.06
         - 0.42
@@ -2053,7 +2641,7 @@ fonts:
       emotion: calm
       opacity: 1
       layer: 2
-  objects:
+  objects: &a89
     - id: sc11-dresser
       assetId: prop-dresser
       model: dresser
@@ -2138,7 +2726,7 @@ fonts:
       spinSpeed: 0
       visible: true
       layer: 2
-  vfx:
+  vfx: &a90
     - id: sc11-spark
       type: electric-spark
       from:
@@ -2169,18 +2757,86 @@ fonts:
       intensity: 3
   transition: crossfade
   transitionDurationSec: 0.4
-  provenance:
+  provenance: &a91
     timing: observed
     visuals: observed
     camera: observed
     confidence: 0.95
+- id: SC11_2
+  title: Elektron — Greek for Amber (Illuminated Finale) (Beat 2/3)
+  startSec: 65.51
+  endSec: 67.52
+  durationSec: 2.01
+  layout: dresser-closeup
+  backgroundAssetId: bg-dresser-closeup
+  backgroundPreset: room
+  camera:
+    preset: pan-left
+    from: *a83
+    to: *a84
+    target: *a85
+    fov: 36
+    dof: true
+    dofFocusDistance: 4
+    zoomFrom: 1.08
+    zoomTo: 1.24
+  lighting: *a86
+  layers: *a87
+  characters:
+    - actorId: sc11-cat
+      characterId: spark-cat
+      position: *a88
+      scale: 0.68
+      facing: right
+      pose: sit
+      emotion: calm
+      opacity: 1
+      layer: 2
+  objects: *a89
+  vfx: *a90
+  transition: cut
+  transitionDurationSec: 0.4
+  provenance: *a91
+- id: SC11_3
+  title: Elektron — Greek for Amber (Illuminated Finale) (Beat 3/3)
+  startSec: 67.52
+  endSec: 69.53
+  durationSec: 2.01
+  layout: dresser-closeup
+  backgroundAssetId: bg-dresser-closeup
+  backgroundPreset: room
+  camera:
+    preset: pan-right
+    from: *a83
+    to: *a84
+    target: *a85
+    fov: 36
+    dof: true
+    dofFocusDistance: 4
+  lighting: *a86
+  layers: *a87
+  characters:
+    - actorId: sc11-cat
+      characterId: spark-cat
+      position: *a88
+      scale: 0.56
+      facing: right
+      pose: sit
+      emotion: calm
+      opacity: 1
+      layer: 2
+  objects: *a89
+  vfx: *a90
+  transition: cut
+  transitionDurationSec: 0.4
+  provenance: *a91
 ```
 
 ## F. Animation Timeline
 
 ```yaml blueprint:animations
-- id: anim-sc01-cat-shock
-  sceneId: SC01
+- id: anim-sc01-cat-shock-sub1
+  sceneId: SC01_1
   targetType: actor
   targetId: sc01-cat
   property: emotion
@@ -2190,8 +2846,30 @@ fonts:
   to: electrocuted
   easing: step
   loop: false
-- id: anim-sc01-inv-happy
-  sceneId: SC01
+- id: anim-sc01-cat-shock-sub2
+  sceneId: SC01_2
+  targetType: actor
+  targetId: sc01-cat
+  property: emotion
+  startSec: 2.1
+  endSec: 5.6
+  from: calm
+  to: electrocuted
+  easing: step
+  loop: false
+- id: anim-sc01-cat-shock-sub3
+  sceneId: SC01_3
+  targetType: actor
+  targetId: sc01-cat
+  property: emotion
+  startSec: 2.1
+  endSec: 5.6
+  from: calm
+  to: electrocuted
+  easing: step
+  loop: false
+- id: anim-sc01-inv-happy-sub1
+  sceneId: SC01_1
   targetType: actor
   targetId: sc01-inventor
   property: emotion
@@ -2201,25 +2879,80 @@ fonts:
   to: happy
   easing: step
   loop: false
-- id: anim-sc01-amber-rub
-  sceneId: SC01
+- id: anim-sc01-inv-happy-sub2
+  sceneId: SC01_2
+  targetType: actor
+  targetId: sc01-inventor
+  property: emotion
+  startSec: 2.6
+  endSec: 5.4
+  from: calm
+  to: happy
+  easing: step
+  loop: false
+- id: anim-sc01-inv-happy-sub3
+  sceneId: SC01_3
+  targetType: actor
+  targetId: sc01-inventor
+  property: emotion
+  startSec: 2.6
+  endSec: 5.4
+  from: calm
+  to: happy
+  easing: step
+  loop: false
+- id: anim-sc01-amber-rub-sub1
+  sceneId: SC01_1
   targetType: prop
   targetId: sc01-amber
   property: position
   startSec: 0.2
   endSec: 2.2
-  from:
+  from: &a1
     - 0.22
     - 0.25
     - 0.72
-  to:
+  to: &a2
     - 0.46
     - 0.34
     - 0.66
   easing: ease-in-out
   loop: true
-- id: anim-sc02-inv-shock
-  sceneId: SC02
+- id: anim-sc01-amber-rub-sub2
+  sceneId: SC01_2
+  targetType: prop
+  targetId: sc01-amber
+  property: position
+  startSec: 0.2
+  endSec: 2.2
+  from: *a1
+  to: *a2
+  easing: ease-in-out
+  loop: true
+- id: anim-sc01-amber-rub-sub3
+  sceneId: SC01_3
+  targetType: prop
+  targetId: sc01-amber
+  property: position
+  startSec: 0.2
+  endSec: 2.2
+  from: *a1
+  to: *a2
+  easing: ease-in-out
+  loop: true
+- id: anim-sc02-inv-shock-sub1
+  sceneId: SC02_1
+  targetType: actor
+  targetId: sc02-inventor
+  property: emotion
+  startSec: 2
+  endSec: 4.5
+  from: determined
+  to: electrocuted
+  easing: step
+  loop: false
+- id: anim-sc02-inv-shock-sub2
+  sceneId: SC02_2
   targetType: actor
   targetId: sc02-inventor
   property: emotion
@@ -2240,76 +2973,131 @@ fonts:
   to: surprised
   easing: step
   loop: false
-- id: anim-sc04-guard1-jump
-  sceneId: SC04
+- id: anim-sc04-guard1-jump-sub1
+  sceneId: SC04_1
   targetType: actor
   targetId: sc04-guard-1
   property: position
   startSec: 3.4
   endSec: 4.4
-  from:
+  from: &a3
     - -0.45
     - 0
     - -0.3
-  to:
+  to: &a4
     - -0.45
     - 0.42
     - -0.3
   easing: spring
   loop: false
-- id: anim-sc04-guard2-jump
-  sceneId: SC04
+- id: anim-sc04-guard1-jump-sub2
+  sceneId: SC04_2
+  targetType: actor
+  targetId: sc04-guard-1
+  property: position
+  startSec: 3.4
+  endSec: 4.4
+  from: *a3
+  to: *a4
+  easing: spring
+  loop: false
+- id: anim-sc04-guard2-jump-sub1
+  sceneId: SC04_1
   targetType: actor
   targetId: sc04-guard-2
   property: position
   startSec: 3.55
   endSec: 4.55
-  from:
+  from: &a5
     - 0.45
     - 0
     - -0.15
-  to:
+  to: &a6
     - 0.45
     - 0.42
     - -0.15
   easing: spring
   loop: false
-- id: anim-sc04-guard3-jump
-  sceneId: SC04
+- id: anim-sc04-guard2-jump-sub2
+  sceneId: SC04_2
+  targetType: actor
+  targetId: sc04-guard-2
+  property: position
+  startSec: 3.55
+  endSec: 4.55
+  from: *a5
+  to: *a6
+  easing: spring
+  loop: false
+- id: anim-sc04-guard3-jump-sub1
+  sceneId: SC04_1
   targetType: actor
   targetId: sc04-guard-3
   property: position
   startSec: 3.7
   endSec: 4.7
-  from:
+  from: &a7
     - 1.35
     - 0
     - 0.05
-  to:
+  to: &a8
     - 1.35
     - 0.42
     - 0.05
   easing: spring
   loop: false
-- id: anim-sc04-guard4-jump
-  sceneId: SC04
+- id: anim-sc04-guard3-jump-sub2
+  sceneId: SC04_2
+  targetType: actor
+  targetId: sc04-guard-3
+  property: position
+  startSec: 3.7
+  endSec: 4.7
+  from: *a7
+  to: *a8
+  easing: spring
+  loop: false
+- id: anim-sc04-guard4-jump-sub1
+  sceneId: SC04_1
   targetType: actor
   targetId: sc04-guard-4
   property: position
   startSec: 3.85
   endSec: 4.85
-  from:
+  from: &a9
     - 2.25
     - 0
     - 0.25
-  to:
+  to: &a10
     - 2.25
     - 0.42
     - 0.25
   easing: spring
   loop: false
-- id: anim-sc04-guard-shock-emo
-  sceneId: SC04
+- id: anim-sc04-guard4-jump-sub2
+  sceneId: SC04_2
+  targetType: actor
+  targetId: sc04-guard-4
+  property: position
+  startSec: 3.85
+  endSec: 4.85
+  from: *a9
+  to: *a10
+  easing: spring
+  loop: false
+- id: anim-sc04-guard-shock-emo-sub1
+  sceneId: SC04_1
+  targetType: actor
+  targetId: sc04-guard-1
+  property: emotion
+  startSec: 1.3
+  endSec: 5.5
+  from: neutral
+  to: shocked
+  easing: step
+  loop: false
+- id: anim-sc04-guard-shock-emo-sub2
+  sceneId: SC04_2
   targetType: actor
   targetId: sc04-guard-1
   property: emotion
@@ -2341,8 +3129,8 @@ fonts:
   to: electrocuted
   easing: step
   loop: false
-- id: anim-sc06-inv-wow
-  sceneId: SC06
+- id: anim-sc06-inv-wow-sub1
+  sceneId: SC06_1
   targetType: actor
   targetId: sc06-inventor
   property: emotion
@@ -2352,8 +3140,41 @@ fonts:
   to: surprised
   easing: step
   loop: false
-- id: anim-sc06-pile-dim
-  sceneId: SC06
+- id: anim-sc06-inv-wow-sub2
+  sceneId: SC06_2
+  targetType: actor
+  targetId: sc06-inventor
+  property: emotion
+  startSec: 6
+  endSec: 9
+  from: determined
+  to: surprised
+  easing: step
+  loop: false
+- id: anim-sc06-inv-wow-sub3
+  sceneId: SC06_3
+  targetType: actor
+  targetId: sc06-inventor
+  property: emotion
+  startSec: 6
+  endSec: 9
+  from: determined
+  to: surprised
+  easing: step
+  loop: false
+- id: anim-sc06-inv-wow-sub4
+  sceneId: SC06_4
+  targetType: actor
+  targetId: sc06-inventor
+  property: emotion
+  startSec: 6
+  endSec: 9
+  from: determined
+  to: surprised
+  easing: step
+  loop: false
+- id: anim-sc06-pile-dim-sub1
+  sceneId: SC06_1
   targetType: prop
   targetId: sc06-pile
   property: emissiveIntensity
@@ -2363,8 +3184,41 @@ fonts:
   to: 0.1
   easing: ease-out
   loop: false
-- id: anim-sc07-inv-tired
-  sceneId: SC07
+- id: anim-sc06-pile-dim-sub2
+  sceneId: SC06_2
+  targetType: prop
+  targetId: sc06-pile
+  property: emissiveIntensity
+  startSec: 8.8
+  endSec: 10.4
+  from: 3.2
+  to: 0.1
+  easing: ease-out
+  loop: false
+- id: anim-sc06-pile-dim-sub3
+  sceneId: SC06_3
+  targetType: prop
+  targetId: sc06-pile
+  property: emissiveIntensity
+  startSec: 8.8
+  endSec: 10.4
+  from: 3.2
+  to: 0.1
+  easing: ease-out
+  loop: false
+- id: anim-sc06-pile-dim-sub4
+  sceneId: SC06_4
+  targetType: prop
+  targetId: sc06-pile
+  property: emissiveIntensity
+  startSec: 8.8
+  endSec: 10.4
+  from: 3.2
+  to: 0.1
+  easing: ease-out
+  loop: false
+- id: anim-sc07-inv-tired-sub1
+  sceneId: SC07_1
   targetType: actor
   targetId: sc07-inventor
   property: emotion
@@ -2374,8 +3228,41 @@ fonts:
   to: tired
   easing: step
   loop: false
-- id: anim-sc07-bulb-dim
-  sceneId: SC07
+- id: anim-sc07-inv-tired-sub2
+  sceneId: SC07_2
+  targetType: actor
+  targetId: sc07-inventor
+  property: emotion
+  startSec: 7.2
+  endSec: 9.5
+  from: happy
+  to: tired
+  easing: step
+  loop: false
+- id: anim-sc07-inv-tired-sub3
+  sceneId: SC07_3
+  targetType: actor
+  targetId: sc07-inventor
+  property: emotion
+  startSec: 7.2
+  endSec: 9.5
+  from: happy
+  to: tired
+  easing: step
+  loop: false
+- id: anim-sc07-inv-tired-sub4
+  sceneId: SC07_4
+  targetType: actor
+  targetId: sc07-inventor
+  property: emotion
+  startSec: 7.2
+  endSec: 9.5
+  from: happy
+  to: tired
+  easing: step
+  loop: false
+- id: anim-sc07-bulb-dim-sub1
+  sceneId: SC07_1
   targetType: prop
   targetId: sc07-bulb
   property: emissiveIntensity
@@ -2385,8 +3272,63 @@ fonts:
   to: 0.2
   easing: ease-out
   loop: false
-- id: anim-sc11-cat-spark
-  sceneId: SC11
+- id: anim-sc07-bulb-dim-sub2
+  sceneId: SC07_2
+  targetType: prop
+  targetId: sc07-bulb
+  property: emissiveIntensity
+  startSec: 7.3
+  endSec: 9.4
+  from: 4
+  to: 0.2
+  easing: ease-out
+  loop: false
+- id: anim-sc07-bulb-dim-sub3
+  sceneId: SC07_3
+  targetType: prop
+  targetId: sc07-bulb
+  property: emissiveIntensity
+  startSec: 7.3
+  endSec: 9.4
+  from: 4
+  to: 0.2
+  easing: ease-out
+  loop: false
+- id: anim-sc07-bulb-dim-sub4
+  sceneId: SC07_4
+  targetType: prop
+  targetId: sc07-bulb
+  property: emissiveIntensity
+  startSec: 7.3
+  endSec: 9.4
+  from: 4
+  to: 0.2
+  easing: ease-out
+  loop: false
+- id: anim-sc11-cat-spark-sub1
+  sceneId: SC11_1
+  targetType: actor
+  targetId: sc11-cat
+  property: emotion
+  startSec: 3.2
+  endSec: 5.6
+  from: calm
+  to: electrocuted
+  easing: step
+  loop: false
+- id: anim-sc11-cat-spark-sub2
+  sceneId: SC11_2
+  targetType: actor
+  targetId: sc11-cat
+  property: emotion
+  startSec: 3.2
+  endSec: 5.6
+  from: calm
+  to: electrocuted
+  easing: step
+  loop: false
+- id: anim-sc11-cat-spark-sub3
+  sceneId: SC11_3
   targetType: actor
   targetId: sc11-cat
   property: emotion
@@ -2614,7 +3556,7 @@ fonts:
 
 ```yaml blueprint:subtitles
 - id: sub-01
-  sceneId: SC01
+  sceneId: SC01_1
   speaker: inventor
   text: IF YOU RUB AMBER ON THE CAT IN THE DARK,
   startSec: 0.1
@@ -2629,7 +3571,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-02
-  sceneId: SC01
+  sceneId: SC01_2
   speaker: inventor
   text: IT SPARKS. YOU HAVE A NIGHT LIGHT.
   startSec: 2.35
@@ -2644,7 +3586,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-03
-  sceneId: SC01
+  sceneId: SC01_3
   speaker: inventor
   text: BUT THE SPARK DIES IN A SECOND.
   startSec: 4.5
@@ -2659,7 +3601,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-04
-  sceneId: SC02
+  sceneId: SC02_1
   speaker: inventor
   text: SO YOU SPIN A BALL OF SULPHUR AGAINST YOUR PALM.
   startSec: 6.55
@@ -2674,7 +3616,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-05
-  sceneId: SC02
+  sceneId: SC02_2
   speaker: inventor
   text: BIGGER SPARKS. EXCEPT THEY LEAK AWAY.
   startSec: 9.3
@@ -2704,7 +3646,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-07
-  sceneId: SC04
+  sceneId: SC04_1
   speaker: royal-guard
   text: IN 1746, ONE JAR MADE A HUNDRED AND EIGHTY ROYAL GUARDS JUMP AT ONCE.
   startSec: 14.55
@@ -2734,7 +3676,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-09
-  sceneId: SC06
+  sceneId: SC06_1
   speaker: inventor
   text: SO YOU STACK COPPER AND ZINC DISCS WITH SALTY PAPER IN BETWEEN.
   startSec: 22.55
@@ -2749,7 +3691,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-10
-  sceneId: SC06
+  sceneId: SC06_3
   speaker: inventor
   text: THIS IS A BATTERY. ITS TRICKLE MAKES A WIRE GLOW.
   startSec: 26.6
@@ -2764,7 +3706,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-11
-  sceneId: SC06
+  sceneId: SC06_4
   speaker: inventor
   text: EXCEPT THE ZINC GETS EATEN, AND THE GLOW DIES.
   startSec: 30.4
@@ -2779,7 +3721,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-12
-  sceneId: SC07
+  sceneId: SC07_2
   speaker: inventor
   text: SO YOU SPIN A MAGNET INSIDE A COIL OF WIRE. LIGHT, FOR AS LONG AS YOU TURN.
   startSec: 33.05
@@ -2794,7 +3736,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-13
-  sceneId: SC07
+  sceneId: SC07_4
   speaker: inventor
   text: THIS IS A GENERATOR. BUT YOUR ARM GIVES OUT BEFORE THE NIGHT DOES.
   startSec: 38.3
@@ -2809,7 +3751,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-14
-  sceneId: SC08
+  sceneId: SC08_2
   speaker: inventor
   text: SO A STEAM ENGINE TURNS IT FOR YOU. EXCEPT YOUR WIRES ONLY REACH A MILE. AFTER THAT, DARKNESS.
   startSec: 42.55
@@ -2824,7 +3766,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-15
-  sceneId: SC09
+  sceneId: SC09_1
   speaker: spark-cat
   text: SO YOU MAKE THE CURRENT SWING BACK AND FORTH. A BOX ON THE POLE SENDS IT FOR MILES.
   startSec: 48.6
@@ -2839,7 +3781,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-16
-  sceneId: SC09
+  sceneId: SC09_3
   speaker: spark-cat
   text: THAT HUM FROM THE POLE BOX ISN'T A FAULT. IT'S THE CURRENT TURNING, A HUNDRED TIMES A SECOND.
   startSec: 53.9
@@ -2854,7 +3796,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-17
-  sceneId: SC10
+  sceneId: SC10_2
   speaker: president
   text: NOW IT RUNS A LAMP, A FRIDGE, AND A PRESIDENT SCARED OF LIGHT SWITCHES.
   startSec: 59.6
@@ -2869,7 +3811,7 @@ fonts:
   uppercase: true
   animation: pop
 - id: sub-18
-  sceneId: SC11
+  sceneId: SC11_2
   speaker: spark-cat
   text: CONGRATULATIONS, YOU HAVE INVENTED ELECTRICITY. ELEKTRON. GREEK FOR AMBER.
   startSec: 63.6

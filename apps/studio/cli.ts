@@ -18,7 +18,7 @@ import {
 import { evaluateCriticGate, getContactSheetKeyframes } from '../../packages/critic/index.js';
 import { compileMarkdownScript } from '../../packages/director/index.js';
 import { compareVideos } from '../../packages/qa-compare/index.js';
-import { renderTimelineHeadlessMp4 } from '../../packages/render-mp4/index.js';
+import { renderStage3DWithHeadlessBrowser, renderTimelineHeadlessMp4 } from '../../packages/render-mp4/index.js';
 import { analyzeReferenceVideo } from '../../packages/reverse-engineer/index.js';
 import { REMOTION_STUDIO_CONFIG } from '../remotion-studio/remotion.config.js';
 
@@ -76,6 +76,7 @@ async function main(): Promise<void> {
     let renderMp4 = false;
     let audioPath: string | undefined;
     let compareRefPath: string | undefined;
+    let forceCpu = false;
 
     for (let i = 2; i < args.length; i += 1) {
       if (args[i] === '--out' && args[i + 1]) {
@@ -83,6 +84,8 @@ async function main(): Promise<void> {
         i += 1;
       } else if (args[i] === '--render-mp4') {
         renderMp4 = true;
+      } else if (args[i] === '--cpu') {
+        forceCpu = true;
       } else if (args[i] === '--audio' && args[i + 1]) {
         audioPath = path.resolve(process.cwd(), args[i + 1]!);
         i += 1;
@@ -121,15 +124,44 @@ async function main(): Promise<void> {
 
     if (renderMp4) {
       const mp4Path = path.join(outDir, 'reconstructed-video.mp4');
-      const rendered = await renderTimelineHeadlessMp4({
-        script: compiled.script,
-        characters: compiled.characters,
-        timeline: compiled.timeline,
-        outMp4Path: mp4Path,
-        audioSourcePath: audioPath,
-      });
+      const t0 = Date.now();
+      let rendered: { mp4Path: string; width: number; height: number; durationSec: number };
+      if (!forceCpu) {
+        try {
+          rendered = await renderStage3DWithHeadlessBrowser({
+            script: compiled.script,
+            characters: compiled.characters,
+            timeline: compiled.timeline,
+            outMp4Path: mp4Path,
+            audioSourcePath: audioPath,
+            onProgress: (f, total) => {
+              if (f === 1 || f % 300 === 0 || f === total) {
+                console.log(`[Stage3D Headless] Frame ${f}/${total}`);
+              }
+            },
+          });
+        } catch (err) {
+          console.warn(`[Stage3D Headless] Lỗi (${err instanceof Error ? err.message : String(err)}), chuyển sang CPU fallback...`);
+          rendered = await renderTimelineHeadlessMp4({
+            script: compiled.script,
+            characters: compiled.characters,
+            timeline: compiled.timeline,
+            outMp4Path: mp4Path,
+            audioSourcePath: audioPath,
+          });
+        }
+      } else {
+        rendered = await renderTimelineHeadlessMp4({
+          script: compiled.script,
+          characters: compiled.characters,
+          timeline: compiled.timeline,
+          outMp4Path: mp4Path,
+          audioSourcePath: audioPath,
+        });
+      }
+      const elapsedSec = ((Date.now() - t0) / 1000).toFixed(1);
       console.log(
-        `[Studio Blueprint CLI] Rendered MP4 (${rendered.width}x${rendered.height} · ${rendered.durationSec.toFixed(2)}s) -> ${rendered.mp4Path}`,
+        `[Studio Blueprint CLI] Rendered MP4 (${rendered.width}x${rendered.height} · ${rendered.durationSec.toFixed(2)}s · ${elapsedSec}s) -> ${rendered.mp4Path}`,
       );
 
       if (compareRefPath && fs.existsSync(compareRefPath)) {

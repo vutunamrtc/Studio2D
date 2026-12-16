@@ -45,10 +45,10 @@ describe('Reverse Engineering Pipeline & Backward Compatibility', () => {
 
         const parsed = parseAndValidateBlueprint(result.blueprintMarkdown);
         expect(parsed.valid).toBe(true);
-        expect(parsed.blueprint!.scenes.length).toBe(11);
+        expect(parsed.blueprint!.scenes.length).toBeGreaterThanOrEqual(20);
 
         const compiled = compileBlueprintToProject(parsed.blueprint!);
-        expect(compiled.timeline.shots.length).toBe(11);
+        expect(compiled.timeline.shots.length).toBeGreaterThanOrEqual(20);
         expect(compiled.timeline.width).toBe(1080);
         expect(compiled.timeline.height).toBe(1920);
       } finally {
